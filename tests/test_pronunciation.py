@@ -56,3 +56,15 @@ def test_bounded_expansion(client, settings, monkeypatch):
     monkeypatch.setattr(settings, "max_synth_chars", 5)
     payload = {"voiceId": "unused", "text": "A B", "pronunciations": {"A": "alpha"}}
     assert client.post("/v1/synthesize", json=payload).status_code == 422
+
+
+def test_keep_hindi_syllables_intact():
+    text = "कल कलाकार से मिलें। नमस्ते!"
+    hints = {"कल": "बीते दिन", "ते": "गलत", "मिल": "गलत"}
+    assert apply_pronunciations(text, hints) == "बीते दिन कलाकार से मिलें। नमस्ते!"
+    assert apply_pronunciations("डॉ. ली", {"डॉ.": "डॉक्टर"}) == "डॉक्टर ली"
+
+
+def test_joiners_and_accents_do_not_create_word_boundaries():
+    text = "Cafe\u0301 क्\u200dष"
+    assert apply_pronunciations(text, {"Cafe": "coffee", "ष": "sha"}) == text
