@@ -1,0 +1,61 @@
+"""Keep public VoiceForge clips tied to the actual hosted benchmark renders."""
+
+import hashlib
+import json
+import re
+import wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAYER = ROOT / "docs" / "listen"
+AUDIO = PLAYER / "audio"
+BENCHMARK = ROOT / "docs" / "benchmarks" / "colab-speech.json"
+
+
+def _catalog():
+    html = (PLAYER / "index.html").read_text(encoding="utf-8")
+    start = '<script id="catalog" type="application/json">'
+    assert html.count(start) == 1
+    return json.loads(html.split(start, 1)[1].split("</script>", 1)[0])
+
+
+def test_gallery_uses_verified_audio_and_metadata():
+    benchmark = json.loads(BENCHMARK.read_text(encoding="utf-8"))
+    records = {
+        row["sha256"]: (device, row)
+        for device in ("cpu", "t4")
+        for section in ("rows", "voices", "presets", "clarity")
+        for row in benchmark[device].get(section, [])
+    }
+    files = set()
+    for group in _catalog():
+        assert group["language"] in {"Hindi", "English", "Bhojpuri"}
+        assert 1 <= len(group["clips"]) <= 2
+        for clip in group["clips"]:
+            name = clip["file"]
+            assert re.fullmatch(r"[a-z0-9-]+\.wav", name)
+            assert name not in files
+            files.add(name)
+            path = AUDIO / name
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == clip["sha256"]
+            device, record = records[clip["sha256"]]
+            assert clip["device"] == {"cpu": "2 vCPU", "t4": "Tesla T4"}[device]
+            assert clip["prompt"] == record["text"]
+            assert clip["seconds"] == record.get("duration", record.get("seconds"))
+            assert clip["hz"] == record["rate"]
+            assert len(clip["peaks"]) == 100 and all(0 < n < 40 for n in clip["peaks"])
+            if "spoken_wer" in record:
+                assert clip["wer"] == round(record["spoken_wer"] * 100, 1)
+            with wave.open(str(path)) as audio:
+                assert audio.getnchannels() == 1 and audio.getsampwidth() == 2
+                assert audio.getframerate() == clip["hz"]
+                assert abs(audio.getnframes() / clip["hz"] - clip["seconds"]) < 0.001
+    assert files and files == {p.name for p in AUDIO.glob("*.wav")}
+
+
+def test_readme_samples_link_to_the_gallery():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"/docs/listen/audio/([a-z0-9-]+\.wav)", readme)
+    assert links
+    for name in links:
+        assert (AUDIO / name).is_file()
