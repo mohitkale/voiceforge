@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 542" role="img" aria-labelledby="title desc">
+  <title id="title">Price prompt · word errors before and after spelling out the text</title>
+  <desc id="desc">Whisper heard the entire expanded price sentence correctly after normalization on all seven model and device combinations. On the original sentence, word error ranged from zero to 83.3 percent.</desc>
+  <rect width="960" height="542" rx="18" fill="#101a2c"/>
+  <g font-family="system-ui,sans-serif" fill="#f5f8ff">
+    <text x="36" y="41" font-size="15" letter-spacing="2" font-weight="650" fill="#8adac6">VOICEFORGE   /   GOOGLE COLAB</text>
+    <text x="36" y="84" font-size="30" font-weight="700">Did the voice get the price right?</text>
+    <text x="36" y="119" font-size="19" fill="#c7d5e6">“Dr. Lee paid $12.50 for 3 blue pens.”</text>
+    <g fill="#b7c9df" font-size="15" font-weight="600">
+      <text x="36" y="164">Device</text><text x="132" y="164">Voice</text>
+      <text x="365" y="164">Original word error</text><text x="920" y="164" text-anchor="end">Spelled out</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="201" fill="#a9beda">T4</text><text x="132" y="201">F5-TTS v1</text>
+      <rect x="365" y="189" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="189" width="281.6" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="201" text-anchor="end">83.3%</text>
+      <text x="920" y="201" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="243" fill="#a9beda">T4</text><text x="132" y="243">Qwen3-TTS 0.6B</text>
+      <rect x="365" y="231" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="231" width="112.6" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="243" text-anchor="end">33.3%</text>
+      <text x="920" y="243" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="285" fill="#a9beda">T4</text><text x="132" y="285">Qwen3-TTS 1.7B</text>
+      <rect x="365" y="273" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="273" width="112.6" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="285" text-anchor="end">33.3%</text>
+      <text x="920" y="285" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="327" fill="#a9beda">CPU</text><text x="132" y="327">OpenVoice V2</text>
+      <rect x="365" y="315" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="315" width="225.4" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="327" text-anchor="end">66.7%</text>
+      <text x="920" y="327" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="369" fill="#a9beda">CPU</text><text x="132" y="369">Qwen3-TTS 0.6B</text>
+      <rect x="365" y="357" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="357" width="112.6" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="369" text-anchor="end">33.3%</text>
+      <text x="920" y="369" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="411" fill="#a9beda">CPU</text><text x="132" y="411">Piper · LJSpeech</text>
+      <rect x="365" y="399" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="399" width="28.1" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="411" text-anchor="end">8.3%</text>
+      <text x="920" y="411" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <g font-size="18">
+      <text x="36" y="453" fill="#a9beda">CPU</text><text x="132" y="453">Kokoro · Heart</text>
+      <rect x="365" y="441" width="338" height="12" rx="6" fill="#263952"/>
+      <rect x="365" y="441" width="0.0" height="12" rx="6" fill="#91bafb"/>
+      <text x="781" y="453" text-anchor="end">0.0%</text>
+      <text x="920" y="453" text-anchor="end" fill="#83e5bd" font-weight="650">0.0%</text>
+    </g>
+    <path d="M36 304H924 M36 477H924" stroke="#40516a"/>
+    <text x="36" y="505" fill="#c7d5e6" font-size="16">One take per condition. Whisper base.en with title, currency and numeral normalization.</text>
+    <text x="36" y="528" fill="#c7d5e6" font-size="15">The score covers the full sentence. Piper and Kokoro use preset voices.</text>
+  </g>
+</svg>

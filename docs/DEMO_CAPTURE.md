@@ -1,93 +1,53 @@
-# Demo capture process
+# Capture a VoiceForge demo
 
-How to reproduce README visuals and audio **without** celebrity voices, private
-samples, or fabricated engine output.
+Use an isolated VoiceForge instance with an empty voice list. This walkthrough
+uses only the project's [synthetic fixture](../scripts/fixtures/f5_reference_en.wav).
+Keep tokens, voice recordings, caches and the database out of screenshots and Git.
 
-## Rules
+## Studio walkthrough
 
-1. Use only **your own** voice (document permission) **or** the synthetic fixture
-   `scripts/fixtures/f5_reference_en.wav` (NOTICE: not a real person).
-2. Never commit API tokens, `.env`, or `data/voices/` with personal audio.
-3. Demo audio must be produced by a running VoiceForge instance — do not invent
-   MP3/WAV files that the engines did not generate.
-4. If an engine cannot run (GPU/memory/weights), **omit** its sample and note why.
-
-## Neutral demo sentence
-
-Use the same text for every engine comparison:
+| 1. Select a reference | 2. Clone with OpenVoice | 3. Synthesize and listen |
+|---|---|---|
+| [![Synthetic WAV selected with consent checked](assets/reference.png)](assets/reference.png) | [![OpenVoice selection and log showing clone ready](assets/clone.png)](assets/clone.png) | [![The ready synthetic voice and completed audio player](assets/synthesis.png)](assets/synthesis.png) |
+| Choose English, the instant tier and the fixture. Confirm permission. | Choose OpenVoice V2 and click **Clone voice**. Wait for the ready state. | Enter the sentence below, click **Synthesize** and check playback. |
 
 > The birch canoe slid on the smooth planks.
 
-## Capture Studio screenshot
+[View the complete Studio capture](assets/voiceforge-studio.png) ·
+[Check the sources](assets/AUDIO_SOURCES.md)
 
-1. `make start-cpu` (or local uvicorn for UI-only layout checks).
-2. Open http://localhost:8089/
-3. Select `openvoice-v2`, show upload/record area, consent checked, text box,
-   and (if available) a generated player — **without** personal names in fields.
-4. Save as `docs/assets/voiceforge-studio.png` (reasonable width, &lt;1.5 MB).
+## Repeat the browser test
 
-## Capture clone-flow GIF
-
-Record a short screen capture (Kap, OBS, or `ffmpeg` desktop capture) showing:
-
-1. Choose OpenVoice  
-2. Upload the synthetic fixture or your consented sample  
-3. Confirm consent  
-4. Start cloning  
-5. Enter the neutral sentence  
-6. Generate and play  
-
-Export `docs/assets/clone-flow.gif` under ~5–8 MB if possible.
-
-## Capture engine comparison audio
-
-With the service healthy and models downloaded:
+Run these commands on the same test machine as VoiceForge. The server must listen
+on loopback, with OpenVoice available. Use the port mapped to the host. If the
+server requires a token, supply it through the process environment. The script
+keeps the token out of the form and refuses to capture an existing voice library.
 
 ```bash
-REF=scripts/fixtures/f5_reference_en.wav
-TEXT='The birch canoe slid on the smooth planks.'
-OUT=docs/assets/audio
-
-for ENGINE in openvoice-v2 f5-tts xtts-v2; do
-  python scripts/e2e_smoke_test.py --engine "$ENGINE" --reference-wav "$REF" \
-    --text "$TEXT" --output-wav "$OUT/${ENGINE}-demo.wav" || true
-done
+uv venv --python 3.12 /tmp/vf-capture
+uv pip install --python /tmp/vf-capture/bin/python playwright==1.66.1
+/tmp/vf-capture/bin/python -m playwright install --with-deps --only-shell chromium
+/tmp/vf-capture/bin/python scripts/capture_studio.py --port 8089 --output /tmp/vf-screens
 ```
 
-Convert to MP3 only if you have `ffmpeg` and want smaller README embeds:
+The test verifies the WAV header and waits for the browser player to finish.
+It then deletes its demo voice. Inspect all four PNGs before publishing.
+A server that needs a long first download should cache both models before capture.
+
+## Capture an API sample
+
+Use a client environment with HTTPX and the VoiceForge development dependencies.
+The smoke command keeps its voice in the test instance. Use a disposable database
+or remove that voice in Studio when finished.
 
 ```bash
-ffmpeg -y -i docs/assets/audio/openvoice-v2-demo.wav \
-  docs/assets/audio/openvoice-v2-demo.mp3
+python scripts/e2e_smoke_test.py --engine openvoice-v2 \
+  --reference-wav scripts/fixtures/f5_reference_en.wav \
+  --text "The birch canoe slid on the smooth planks." \
+  --output-wav /tmp/voiceforge-demo/openvoice-v2.wav
 ```
 
-### Engines often missing on a laptop CPU session
-
-| Engine | Typical blocker |
-|--------|-----------------|
-| `qwen3-tts` | Memory / first download size |
-| `chatterbox` | Worker/venv not ready outside Docker |
-| `rvc` | GPU + long audio + high_fidelity tier |
-| `fish-speech` | Sidecar not running |
-| `cosyvoice-3` / `indextts-2` | Worker venv not installed; GPU preferred |
-
-Document omissions in the README audio table (“not captured — &lt;reason&gt;”).
-
-## Waveforms (optional)
-
-Generate PNG waveforms from captured WAV with any tool you trust, or skip.
-Store under `docs/assets/waveforms/`. Do not invent waveforms for missing audio.
-
-## Permission note for personal voice demos
-
-If you use your own voice, add a one-line note in the PR or
-`docs/assets/AUDIO_SOURCES.md`:
-
-```text
-Demo voice: maintainer's own recording, consented for redistribution in docs/.
-Source sentence: "The birch canoe slid on the smooth planks."
-```
-
-## Current repo status
-
-See `docs/assets/AUDIO_SOURCES.md` for which files exist and how they were made.
+For comparable timings, use the [six-request benchmark](OPENVOICE_BENCHMARK.md).
+It removes the test voice and stores every take. Record failures and missing
+engines explicitly. Check [licences](ENGINE_LICENSING.md) before distributing
+audio. Never substitute output from a different engine.

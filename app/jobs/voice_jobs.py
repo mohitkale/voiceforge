@@ -22,7 +22,7 @@ from app.storage import preview_path
 
 logger = logging.getLogger("voiceforge.jobs")
 
-_PREVIEW_TEXT = "Hello — this is a preview of this cloned voice."
+_PREVIEW_TEXT = "Hello, this is a preview of this cloned voice."
 
 
 async def run_create_voice(voice_id: str, sample_paths: list[str], language: str) -> None:

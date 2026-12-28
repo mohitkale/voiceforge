@@ -10,6 +10,7 @@ from app.db_models import Voice, VoiceStatus
 from app.engines.base import EngineError, SynthesizeOptions, VoiceArtifact
 from app.engines.registry import UnknownEngineError, get_engine
 from app.metrics import get_metrics
+from app.pronunciation import apply_pronunciations
 from app.schemas import SynthesizeRequest
 from app.security import auth_dependency, get_job_limiter
 from app.watermark import apply_watermark_to_wav
@@ -31,6 +32,13 @@ async def synthesize(
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
             f"Text too long (max {settings.max_synth_chars} characters)",
+        )
+
+    spoken_text = apply_pronunciations(body.text, body.pronunciations)
+    if len(spoken_text) > settings.max_synth_chars:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"Expanded text too long (max {settings.max_synth_chars} characters)",
         )
 
     voice = session.get(Voice, body.voice_id)
@@ -59,7 +67,7 @@ async def synthesize(
     async with get_job_limiter():
         get_metrics().inc("synth_requests")
         try:
-            wav_bytes = await clone_engine.synthesize(voice.id, artifact, body.text, opts)
+            wav_bytes = await clone_engine.synthesize(voice.id, artifact, spoken_text, opts)
         except EngineError as exc:
             get_metrics().inc("synth_errors")
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc

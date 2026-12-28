@@ -109,6 +109,7 @@ def run_smoke(
     poll_interval_s: float,
     out_path: Path | None,
     reference_wav: Path | None,
+    text: str = "Hello from VoiceForge end-to-end smoke test.",
 ) -> None:
     base = base_url.rstrip("/")
     headers = _auth_headers(token)
@@ -163,7 +164,7 @@ def run_smoke(
             headers={**headers, "Content-Type": "application/json"},
             json={
                 "voiceId": voice_id,
-                "text": "Hello from VoiceForge end-to-end smoke test.",
+                "text": text,
                 "language": "en",
             },
         )
@@ -173,6 +174,7 @@ def run_smoke(
     wav_bytes = synth.content
     _validate_wav(wav_bytes)
     if out_path:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_bytes(wav_bytes)
         print(f"      wrote {out_path} ({len(wav_bytes)} bytes)")
     else:
@@ -192,7 +194,8 @@ def main() -> None:
         help="Seconds to wait for clone",
     )
     parser.add_argument("--poll-interval", type=float, default=5.0)
-    parser.add_argument("--out", type=Path, default=None, help="Optional path to save synth WAV")
+    parser.add_argument("--out", "--output-wav", type=Path, help="Optional path to save synth WAV")
+    parser.add_argument("--text", default="Hello from VoiceForge end-to-end smoke test.")
     parser.add_argument(
         "--reference-wav",
         type=Path,
@@ -220,6 +223,7 @@ def main() -> None:
             poll_interval_s=args.poll_interval,
             out_path=args.out,
             reference_wav=args.reference_wav,
+            text=args.text,
         )
     except Exception as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
