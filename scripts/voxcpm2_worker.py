@@ -34,12 +34,17 @@ def cmd_synthesize(args: argparse.Namespace) -> int:
         emit_error("VoxCPM2 requires existing local model-dir and reference audio paths")
         return 1
     try:
+        import random
+
+        import numpy as np
+        import torch
         from voxcpm import VoxCPM
 
         emit("loading_model", {"device": args.device})
         model = VoxCPM.from_pretrained(
             str(model_dir),
             load_denoiser=False,
+            optimize=False,  # One inference per worker. Avoid torch.compile on startup.
             local_files_only=True,
             device=args.device,
         )
@@ -51,15 +56,17 @@ def cmd_synthesize(args: argparse.Namespace) -> int:
             "reference_wav_path": str(ref_audio),
             "cfg_value": 2.0,
             "inference_timesteps": 10,
-            "seed": args.seed,
         }
         if args.ref_text:
             kwargs["prompt_wav_path"] = str(ref_audio)
             kwargs["prompt_text"] = args.ref_text
         emit("synthesizing")
+        # VoxCPM 2.0.3 has no seed argument. Seed the isolated worker before sampling.
+        random.seed(args.seed)
+        np.random.seed(args.seed % (2**32))
+        torch.manual_seed(args.seed)
         wav = model.generate(**kwargs)
 
-        import numpy as np
         import soundfile as sf
 
         if hasattr(wav, "detach"):

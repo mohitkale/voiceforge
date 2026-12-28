@@ -108,6 +108,15 @@ Statuses used below:
 
 ### `chatterbox`
 
+Use Python 3.11 in an isolated worker environment. The PyPI 0.1.7 release
+supplies dependencies but predates the [V3 loader](https://github.com/resemble-ai/chatterbox/commit/3f35dfc8fbe63e5b29793289dc68f1875bb317a5).
+Install the pinned loader second, keeping the released Perth watermark library.
+
+```bash
+python -m pip install -r requirements-chatterbox.txt
+python -m pip install --no-deps --force-reinstall -r requirements-chatterbox-v3.txt
+```
+
 | | |
 |--|--|
 | Method | Zero-shot via isolated worker |

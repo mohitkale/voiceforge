@@ -48,6 +48,7 @@ python -m pip install -r requirements-voxcpm2.txt
 python -m pip install -r requirements-qwen3-asr.txt
 # or, in a separate fresh runtime:
 python -m pip install -r requirements-chatterbox.txt
+python -m pip install --no-deps --force-reinstall -r requirements-chatterbox-v3.txt
 ```
 
 The application does not fetch weights during startup. Model setup is a

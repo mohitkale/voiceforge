@@ -44,6 +44,10 @@ def cmd_setup(_args: argparse.Namespace) -> int:
             repo_id="ResembleAI/chatterbox",
             revision=_args.revision,
             local_dir=str(model_dir),
+            allow_patterns=[
+                "ve.pt", "s3gen.pt", "t3_mtl23ls_v3.safetensors",
+                "grapheme_mtl_merged_expanded_v1.json", "Cangjie5_TC.json", "conds.pt",
+            ],
         )
         emit("setup_complete", {"model_dir": str(model_dir)})
     except Exception as exc:
@@ -92,7 +96,7 @@ def cmd_synthesize(args: argparse.Namespace) -> int:
     except Exception as exc:
         emit_error(
             "chatterbox-tts is not installed in this worker venv — "
-            f"pip install -r requirements-chatterbox.txt. Import error: {exc}"
+            f"see docs/ENGINES.md#chatterbox. Import error: {exc}"
         )
         traceback.print_exc()
         return 1

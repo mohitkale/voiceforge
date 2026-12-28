@@ -56,7 +56,7 @@ reference cloning and optional style text. Upstream voice design is recorded
 in the manifest; a sample-free VoiceForge design workflow remains roadmap work.
 
 Chatterbox Multilingual V3 follows the same pattern with
-`requirements-chatterbox.txt`, `VOICEFORGE_CHATTERBOX_PYTHON`, and
+[the two-step V3 install](ENGINES.md#chatterbox), `VOICEFORGE_CHATTERBOX_PYTHON`, and
 `VOICEFORGE_CHATTERBOX_MODEL_DIR`. The worker uses
 `ChatterboxMultilingualTTS`, `language_id`, and local `v3` weights. One request
 has one language ID; mixed-language Hinglish is a benchmark target, not a
