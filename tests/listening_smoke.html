@@ -23,6 +23,9 @@ function testPage(width, route) {
         const fits = () => check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth,
                                  'Horizontal overflow at ' + width + 'px / ' + route);
         fits();
+        const details = el('note').parentElement;
+        const inset = el('note').getBoundingClientRect().left - details.getBoundingClientRect().left;
+        check(inset >= 16, 'Missing recording details padding at ' + width + 'px / ' + route);
         check(el('audio').paused, 'Unexpected autoplay');
         check(el('takes').children.length === 2, 'Expected a pair for ' + route);
         check(el('list').querySelectorAll('button').length > 1, 'Missing prompts');
