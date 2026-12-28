@@ -22,7 +22,7 @@ checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experimen
 
 ## Public listening samples
 
-The [listening gallery](../listen/index.html) contains 36 selected mono PCM16 WAVs
+The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 36 selected mono PCM16 WAVs
 from the saved Colab sessions. Each file matches a SHA-256 in the
 [benchmark record](../benchmarks/colab-speech.json). The sample table in the
 player contains the original input, device, voice or synthetic reference,

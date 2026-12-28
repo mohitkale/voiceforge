@@ -5,32 +5,58 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-VoiceForge is a self-hosted voice cloning studio and API: record or upload a
-short sample, create a reusable voice, and synthesize speech with **multiple
-local engines** — switching engines without rebuilding your workflow.
+**[▶ Listen to 36 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Benchmarks](docs/SPEECH_COMPARISON.md)
 
-Self-hosted by design. Run it on your workstation, private server, or GPU
-environment. Voice samples and generated audio go only to the infrastructure
-you choose. No cloud TTS account. No per-character billing.
+VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
+short sample, create a reusable voice and generate speech on your own hardware.
+You can switch engines without changing how you call the API.
 
-> **Project status: Early public release**
->
-> The local Studio, API, engine registry, Docker setup, and supported cloning
-> workflows are available. Engine installation, quality, and hardware
-> requirements vary, and some integrations still need broader hardware testing.
-> Milestone history lives in [ROADMAP.md](ROADMAP.md).
+## Supported engines
 
-**VoiceForge application code is MIT licensed. Each speech engine and model has
-its own terms** — see [NOTICE.md](NOTICE.md) and
-[docs/ENGINE_LICENSING.md](docs/ENGINE_LICENSING.md).
+VoiceForge has **nine voice cloning integrations and one trained voice converter**.
+See the [engine matrix](docs/ENGINES.md) for hardware, installation, verification
+and licence details. On a running server, `GET /v1/engines` lists each adapter’s
+capabilities and its `configured` and `ready` flags.
+
+| Model | Engine ID | How it runs | Colab samples |
+|---|---|---|---|
+| [Qwen3-TTS Base](https://mohitkale.github.io/voiceforge/#qwen3-tts) | `qwen3-tts` | Local weights, GPU recommended | [1.7B](https://mohitkale.github.io/voiceforge/#qwen3-tts-1-7b) · [0.6B](https://mohitkale.github.io/voiceforge/#qwen3-tts-0-6b) |
+| OpenVoice V2 | `openvoice-v2` | YourTTS + voice conversion, CPU verified | [Price and quantity](https://mohitkale.github.io/voiceforge/#openvoice-v2) |
+| F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
+| [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi supported | No sample yet |
+| XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
+| VoxCPM2 | `voxcpm2` | Experimental worker, opt in for English and Hindi | No sample yet |
+| Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
+| CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
+| IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
+| RVC | `rvc` | Trained voice conversion, GPU required | No sample yet |
 
 ## Listen to the voices
 
-**[Download the HTML player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html)** · [All 36 WAVs](docs/listen/audio) · [How we measured them](docs/SPEECH_COMPARISON.md)
+**[Open the browser player](https://mohitkale.github.io/voiceforge/)** and choose a model. Select **Play A then B**
+to hear the effect of a pronunciation hint, different speaker or change in style.
+The player shows the prompt, model, hardware and timing for each take.
+No download, account or VoiceForge installation is required.
 
-Open the downloaded HTML and select **Use GitHub audio** to stream a clip on demand.
-For offline listening, keep [index.html](docs/listen/index.html) beside its `audio/` folder.
-Choose a sample, then **Play A then B** to hear the contrast. No VoiceForge installation is needed.
+The [Colab voice lab](notebooks/voice_lab.ipynb) also tested three **preset voice**
+models outside the VoiceForge API.
+
+| Preset model | What to listen for |
+|---|---|
+| [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Surprise and joy in Hindi, Indian English, Hinglish and a separate Bhojpuri greeting |
+| [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
+| [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
+
+All 36 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
+Regional pronunciation and emotion still need listener review.
+[How we measured the samples](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
+
+<details>
+<summary>Direct WAV links and offline playback</summary>
+
+For offline listening, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
+If you [download only the player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html),
+select **Use GitHub audio** to stream individual files. The links below open or download WAVs.
 
 | Listen for | Engine · Colab hardware | Take A | Take B |
 |---|---|---|---|
@@ -45,10 +71,20 @@ Choose a sample, then **Play A then B** to hear the contrast. No VoiceForge inst
 | Matching the reference transcript | F5-TTS · T4 | [▶ Before fix](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/f5-spoken-legacy.wav) | [▶ Aligned](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/f5-spoken.wav) |
 | “Dr. Lee” | Piper · CPU | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/piper-raw.wav) | [▶ Spelled out](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/piper-spoken.wav) |
 
-The links open or download short WAVs. All speech is AI-generated. The cloning
-tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
-The player also includes a [Bhojpuri greeting](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-bhojpuri.wav). Regional pronunciation and
-emotion need listener review. See [audio sources and terms](docs/assets/AUDIO_SOURCES.md).
+[Bhojpuri greeting](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-bhojpuri.wav)
+
+</details>
+
+> **Project status: Early public release**
+>
+> The local Studio, API, engine registry, Docker setup, and supported cloning
+> workflows are available. Engine installation, quality, and hardware
+> requirements vary, and some integrations still need broader hardware testing.
+> Milestone history lives in [ROADMAP.md](ROADMAP.md).
+
+**VoiceForge application code is MIT licensed. Each speech engine and model has
+its own terms** — see [NOTICE.md](NOTICE.md) and
+[docs/ENGINE_LICENSING.md](docs/ENGINE_LICENSING.md).
 
 ## Studio
 
@@ -163,41 +199,6 @@ Optional watermarking is a weak fingerprint — not tamper-proof detection.
 Details: [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) ·
 [docs/CONSENT.md](docs/CONSENT.md) ·
 [docs/WATERMARKING.md](docs/WATERMARKING.md).
-
-## Supported engines
-
-### Easiest starting point
-
-- **`openvoice-v2`** — lightest zero-shot path on CPU; CPU e2e verified
-
-### Higher-quality / heavier zero-shot
-
-- `f5-tts`, `xtts-v2` (CPML non-commercial), `chatterbox`, `qwen3-tts`
-- `voxcpm2` (experimental, local-worker opt-in; Hindi + English)
-
-### Advanced / externally managed
-
-- `rvc` (GPU + training), `fish-speech` (self-hosted sidecar),
-  `cosyvoice-3`, `indextts-2`
-
-Full matrix (CPU/GPU, Docker defaults, licences, verification labels):
-**[docs/ENGINES.md](docs/ENGINES.md)**.
-
-| Engine | Clone type | CPU | GPU | Default CPU image | Licence note | Verification |
-|--------|------------|-----|-----|-------------------|--------------|--------------|
-| `openvoice-v2` | Zero-shot | Yes | Yes | Yes | MIT VC + [YourTTS terms](docs/ENGINE_LICENSING.md) | Verified (CPU e2e) |
-| `f5-tts` | Zero-shot | Slow | Recommended | Yes | **CC-BY-NC pretrained weights** | Verified (CPU e2e) |
-| `xtts-v2` | Zero-shot | Slow | Recommended | Yes | **CPML non-commercial** | Verified (CPU e2e) |
-| `chatterbox` | Zero-shot | Worker/MPS | Optional | Worker only; local weights required | MIT | Multilingual V3 wiring; inference unverified |
-| `qwen3-tts` | Zero-shot | Limited/MPS experimental | Recommended | Yes; local snapshot required | Apache-2.0 | Smoke-documented |
-| `voxcpm2` | Zero-shot | Experimental MPS | Recommended | No | Apache-2.0 | Disabled-by-default scaffold |
-| `rvc` | Trained | No | Required | No (GPU image) | MIT architecture | GPU verification needed |
-| `fish-speech` | Sidecar | Depends | Recommended | External | Fish Audio Research License | Digest-pinned sidecar required |
-| `cosyvoice-3` | Zero-shot | Limited | Recommended | Extra install | Apache-2.0 | GPU verification needed |
-| `indextts-2` | Zero-shot | Limited | Recommended | Extra install | Custom Bilibili model license | GPU verification needed |
-
-GPU Docker paths were written carefully but **not** run against real NVIDIA
-hardware during development — please verify on your host.
 
 ## Quick start
 
