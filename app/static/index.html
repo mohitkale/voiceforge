@@ -343,6 +343,14 @@
           placeholder="e.g. warm, calm, and conversational"
         />
 
+        <details style="margin-top:1rem">
+          <summary style="cursor:pointer">Pronunciation hints (optional)</summary>
+          <label for="pronunciations">One phrase = spoken form per line</label>
+          <textarea id="pronunciations" rows="3" maxlength="9700"
+            placeholder="Dr. Lee = Doctor Lee&#10;$12.50 = twelve dollars and fifty cents&#10;3 = three"></textarea>
+          <p class="hint">Matches are case-sensitive. Hints apply to the current text
+            and leave the original wording intact. Clear the box to turn them off.</p>
+        </details>
         <div class="row">
           <button id="synthBtn" type="button">Synthesize</button>
           <button id="refreshVoices" class="secondary" type="button">Refresh voices</button>
@@ -799,6 +807,23 @@
       }
     });
 
+    function readPronunciations() {
+      const entries = Object.create(null);
+      for (const raw of $("pronunciations").value.split(/\r?\n/)) {
+        if (!raw.trim()) continue;
+        const split = raw.indexOf("=");
+        const phrase = raw.slice(0, split).trim();
+        const spoken = raw.slice(split + 1).trim();
+        if (split < 1 || !phrase || !spoken || phrase.length > 100 || spoken.length > 200) {
+          throw new Error("Use phrase = spoken form, up to 100 and 200 characters respectively.");
+        }
+        if (phrase in entries) throw new Error("Use one pronunciation per phrase.");
+        entries[phrase] = spoken;
+      }
+      if (Object.keys(entries).length > 32) throw new Error("Use up to 32 pronunciation hints.");
+      return entries;
+    }
+
     $("synthBtn").addEventListener("click", async () => {
       const voiceId = $("voiceSelect").value;
       if (!voiceId) {
@@ -807,6 +832,7 @@
       }
       $("synthBtn").disabled = true;
       try {
+        const pronunciations = readPronunciations();
         log("Synthesizing…");
         const res = await api("/v1/synthesize", {
           method: "POST",
@@ -814,6 +840,7 @@
           body: JSON.stringify({
             voiceId,
             text: $("synthText").value,
+            ...(Object.keys(pronunciations).length ? { pronunciations } : {}),
             language: $("synthLanguage").value || null,
             style: $("synthStyle").value || null,
           }),

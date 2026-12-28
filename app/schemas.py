@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.db_models import VoiceStatus, VoiceTier
 from app.engines.base import CloneCapabilities
@@ -56,6 +56,21 @@ class SynthesizeRequest(CamelModel):
     speed: float | None = Field(default=None, gt=0.25, le=4.0)
     language: str | None = None
     style: str | None = Field(default=None, max_length=500)
+    pronunciations: dict[str, str] = Field(
+        default_factory=dict,
+        max_length=32,
+        description="Optional case-sensitive phrases and their spoken forms for this request.",
+    )
+
+    @field_validator("pronunciations")
+    @classmethod
+    def validate_pronunciations(cls, entries: dict[str, str]) -> dict[str, str]:
+        for phrase, spoken in entries.items():
+            if not phrase.strip() or phrase != phrase.strip() or len(phrase) > 100:
+                raise ValueError("Use 1–100 characters per phrase without outer whitespace")
+            if not spoken.strip() or len(spoken) > 200:
+                raise ValueError("Use 1–200 characters per spoken form")
+        return entries
 
 
 class MetricsSnapshot(CamelModel):
