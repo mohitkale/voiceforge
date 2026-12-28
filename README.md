@@ -32,6 +32,24 @@ its own terms** — see [NOTICE.md](NOTICE.md) and
 [Engine matrix](docs/ENGINES.md) ·
 [Demo capture](docs/DEMO_CAPTURE.md)
 
+### Try a voice in Google Colab
+
+[English and Hindi voice lab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voice_lab.ipynb) ·
+[Reproduce the CPU and T4 comparison](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/compare_speech.ipynb) ·
+[Results, methods and caveats](docs/SPEECH_COMPARISON.md)
+
+Try American and British English or Hindi on a hosted CPU with Kokoro.
+For Indian English and Hindi style controls, select a T4 and try Svara.
+The lab uses preset voices. The separate cloning comparison uses a
+synthetic reference and includes OpenVoice, F5 and both Qwen3-TTS Base sizes.
+
+Qwen3-TTS 1.7B had the lowest mean word error among the T4 cloning trials
+at **6.7% over five English prompts**. Matching F5’s transcript to the audio
+it retained reduced its mean from **32.5% to 21.7%**. These small tests
+measure transcript accuracy. Naturalness and regional accents need listening.
+
+[![Word errors on one price sentence before and after expansion across seven model and device combinations](docs/assets/price-prompt.svg)](docs/SPEECH_COMPARISON.md)
+
 ### OpenVoice V2 on a hosted CPU
 
 We used the [synthetic English reference](scripts/fixtures/f5_reference_en.wav)
@@ -202,7 +220,10 @@ docker compose -f docker/docker-compose.yml --profile cpu run --rm voiceforge-do
 1. Open http://localhost:8089/
 2. Paste `VOICEFORGE_API_TOKEN` only if the API requires it (localhost can be open)
 3. Select **openvoice-v2**, upload/record, check **consent**, clone
-4. Synthesize and play; delete voices you no longer need
+4. Optionally expand **Pronunciation hints** and enter a phrase per line, such as `Dr. Lee = Doctor Lee`
+5. Synthesize and play, then delete voices you no longer need
+
+[See the pronunciation controls and request format](docs/SPEECH_COMPARISON.md#pronunciation-hints-in-studio-and-the-api)
 
 ## API usage
 
@@ -344,6 +365,7 @@ Issue/PR templates live under `.github/`.
 | [ENGINES.md](docs/ENGINES.md) | Support matrix |
 | [ENGINE_LICENSING.md](docs/ENGINE_LICENSING.md) | Licence matrix |
 | [EXPERIMENTAL_STUDIO.md](docs/EXPERIMENTAL_STUDIO.md) | Mac, Docker CPU, Colab/Kaggle profiles and roadmap |
+| [SPEECH_COMPARISON.md](docs/SPEECH_COMPARISON.md) | CPU and T4 tests, English and Hindi voices, pronunciation hints |
 | [OPENVOICE_BENCHMARK.md](docs/OPENVOICE_BENCHMARK.md) | Colab CPU results and GPU comparison steps |
 | [BENCHMARKING.md](docs/BENCHMARKING.md) | English/Hindi/Hinglish benchmark harness |
 | [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) / [CONSENT.md](docs/CONSENT.md) | Safety & consent |
