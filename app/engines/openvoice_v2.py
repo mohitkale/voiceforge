@@ -101,7 +101,7 @@ class OpenVoiceV2Engine:
         if self._vc is not None:
             return True
         try:
-            import TTS  # noqa: F401
+            from TTS.api import TTS  # noqa: F401
         except Exception:
             return False
         return True
