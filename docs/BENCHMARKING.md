@@ -1,5 +1,9 @@
 # Reproducible benchmark harness
 
+For a short check of a running server, see the
+[OpenVoice CPU measurements and GPU repeat procedure](OPENVOICE_BENCHMARK.md).
+That test measures one English sentence. The suite below covers multiple languages.
+
 The benchmark harness never loads a TTS/ASR model. It creates an immutable run
 plan and scores audio/transcripts generated separately by a provider.
 

@@ -1,44 +1,26 @@
-# Demo audio & visual sources
+# Studio captures and audio sources
 
-## Studio screenshot
+The [synthetic English fixture](../../scripts/fixtures/f5_reference_en.wav) is
+15.264 seconds of 24 kHz mono PCM16 speech. [NOTICE](../../NOTICE.md#test-fixture-audio)
+identifies it as synthesized speech. It contains no recording of a real person.
 
-| File | Source |
-|------|--------|
-| `docs/assets/voiceforge-studio.png` | Captured from a running VoiceForge Studio at `http://127.0.0.1:8089/` (local uvicorn). Resized for README. |
+The browser tests ran on Google Colab against private loopback instances of
+VoiceForge 0.3.1. Each started with an empty voice list. Both used OpenVoice V2
+with YourTTS and the sentence “The birch canoe slid on the smooth planks.”
 
-The capture may show local voice metadata from a maintainer machine. Recapture with empty `data/voices` for a cleaner public preview if desired (see [DEMO_CAPTURE.md](DEMO_CAPTURE.md)).
+| Asset | What the capture shows |
+|---|---|
+| [Studio](voiceforge-studio.png) | Full Studio after Chromium played a synthesized WAV. |
+| [Reference](reference.png) | The synthetic fixture selected with consent checked. |
+| [Engine and log](clone.png) | OpenVoice selected, clone ready and a WAV returned. A second capture used a taller viewport to include the log. |
+| [Playback](synthesis.png) | The ready voice, entered prompt and the player at the end. |
+| [Timing chart](colab-openvoice.svg) | Request times and output lengths from the [six API observations](../benchmarks/colab-openvoice.json). |
 
-## Clone-flow GIF
+The browser captures are separate from the timed API requests. Voice IDs, durations
+and WAV sizes can differ between runs. The two ready flags represent dependency
+checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experiment.
 
-| File | Status |
-|------|--------|
-| `docs/assets/clone-flow.gif` | **Not captured yet** — follow DEMO_CAPTURE.md (screen recording). README links the existing SVG flow diagram until then. |
-
-## Engine comparison graphic
-
-| File | Status |
-|------|--------|
-| `docs/assets/engine-comparison.svg` | Inline-attribute SVG (GitHub-camo safe). README uses **Mermaid** for reliable rendering. |
-
-## Audio samples
-
-| File | Status |
-|------|--------|
-| `docs/assets/audio/*` | **Not generated in this pass.** Local uvicorn had `0/9` engines ready (ML stacks not installed in the lightweight `.venv`). Fabricating MP3s is prohibited. |
-
-To generate verified samples (Docker CPU, models downloaded):
-
-```bash
-make start-cpu
-# wait for health; pre-download if needed
-python scripts/e2e_smoke_test.py --engine openvoice-v2 \
-  --reference-wav scripts/fixtures/f5_reference_en.wav \
-  --text "The birch canoe slid on the smooth planks." \
-  --output-wav docs/assets/audio/openvoice-v2-demo.wav
-```
-
-Repeat for `f5-tts` and `xtts-v2` when ready. Skip engines that fail and document why.
-
-### Reference voice for demos
-
-Prefer `scripts/fixtures/f5_reference_en.wav` — synthetic speech, not a real person (NOTICE.md).
+The repository contains the test fixture, pictures, scores and WAV hashes.
+The generated recordings, model weights, runtime database and credentials stay out
+of Git. Review [model terms](../ENGINE_LICENSING.md) before using any outputs.
+See the [capture procedure](../DEMO_CAPTURE.md) to repeat the workflow.
