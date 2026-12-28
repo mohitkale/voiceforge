@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>VoiceForge browser checks</title>
+<body>
+<output id="result">Waiting for the listening page</output>
+<script>
+'use strict';
+const result = document.getElementById('result');
+function check(ok, context) {
+  if (!ok) throw Error(context);
+}
+function testPage(width, route) {
+  return new Promise((resolve,reject) => {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = 844;
+    frame.src = '../docs/listen/index.html#' + route;
+    frame.onload = () => {
+      try {
+        const doc = frame.contentDocument;
+        const el = id => doc.getElementById(id);
+        const fits = () => check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth,
+                                 'Horizontal overflow at ' + width + 'px / ' + route);
+        fits();
+        check(el('audio').paused, 'Unexpected autoplay');
+        check(el('takes').children.length === 2, 'Expected a pair for ' + route);
+        check(el('list').querySelectorAll('button').length > 1, 'Missing prompts');
+        const first = el('save').download;
+        const prompt = el('prompt').textContent;
+        el('audio').muted = true;
+        el('pair').click();
+        check(el('save').download === first, 'Wrong A file');
+        el('audio').dispatchEvent(new Event('ended'));
+        check(el('save').download !== first && el('prompt').textContent === prompt,
+              'B must change the audio and keep the prompt');
+        el('play').click();
+        el('next').click();
+        check(el('save').download !== first, 'Next failed');
+        el('prev').click();
+        check(el('save').download === first, 'Previous failed');
+        for (const button of el('tabs').children) {
+          if (button.hidden) continue;
+          button.click();
+          if (button.textContent !== 'All') {
+            check(el('kind').textContent.includes(button.textContent), 'Wrong language');
+          }
+          fits();
+        }
+        el('toggle').click();
+        check(!el('models').hidden, 'Missing model menu');
+        fits();
+        frame.remove();
+        resolve();
+      } catch (error) { reject(error); }
+    };
+    document.body.append(frame);
+  });
+}
+(async () => {
+  for (const width of [320,390,768,1024,1440]) {
+    for (const route of ['expression','pauses','weights','compare-voices']) {
+      await testPage(width,route);
+    }
+  }
+  result.textContent = 'Passed 20 responsive comparisons';
+})().catch(error => { result.textContent = String(error); });
+</script>
+</body>
+</html>

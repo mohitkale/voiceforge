@@ -56,6 +56,16 @@ class SynthesizeRequest(CamelModel):
     speed: float | None = Field(default=None, gt=0.25, le=4.0)
     language: str | None = None
     style: str | None = Field(default=None, max_length=500)
+    pause_limit_ms: int | None = Field(
+        default=320,
+        ge=200,
+        le=1500,
+        strict=True,
+        description=(
+            "VoxCPM2 only. Trim internal quiet gaps at least 90 ms over this target. "
+            "Send null to preserve original timing."
+        ),
+    )
     pronunciations: dict[str, str] = Field(
         default_factory=dict,
         max_length=32,

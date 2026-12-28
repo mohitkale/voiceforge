@@ -85,7 +85,7 @@ app = FastAPI(
         "VoxCPM2 (opt-in), Fish Speech, CosyVoice 3, IndexTTS2, RVC.\n\n"
         "See the project README for licensing, consent, and deployment notes."
     ),
-    version="0.3.1",
+    version="0.4.0",
     lifespan=lifespan,
     openapi_tags=OPENAPI_TAGS,
 )

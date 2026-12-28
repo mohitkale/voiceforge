@@ -5,7 +5,7 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-**[▶ Listen to 100 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Benchmarks](docs/SPEECH_COMPARISON.md)
+**[▶ Listen to 151 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/VOXCPM2.md)
 
 VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
@@ -25,7 +25,7 @@ capabilities and its `configured` and `ready` flags.
 | F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
 | [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi | [24 takes](https://mohitkale.github.io/voiceforge/#chatterbox) |
 | XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
-| VoxCPM2 | `voxcpm2` | Experimental opt-in worker | [18 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
+| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [69 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
 | Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
 | CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
 | IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
@@ -33,9 +33,28 @@ capabilities and its `configured` and `ready` flags.
 
 ## Listen to the voices
 
+**[Expression](https://mohitkale.github.io/voiceforge/#expression)** · **[Before and after pause trimming](https://mohitkale.github.io/voiceforge/#pauses)** · **[VoxCPM2 checkpoints](https://mohitkale.github.io/voiceforge/#weights)** · [T4 results](docs/VOXCPM2.md) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voxcpm2_revisions.ipynb)
+
+Start with “हम जीत गए। चलो, आज जश्न मनाते हैं।” Select **Play A then B**.
+The pause before चलो drops from **1.08 to 0.32 seconds** without speeding up the words.
+Try “We won” to compare neutral and excited deliveries.
+
+**VoiceForge 0.4.0 keeps VoxCPM2 `9454c2d`.** On one Colab T4, the earlier and newer
+weights tied at 1.79% English word error. Hindi character error was 2.59% versus
+5.12% with Whisper large-v3-turbo on the unedited takes. Whisper small ranked
+them the other way. The [report](docs/VOXCPM2.md) covers all 40 matched renders,
+the four stronger delivery tests and how trimming affected recognition.
+
+In Studio, choose a ready VoxCPM2 voice to try **Warm conversation**, **Cheerful**,
+**Excited** or **Surprised**. Long internal pauses default to a 320 ms target.
+Choose **Keep original timing** or send `"pauseLimitMs": null` in `POST /v1/synthesize`
+to preserve intentional breaks.
+
+### Compare different engines
+
 **[Chatterbox V3 vs VoxCPM2 · 18 matched pairs](https://mohitkale.github.io/voiceforge/#compare-voices)** · [English and Hindi results](docs/BILINGUAL_CLONING.md) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/bilingual_cloning.ipynb)
 
-VoxCPM2 had the lowest transcript error in the new four-model run. Its English mean was **2.5% word error** on five lines. Whisper large-v3-turbo measured **5.1% character error** on six Hindi lines. Listen for pacing and expression separately. The [report](docs/BILINGUAL_CLONING.md) explains the different app and benchmark checkpoints.
+VoxCPM2 had the lowest transcript error in the earlier four-model run. Its English mean was **2.5% word error** on five lines. Whisper large-v3-turbo measured **5.1% character error** on six Hindi lines. Listen for pacing and expression separately. The [four-model report](docs/BILINGUAL_CLONING.md) used the newer checkpoint and a different set of English prompts.
 
 Try the Hindi question “अच्छा, तो आप कल सुबह आ रहे हैं?” in both voices. Then switch to English and listen for the price and quantity in the Dr. Lee test. All pairs use the same synthetic reference and seed. Style controls differ by engine.
 
@@ -54,19 +73,23 @@ The [cloning notebook](notebooks/bilingual_cloning.ipynb) and [voice lab](notebo
 | [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
 | [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
 
-All 100 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
+All 151 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
 Regional pronunciation and emotion still need listener review.
 [Earlier Colab comparisons](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
 
 <details>
 <summary>Direct WAV links and offline playback</summary>
 
-For offline listening, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
+[Download the complete offline player](https://github.com/mohitkale/voiceforge/releases/download/v0.4.0/VoiceForge-Listen.html) and open it in a browser.
+
+Alternatively, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
 If you [download only the player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html),
 select **Use GitHub audio** to stream individual files. The links below open or download WAVs.
 
 | Listen for | Engine · Colab hardware | Take A | Take B |
 |---|---|---|---|
+| Hindi · pause before चलो | VoxCPM2 · T4 | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-joy.wav) | [▶ Shorter pause](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-joy-paced.wav) |
+| English · “We won” | VoxCPM2 · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-won-paced.wav) | [▶ Excited](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-won-bold-paced.wav) |
 | Hindi · अच्छा, तो आप कल सुबह आ रहे हैं? | Svara · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-m.wav) | [▶ Surprise](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-surprise.wav) |
 | Hindi · changing one word | Svara · T4 | [▶ जश्न](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-clear.wav) | [▶ खुशी](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-easy-clear.wav) |
 | Indian English · “We won.” | Svara · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-in.wav) | [▶ Happy](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-in-happy.wav) |

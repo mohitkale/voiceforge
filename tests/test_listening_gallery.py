@@ -13,6 +13,7 @@ PLAYER = ROOT / "docs" / "listen"
 AUDIO = PLAYER / "audio"
 BENCHMARK = ROOT / "docs" / "benchmarks" / "colab-speech.json"
 BILINGUAL = BENCHMARK.with_name("colab-bilingual.json")
+REVISIONS = BENCHMARK.with_name("voxcpm2-revisions.json")
 
 
 def _catalog():
@@ -32,18 +33,44 @@ def test_gallery_uses_verified_audio_and_metadata():
     }
     bilingual = json.loads(BILINGUAL.read_text(encoding="utf-8"))
     records.update({row["sha256"]: ("t4", row) for row in bilingual["rows"]})
+    revisions = json.loads(REVISIONS.read_text(encoding="utf-8"))
+    trial_files = {}
+    for row in revisions["rows"] + revisions["followup"]:
+        trial_files[row["file"]] = row
+        if "paced" in row:
+            paced = row["paced"]
+            trial_files[paced["file"]] = {**row, **paced, "source": row["file"]}
     files = set()
+    seen = set()
     for group in _catalog():
         assert group["language"] in {"Hindi", "English", "Bhojpuri"}
         assert 1 <= len(group["clips"]) <= 2
         for clip in group["clips"]:
             name = clip["file"]
             assert re.fullmatch(r"[a-z0-9-]+\.wav", name)
-            assert name not in files
+            # A deterministic rerender can share its WAV with the earlier Colab run.
+            key = (name, clip.get("trial"))
+            assert key not in seen
+            seen.add(key)
             files.add(name)
             path = AUDIO / name
             assert hashlib.sha256(path.read_bytes()).hexdigest() == clip["sha256"]
-            device, record = records[clip["sha256"]]
+            if "trial" in clip:
+                device, record = "t4", trial_files[name]
+                assert clip["sha256"] == record["sha256"]
+                assert clip["revision"] == revisions["revisions"][record["model"]][:12]
+                assert clip["gaps"] == record["gaps_ms"]
+                assert clip["peaks"] == record["peaks"]
+                assert clip["input"] == record["input"]
+                assert clip["runtime"] == record["runtime"]
+                assert clip["asr"] == {"Whisper " + k: v for k, v in record["asr"].items()}
+                assert clip.get("source") == record.get("source")
+                metric, model = (
+                    ("wer", "base.en") if record["language"] == "en" else ("cer", "large-v3-turbo")
+                )
+                assert abs(clip[metric] - record["error"][model] * 100) < 0.051
+            else:
+                device, record = records[clip["sha256"]]
             assert clip["device"] == {"cpu": "2 vCPU", "t4": "Tesla T4"}[device]
             assert clip["prompt"] == record["text"]
             assert clip["seconds"] == record.get("duration", record.get("seconds"))
@@ -64,6 +91,7 @@ def test_gallery_uses_verified_audio_and_metadata():
                 assert audio.getnchannels() == 1 and audio.getsampwidth() == 2
                 assert audio.getframerate() == clip["hz"]
                 assert abs(audio.getnframes() / clip["hz"] - clip["seconds"]) < 0.001
+    assert {name for name, trial in seen if trial} == set(trial_files)
     assert files and files == {p.name for p in AUDIO.glob("*.wav")}
 
 
@@ -98,7 +126,9 @@ def test_readme_model_links_match_the_player_and_recordings():
         r'<a href="#([a-z0-9-]+)" data-engine="([^"]+)"(?: data-model="([^"]+)")?>', html
     )
     assert "compare-voices" in linked and 'href="#compare-voices"' in html
-    assert linked == {slug for slug, _, _ in routes} | {"compare-voices"}
+    modes = {"compare-voices", "weights", "pauses", "expression"}
+    assert all(f'href="#{mode}"' in html for mode in modes)
+    assert linked == {slug for slug, _, _ in routes} | modes
     groups = _catalog()
     families = {engine for _, engine, model in routes if not model}
     assert families == {group["engine"] for group in groups}
@@ -113,7 +143,9 @@ def test_bilingual_pairs_share_prompts_and_reference():
     groups = _catalog()
     cases = {}
     for engine in ("Chatterbox", "VoxCPM2"):
-        clips = [c for g in groups if g["engine"] == engine for c in g["clips"]]
+        clips = [
+            c for g in groups if g["engine"] == engine for c in g["clips"] if "case" in c
+        ]
         if engine == "Chatterbox":
             extra = [c for c in clips if c["case"].endswith("-cfg0")]
             assert len(extra) == 6
@@ -132,3 +164,23 @@ def test_bilingual_pairs_share_prompts_and_reference():
     }
     fixture = ROOT / "scripts" / "fixtures" / "f5_reference_en.wav"
     assert hashlib.sha256(fixture.read_bytes()).hexdigest() == records["reference_sha256"]
+
+
+def test_matched_checkpoints_and_styles():
+    data = json.loads(REVISIONS.read_text(encoding="utf-8"))
+    fixture = ROOT / "scripts/fixtures/f5_reference_en.wav"
+    assert hashlib.sha256(fixture.read_bytes()).hexdigest() == data["reference_sha256"]
+    weights = {g["promptId"]: g for g in _catalog() if g.get("trial") == "weights"}
+    assert len(weights) == 20
+    assert sum(name.endswith("-guided") for name in weights) == 6
+    studio = (ROOT / "app/static/index.html").read_text(encoding="utf-8")
+    for name, group in weights.items():
+        a, b = group["clips"]
+        assert a["revision"] != b["revision"]
+        assert a["seed"] == b["seed"] == data["seed"]
+        assert a["input"] == b["input"]
+        assert a["prompt"] == b["prompt"]
+        if name.endswith("-guided"):
+            neutral = weights[name.removesuffix("-guided")]
+            assert a["prompt"] == neutral["clips"][0]["prompt"]
+            assert a["style"] == b["style"] and a["style"] in studio

@@ -1,5 +1,8 @@
 # Reproducible benchmark harness
 
+For the matched English and Hindi T4 run, see the [VoxCPM2 report](VOXCPM2.md)
+and [replay notebook](../notebooks/voxcpm2_revisions.ipynb).
+
 For a short check of a running server, see the
 [OpenVoice CPU measurements and GPU repeat procedure](OPENVOICE_BENCHMARK.md).
 That test measures one English sentence. The suite below covers multiple languages.

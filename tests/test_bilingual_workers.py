@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 from scripts import chatterbox_worker, voxcpm2_worker
@@ -61,9 +62,12 @@ def test_chatterbox_setup_selects_multilingual_v3(monkeypatch, tmp_path):
     assert {"t3_mtl23ls_v3.safetensors", "ve.pt", "s3gen.pt"} <= set(downloaded["allow_patterns"])
 
 
-def test_bilingual_notebook_is_clean_and_parses():
+@pytest.mark.parametrize(
+    ("name", "count"), [("bilingual_cloning", 3), ("voxcpm2_revisions", 4)]
+)
+def test_bilingual_notebook_is_clean_and_parses(name, count):
     root = Path(__file__).resolve().parents[1]
-    notebook = json.loads((root / "notebooks/bilingual_cloning.ipynb").read_text(encoding="utf-8"))
+    notebook = json.loads((root / f"notebooks/{name}.ipynb").read_text(encoding="utf-8"))
     scripts = []
     for cell in notebook["cells"]:
         if cell["cell_type"] != "code":
@@ -74,4 +78,7 @@ def test_bilingual_notebook_is_clean_and_parses():
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                 if node.func.attr == "write_text" and isinstance(node.args[0], ast.Constant):
                     scripts.append(ast.parse(node.args[0].value))
-    assert len(scripts) == 3  # Render, transcribe and score.
+    assert len(scripts) == count
+    if name == "voxcpm2_revisions":
+        module = ast.parse((root / "app/engines/pauses.py").read_text(encoding="utf-8"))
+        assert ast.dump(module) in {ast.dump(s) for s in scripts}

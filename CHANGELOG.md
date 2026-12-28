@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-29
+
+### Added
+
+- Four VoxCPM2 delivery presets in Studio and a per-request `pauseLimitMs` control.
+- [Matched English and Hindi benchmark](docs/VOXCPM2.md) on a hosted T4 with
+  two immutable checkpoints, raw and paced audio, transcripts and a replay notebook.
+- Responsive [listening room](https://mohitkale.github.io/voiceforge/) with
+  151 unique clips, expression and timing comparisons, and offline playback.
+
+### Changed
+
+- Retained the earlier VoxCPM2 weights at their full revision. Explicit downloads
+  now select the model, AudioVAE and JSON assets used in the benchmark.
+- VoxCPM2 shortens internal quiet gaps of at least 410 ms to 320 ms by default.
+  Set `pauseLimitMs` to `null` for the original timing. Other engines are unchanged.
+
 ## [0.3.1] — 2026-07-24
 
 ### Added

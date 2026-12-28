@@ -146,7 +146,7 @@ python -m pip install --no-deps --force-reinstall -r requirements-chatterbox-v3.
 | Languages | 30 upstream languages including Hindi and English |
 | Features | Reference cloning and style text; sample-free voice-design API remains roadmap |
 | Config | `VOICEFORGE_VOXCPM2_PYTHON`, `VOICEFORGE_VOXCPM2_MODEL_DIR`, explicit engine allowlist |
-| Colab | [English and Hindi samples](https://mohitkale.github.io/voiceforge/#voxcpm2) · [checkpoint differences](BILINGUAL_CLONING.md) |
+| Colab | [English and Hindi samples](https://mohitkale.github.io/voiceforge/#voxcpm2) · pinned to `9454c2d` · [checkpoint selection and delivery controls](VOXCPM2.md) |
 | Safety | Worker accepts a local directory only; no startup download |
 
 ### `rvc`
