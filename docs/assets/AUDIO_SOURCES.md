@@ -22,19 +22,21 @@ checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experimen
 
 ## Public listening samples
 
-The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 100 mono PCM16 WAVs
+The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 151 mono PCM16 WAVs
 from the saved Colab sessions. Each file matches a SHA-256 in the
-[first benchmark](../benchmarks/colab-speech.json) or the [bilingual follow-up](../benchmarks/colab-bilingual.json). The sample table in the
+[first benchmark](../benchmarks/colab-speech.json), [bilingual follow-up](../benchmarks/colab-bilingual.json)
+or [checkpoint comparison](../benchmarks/voxcpm2-revisions.json). The sample table in the
 player contains the original input, device, voice or synthetic reference,
 duration, sample rate and available transcripts. Waveforms show peak levels
-relative to each file. We kept the original bytes, including pronunciation
-mistakes. No speaker upload, private notebook, model weights or API key is
+relative to each file. We kept the original WAVs, including pronunciation
+mistakes. The separately labelled 320 ms takes shorten long internal quiet gaps.
+The player reuses a file when a new render matches its SHA-256. No speaker upload, private notebook, model weights or API key is
 included.
 
 | Source | Configuration |
 |---|---|
 | [Resemble AI Chatterbox Multilingual V3](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18) | English and Hindi, 24 kHz, [V3 loader](https://github.com/resemble-ai/chatterbox/commit/3f35dfc8fbe63e5b29793289dc68f1875bb317a5), standard and adjusted guidance. |
-| [OpenBMB VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) | English and Hindi, 48 kHz, 10 inference steps, guidance 2, no denoiser. The app uses an earlier [snapshot](https://huggingface.co/openbmb/VoxCPM2/tree/9454c2d374038929bb93af51020a36474ca0457d). |
+| [OpenBMB VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) | English and Hindi, 48 kHz, 10 inference steps, guidance 2, no denoiser. The [comparison](../VOXCPM2.md) also includes the earlier [snapshot](https://huggingface.co/openbmb/VoxCPM2/tree/9454c2d374038929bb93af51020a36474ca0457d). |
 | [Resemble AI Chatterbox Turbo](https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd) | English comparison, 24 kHz. The raw price and birch-canoe takes repeat synthetic reference speech. |
 | [k2-fsa OmniVoice](https://huggingface.co/k2-fsa/OmniVoice/tree/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1) | English and Hindi, 24 kHz, transcript supplied. Research demonstration with [noncommercial model weights](https://huggingface.co/k2-fsa/OmniVoice#license). See also the [audio tokenizer terms](https://huggingface.co/k2-fsa/OmniVoice/blob/main/audio_tokenizer/LICENSE). |
 | [Kenpath Svara v1](https://huggingface.co/kenpath/svara-tts-v1) | T4, FP16, SNAC 24 kHz. Indian English, Hindi and a separate Bhojpuri sample. Style tags describe inputs. |
