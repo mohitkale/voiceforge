@@ -15,7 +15,7 @@ runtime; those weights and some optional training tools have their own terms.
 | Engine id | Model / stack | Typical license | Commercial use? |
 |-----------|---------------|-----------------|-----------------|
 | `openvoice-v2` | OpenVoice V2 voice conversion (MyShell, via Coqui) | MIT | Yes (VC weights) |
-| `openvoice-v2` | YourTTS base TTS (used to generate speech before VC) | Check Coqui / model card | Verify before commercial use |
+| `openvoice-v2` | YourTTS base TTS (used to generate speech before VC) | [CC BY-NC-ND 4.0 per Coqui](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json) | Noncommercial |
 | `f5-tts` | F5-TTS v1 base (SWivid) | Apache-2.0 / CC (see upstream) | Generally yes — confirm upstream |
 | `xtts-v2` | XTTS-v2 (Coqui) | **CPML — non-commercial / research only** | **No** |
 | `rvc` | RVC architecture / trained per-voice checkpoints | MIT (architecture); your trained weights are yours | Yes for architecture; respect base TTS used for synth |

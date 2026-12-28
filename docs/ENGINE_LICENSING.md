@@ -13,11 +13,16 @@ use. `GET /v1/providers` exposes structured adapter, implementation, and weight
 licence metadata; `GET /v1/engines` retains a compact display string for older
 clients.
 
+The [Coqui model registry](https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json)
+lists OpenVoice V2 conversion weights under MIT and the YourTTS base under
+CC BY-NC-ND 4.0. VoiceForge uses both in the measured pipeline. Check the
+terms for each model and the intended use before distributing outputs.
+
 ## Quick matrix
 
 | Engine ID | Adapter code (this repo) | Engine / library (typical) | Model weights (typical) | Commercial use? | Redistribution of weights | Attribution | Downloaded separately? | Explicit acceptance |
 |-----------|--------------------------|----------------------------|-------------------------|-----------------|---------------------------|-------------|------------------------|---------------------|
-| `openvoice-v2` | MIT | coqui-tts / OpenVoice VC stack | OpenVoice VC: MIT; YourTTS base: verify Coqui card | VC: generally yes; verify base | Follow upstream | Follow upstream | Yes (runtime) | No special flag beyond general Coqui usage |
+| `openvoice-v2` | MIT | coqui-tts / OpenVoice VC stack | OpenVoice VC: MIT; YourTTS base: CC BY-NC-ND 4.0 per Coqui | The YourTTS base has a noncommercial restriction | Follow upstream | Follow upstream | Yes (runtime) | No special flag beyond general Coqui usage |
 | `f5-tts` | MIT | F5-TTS code: MIT | **CC-BY-NC-4.0** for the official pretrained weights | **No** for the official weights | Follow CC-BY-NC-4.0 | Required | Yes | No |
 | `xtts-v2` | MIT | `coqui-tts` library often MPL-2.0 | **CPML — non-commercial / research** | **No** (weights) | Restricted by CPML | CPML terms | Yes (~2GB) | `COQUI_TOS_AGREED=1` for non-interactive download |
 | `rvc` | MIT | RVC architecture / worker tools | Architecture MIT; your fine-tune is yours; base TTS may differ | Architecture: generally yes; respect base TTS | Worker may vendor git tooling — review | Follow upstream | Base weights + your train | Review worker deps |
