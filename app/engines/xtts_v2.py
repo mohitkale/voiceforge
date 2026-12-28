@@ -84,7 +84,7 @@ class XttsV2Engine:
         if self._tts is not None:
             return True
         try:
-            import TTS  # noqa: F401
+            from TTS.api import TTS  # noqa: F401
         except Exception as exc:  # pragma: no cover - depends on optional extra
             self._unavailable_reason = (
                 "XTTS-v2 dependencies not installed (torch/coqui-tts). "

@@ -31,6 +31,7 @@ dependencies = [
 # defunct) Coqui repo.
 xtts = [
   "coqui-tts==0.27.5",
+  "six==1.17.0",  # Imported by Coqui text normalization, even with newer python-dateutil.
   "torchaudio==2.8.0",
   # Pinned: coqui-tts only declares transformers>=4.57, but transformers 5.x
   # dropped `isin_mps_friendly`, which coqui-tts's Tortoise/XTTS layers still
@@ -44,6 +45,7 @@ f5 = [
 # OpenVoice V2 reuses the coqui-tts stack (same pins as `xtts`).
 openvoice = [
   "coqui-tts==0.27.5",
+  "six==1.17.0",  # Imported by Coqui text normalization, even with newer python-dateutil.
   "torchaudio==2.8.0",
   "transformers==4.57.3",
 ]
@@ -64,7 +66,8 @@ indextts = []
 dev = [
   "pytest==9.1.1",
   "pytest-asyncio==1.4.0",
-  "httpx==0.28.1",
+  "httpx==0.28.1",  # API scripts and sidecars
+  "httpx2==2.18.4",  # Starlette TestClient
   "ruff==0.15.20",
   "pip-audit==2.10.1",
 ]

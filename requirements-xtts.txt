@@ -18,3 +18,5 @@ torchaudio==2.8.0
 # newest line confirmed compatible.
 transformers==4.57.3
 coqui-tts==0.27.5
+# Used directly by Coqui text normalization.
+six==1.17.0
