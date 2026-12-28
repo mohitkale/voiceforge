@@ -24,6 +24,32 @@ you choose. No cloud TTS account. No per-character billing.
 its own terms** — see [NOTICE.md](NOTICE.md) and
 [docs/ENGINE_LICENSING.md](docs/ENGINE_LICENSING.md).
 
+## Listen to the voices
+
+**[Download the HTML player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html)** · [All 36 WAVs](docs/listen/audio) · [How we measured them](docs/SPEECH_COMPARISON.md)
+
+Open the downloaded HTML and select **Use GitHub audio** to stream a clip on demand.
+For offline listening, keep [index.html](docs/listen/index.html) beside its `audio/` folder.
+Choose a sample, then **Play A then B** to hear the contrast. No VoiceForge installation is needed.
+
+| Listen for | Engine · Colab hardware | Take A | Take B |
+|---|---|---|---|
+| Hindi · अच्छा, तो आप कल सुबह आ रहे हैं? | Svara · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-m.wav) | [▶ Surprise](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-surprise.wav) |
+| Hindi · changing one word | Svara · T4 | [▶ जश्न](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-clear.wav) | [▶ खुशी](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-easy-clear.wav) |
+| Indian English · “We won.” | Svara · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-in.wav) | [▶ Happy](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-in-happy.wav) |
+| English · “park” and “afternoon” | Kokoro · CPU | [▶ US · Heart](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-af-heart.wav) | [▶ UK · Emma](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-bf-emma.wav) |
+| Hindi · two preset speakers | Kokoro · CPU | [▶ Alpha](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-hf-alpha.wav) | [▶ Omega](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-hm-omega.wav) |
+| Does the price sound like $12.50? | Qwen3-TTS 1.7B · T4 | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/q17-raw.wav) | [▶ Spelled out](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/q17-spoken.wav) |
+| Price and quantity | OpenVoice V2 · CPU | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/openvoice-raw.wav) | [▶ Spelled out](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/openvoice-spoken.wav) |
+| “She read the red book” | Kokoro · CPU | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-past.wav) | [▶ With hint](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/kokoro-past-hint.wav) |
+| Matching the reference transcript | F5-TTS · T4 | [▶ Before fix](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/f5-spoken-legacy.wav) | [▶ Aligned](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/f5-spoken.wav) |
+| “Dr. Lee” | Piper · CPU | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/piper-raw.wav) | [▶ Spelled out](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/piper-spoken.wav) |
+
+The links open or download short WAVs. All speech is AI-generated. The cloning
+tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
+The player also includes a [Bhojpuri greeting](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-bhojpuri.wav). Regional pronunciation and
+emotion need listener review. See [audio sources and terms](docs/assets/AUDIO_SOURCES.md).
+
 ## Studio
 
 [![VoiceForge Studio with the synthetic reference, OpenVoice V2 selected and a completed three-second WAV](docs/assets/voiceforge-studio.png)](docs/DEMO_CAPTURE.md)

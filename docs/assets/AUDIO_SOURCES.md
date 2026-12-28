@@ -20,7 +20,35 @@ The browser captures are separate from the timed API requests. Voice IDs, durati
 and WAV sizes can differ between runs. The two ready flags represent dependency
 checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experiment.
 
-The repository contains the test fixture, pictures, scores and WAV hashes.
-The generated recordings, model weights, runtime database and credentials stay out
-of Git. Review [model terms](../ENGINE_LICENSING.md) before using any outputs.
-See the [capture procedure](../DEMO_CAPTURE.md) to repeat the workflow.
+## Public listening samples
+
+The [listening gallery](../listen/index.html) contains 36 selected mono PCM16 WAVs
+from the saved Colab sessions. Each file matches a SHA-256 in the
+[benchmark record](../benchmarks/colab-speech.json). The sample table in the
+player contains the original input, device, voice or synthetic reference,
+duration, sample rate and available transcripts. Waveforms show peak levels
+relative to each file. We kept the original bytes, including pronunciation
+mistakes. No speaker upload, private notebook, model weights or API key is
+included.
+
+| Source | Configuration |
+|---|---|
+| [Kenpath Svara v1](https://huggingface.co/kenpath/svara-tts-v1) | T4, FP16, SNAC 24 kHz. Indian English, Hindi and a separate Bhojpuri sample. Style tags describe inputs. |
+| [Hexgrad Kokoro](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) | CPU, [Kokoro ONNX v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Two American, two British and four Hindi presets. |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) | CPU, [en_US-ljspeech-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium). |
+| Qwen3-TTS Base · [0.6B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base) and [1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Synthetic reference. CPU past-tense pair and T4 price comparisons. |
+| [MyShell OpenVoice V2](https://github.com/myshell-ai/OpenVoice) with [YourTTS](https://github.com/Edresson/YourTTS) | VoiceForge adapter, Coqui 0.27.5, CPU and synthetic reference. |
+| [SWivid F5-TTS](https://huggingface.co/SWivid/F5-TTS) | v1 Base with Vocos on T4. The aligned take omits one repetition from the transcript to match F5's retained audio. |
+
+These are research and listening examples. Review the [engine and weight terms](../ENGINE_LICENSING.md)
+before reuse, particularly the restrictions on YourTTS and F5 pretrained weights.
+The repository's software licence does not grant additional rights to third-party models or voices.
+
+### Offline playback
+
+Download the repository ZIP and open `docs/listen/index.html` after extracting it.
+Keep the sibling `audio/` directory intact. There is no server, analytics or autoplay.
+For a single HTML download, select **Use GitHub audio** to load WAVs from this
+repository's main branch as you play them. An internet connection is needed in that mode.
+
+[Reproduce the speech comparisons](../SPEECH_COMPARISON.md) · [Capture Studio](../DEMO_CAPTURE.md)
