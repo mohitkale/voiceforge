@@ -3,7 +3,7 @@
 The application adapter is MIT; the official pretrained weights are
 CC-BY-NC-4.0. Requires a
 transcript of the reference audio (`ref_text`); VoiceForge auto-transcribes
-the uploaded sample at voice-creation time and caches it in the artifact.
+the speech retained by F5 at voice creation and caches the text in the artifact.
 
 Heavy imports are deferred to first use, matching the XTTS-v2 engine pattern.
 """
@@ -17,6 +17,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 
 from app.config import get_settings
 from app.engines.asr import (
@@ -43,6 +44,22 @@ F5_NATIVE_SAMPLE_RATE = 24000
 
 # Base checkpoint is trained on English + Chinese (Emilia dataset).
 SUPPORTED_LANGUAGES = ["en", "zh"]
+
+
+def _reference_for_asr(path: Path) -> Path:
+    """Match F5 1.1.20's silence-aware clipping before transcribing a long WAV."""
+    if sf.info(str(path)).duration <= 12.0:
+        return path
+
+    from f5_tts.infer.utils_infer import preprocess_ref_audio_text
+
+    # A non-empty placeholder disables the SDK's own ASR and is never synthesized.
+    # F5 owns the cached temporary WAV. Keep the original for model.infer(), which
+    # uses the same preprocessor and cache key, including after a service restart.
+    processed, _ = preprocess_ref_audio_text(
+        str(path), ref_text=".", show_info=lambda *_args, **_kwargs: None
+    )
+    return Path(processed)
 
 
 class F5TtsEngine:
@@ -151,7 +168,7 @@ class F5TtsEngine:
         def _transcribe() -> str:
             # CPU ASR avoids T4 VRAM contention with F5-TTS on CUDA.
             text = transcribe_reference_audio(
-                str(ref_audio),
+                str(_reference_for_asr(ref_audio)),
                 language=asr_language,
                 device="cpu",
             )
