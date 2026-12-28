@@ -103,9 +103,9 @@ See [installation steps](ENGINES.md#chatterbox). VoxCPM 2.0.3 takes its seed
 from the process RNGs. The worker now seeds them before calling the generator
 and disables compilation for one-shot processes.
 
-VoxCPM2 remains opt-in. The gallery uses [7936080](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd).
-The worker smoke test uses the app’s existing [9454c2d](https://huggingface.co/openbmb/VoxCPM2/tree/9454c2d374038929bb93af51020a36474ca0457d).
-Their weight files differ. Repeat the matched suite before carrying these scores over to the app revision.
+VoxCPM2 remains opt-in. This four-model comparison used [7936080](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd).
+The worker smoke test used the earlier app pin [9454c2d](https://huggingface.co/openbmb/VoxCPM2/tree/9454c2d374038929bb93af51020a36474ca0457d).
+The [matched revision test](VOXCPM2.md) compares both checkpoints on the same GPU and explains the current pin.
 
 [Chatterbox Turbo](https://huggingface.co/ResembleAI/chatterbox-turbo) and
 [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) are separate notebook runs.

@@ -34,6 +34,7 @@ class SynthesizeOptions(BaseModel):
     speed: float | None = None
     language: str | None = None
     style: str | None = None
+    pause_limit_ms: int | None = 320
 
 
 class VoiceArtifact(BaseModel):

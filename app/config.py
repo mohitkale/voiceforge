@@ -11,6 +11,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+VOXCPM2_REVISION = "9454c2d374038929bb93af51020a36474ca0457d"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -77,7 +79,7 @@ class Settings(BaseSettings):
     qwen3_tts_model_revision: str = "fd4b254"
     voxcpm2_python: Path | None = None
     voxcpm2_model_dir: Path | None = None
-    voxcpm2_model_revision: str = "9454c2d"
+    voxcpm2_model_revision: str = VOXCPM2_REVISION
 
     # Reference transcription backend. "whisper" preserves the existing
     # in-process path; qwen3-asr requires an explicit worker + local model.

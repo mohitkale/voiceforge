@@ -50,6 +50,10 @@ export VOICEFORGE_VOXCPM2_PYTHON="$PWD/.venv-voxcpm2/bin/python"
 export VOICEFORGE_VOXCPM2_MODEL_DIR="$PWD/models/voxcpm2"
 ```
 
+[Compare the pinned checkpoints](VOXCPM2.md) or audition [long pauses](https://mohitkale.github.io/voiceforge/#pauses).
+Select a ready VoxCPM2 voice for delivery and timing controls. In the API, set
+`pauseLimitMs` to `null` for an untrimmed take.
+
 VoxCPM2 is experimental on Mac. Upstream advertises MPS, but model size and
 operator compatibility vary by Mac/PyTorch release. The current worker exposes
 reference cloning and optional style text. Upstream voice design is recorded

@@ -11,4 +11,7 @@ def test_studio_ui_served(client):
     assert b'<option value="en">en</option>' not in resp.content
     assert b'id="synthLanguage"' in resp.content
     assert b'id="synthStyle"' in resp.content
-    assert b'style: $("synthStyle").value || null' in resp.content
+    assert b'id="voxControls" hidden' in resp.content
+    assert b'voice?.engineId !== "voxcpm2"' in resp.content
+    assert b'$("voxDelivery").value : $("synthStyle").value || null' in resp.content
+    assert b'pauseLimitMs:' in resp.content

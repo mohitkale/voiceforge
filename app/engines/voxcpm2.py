@@ -20,6 +20,7 @@ from app.engines.base import (
     Tier,
     VoiceArtifact,
 )
+from app.engines.pauses import shorten_pauses
 from app.engines.wav_output import to_wav_bytes
 from app.engines.worker_client import run_worker
 from app.runtime_device import resolve_torch_device
@@ -182,8 +183,10 @@ class VoxCpm2Engine:
         wav, source_rate = sf.read(str(out_wav), dtype="float32", always_2d=False)
         if getattr(wav, "ndim", 1) > 1:
             wav = wav.mean(axis=1)
+        rate = int(source_rate) or VOXCPM2_NATIVE_SAMPLE_RATE
+        paced = shorten_pauses(np.asarray(wav, dtype=np.float32), rate, opts.pause_limit_ms)
         return to_wav_bytes(
-            np.asarray(wav, dtype=np.float32),
-            source_rate=int(source_rate) or VOXCPM2_NATIVE_SAMPLE_RATE,
+            paced,
+            source_rate=rate,
             target_rate=opts.sample_rate or 44100,
         )

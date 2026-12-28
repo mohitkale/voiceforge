@@ -335,7 +335,25 @@
         <label for="synthLanguage">Language</label>
         <select id="synthLanguage"></select>
 
-        <label for="synthStyle">Style or delivery (optional)</label>
+        <div id="voxControls" hidden>
+          <label for="voxDelivery">VoxCPM2 delivery</label>
+          <select id="voxDelivery">
+            <option value="">Use the style field below</option>
+            <option value="warm, friendly, conversational tone">Warm conversation</option>
+            <option value="slightly faster, cheerful tone">Cheerful</option>
+            <option value="very excited, joyful exclamation, smiling, energetic and fast">Excited</option>
+            <option value="genuinely surprised, rising intonation">Surprised</option>
+          </select>
+          <label for="voxPause">Long pauses between phrases</label>
+          <select id="voxPause">
+            <option value="320">Conversational · 320 ms</option>
+            <option value="500">Relaxed · 500 ms</option>
+            <option value="">Keep original timing</option>
+          </select>
+          <p class="hint">Only trims internal quiet gaps at least 90 ms longer than the target.
+            Speech speed stays the same. Listen for changes in pronunciation with each style.</p>
+        </div>
+        <label for="synthStyle">Custom style or delivery (optional)</label>
         <input
           id="synthStyle"
           type="text"
@@ -482,9 +500,17 @@
       select.disabled = languages.length === 0;
     }
 
+    function syncDelivery() {
+      $("synthStyle").disabled = !$("voxControls").hidden && Boolean($("voxDelivery").value);
+    }
+
+    $("voxDelivery").addEventListener("change", syncDelivery);
+
     function syncSynthLanguages() {
       const voice = state.voices.find((item) => item.id === $("voiceSelect").value);
       const engine = state.engines.find((item) => item.id === voice?.engineId);
+      $("voxControls").hidden = voice?.engineId !== "voxcpm2";
+      syncDelivery();
       loadLanguages(engine, "synthLanguage");
       if (voice?.language && engine?.capabilities?.languages?.includes(voice.language)) {
         $("synthLanguage").value = voice.language;
@@ -842,7 +868,10 @@
             text: $("synthText").value,
             ...(Object.keys(pronunciations).length ? { pronunciations } : {}),
             language: $("synthLanguage").value || null,
-            style: $("synthStyle").value || null,
+            style: $("synthStyle").disabled ? $("voxDelivery").value : $("synthStyle").value || null,
+            ...($("voxControls").hidden ? {} : {
+              pauseLimitMs: $("voxPause").value ? Number($("voxPause").value) : null,
+            }),
           }),
         });
         const blob = await res.blob();

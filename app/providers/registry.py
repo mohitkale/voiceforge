@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from app.config import get_settings
+from app.config import VOXCPM2_REVISION, get_settings
 from app.providers.models import (
     LicenseMetadata,
     ModelPin,
@@ -22,7 +22,6 @@ QWEN3_TTS_REVISION = "fd4b254"
 CHATTERBOX_REVISION = "5bb1f6e"
 QWEN3_ASR_REVISION = "5eb1441"
 QWEN3_ALIGNER_REVISION = "c7cbfc2"
-VOXCPM2_REVISION = "9454c2d"
 
 _CH = ["ar", "da", "de", "el", "en", "es", "fi", "fr", "he", "hi", "it", "ja", "ko",
        "ms", "nl", "no", "pl", "pt", "ru", "sv", "sw", "tr", "zh"]

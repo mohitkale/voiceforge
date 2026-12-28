@@ -180,6 +180,7 @@ def download_voxcpm2() -> None:
     snapshot_download(
         repo_id="openbmb/VoxCPM2",
         revision=VOXCPM2_REVISION,
+        allow_patterns=["*.json", "model.safetensors", "audiovae.pth"],
         local_dir=str(model_dir),
     )
     print(f"Done. Cached under {model_dir}")
