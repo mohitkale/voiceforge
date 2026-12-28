@@ -1,9 +1,21 @@
 # Engine support matrix
 
-VoiceForge exposes multiple cloning engines behind one `CloneEngine` API.
-**Adapters are not equal:** install path, hardware needs, licences, and
-verification status differ. Prefer the readiness labels below over assuming
-“Docker up ⇒ every engine works.”
+The [registry](../app/engines/registry.py) has nine cloning adapters and one
+trained voice converter (RVC). Check `GET /v1/engines` for capabilities,
+configuration and cached readiness on your server. A registered adapter can
+still require weights, a separate worker or GPU verification.
+
+**[Listen to the Colab samples](https://mohitkale.github.io/voiceforge/)** ·
+[Qwen3-TTS 1.7B](https://mohitkale.github.io/voiceforge/#qwen3-tts-1-7b) ·
+[Qwen3-TTS 0.6B](https://mohitkale.github.io/voiceforge/#qwen3-tts-0-6b) ·
+[OpenVoice V2](https://mohitkale.github.io/voiceforge/#openvoice-v2) ·
+[F5-TTS](https://mohitkale.github.io/voiceforge/#f5-tts)
+
+The player also includes three preset models tested separately in the
+[voice lab](../notebooks/voice_lab.ipynb) — [Svara](https://mohitkale.github.io/voiceforge/#svara),
+[Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) and [Piper](https://mohitkale.github.io/voiceforge/#piper).
+They have no VoiceForge engine IDs. See the [comparison](SPEECH_COMPARISON.md)
+for the exact models and hardware used in the notebook runs.
 
 > Application code is MIT. Each engine/model has its own terms — see
 > [ENGINE_LICENSING.md](ENGINE_LICENSING.md) and root [NOTICE.md](../NOTICE.md).
@@ -34,8 +46,6 @@ verification status differ. Prefer the readiness labels below over assuming
 | `fish-speech` | Self-hosted HTTP sidecar; operator supplies a digest-pinned image |
 | `cosyvoice-3` | Isolated worker; GPU recommended; not in default images |
 | `indextts-2` | Isolated worker; GPU recommended; verify upstream licence |
-
-Kokoro is **not** a VoiceForge engine (Reel Studio may use a separate kokoro server).
 
 ## Support matrix
 
@@ -103,7 +113,8 @@ Statuses used below:
 | Method | Zero-shot via isolated worker |
 | Env | `VOICEFORGE_CHATTERBOX_PYTHON` (default `/opt/chatterbox-venv/bin/python`) |
 | Model | `VOICEFORGE_CHATTERBOX_MODEL_DIR`; pinned local Multilingual V3 snapshot |
-| Languages | 23 upstream multilingual languages, including Hindi |
+| Languages | 23 upstream multilingual languages, including English and Hindi |
+| Colab comparison | Chatterbox was outside this run. No published clip or quality score is available. |
 | Reason for worker | numpy&lt;2 / torch pins conflict with main coqui stack |
 | Limits | One `language_id` per request; native Hinglish is not claimed |
 

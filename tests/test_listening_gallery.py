@@ -6,6 +6,8 @@ import re
 import wave
 from pathlib import Path
 
+from app.engines import registry
+
 ROOT = Path(__file__).resolve().parents[1]
 PLAYER = ROOT / "docs" / "listen"
 AUDIO = PLAYER / "audio"
@@ -59,3 +61,35 @@ def test_readme_samples_link_to_the_gallery():
     assert links
     for name in links:
         assert (AUDIO / name).is_file()
+
+
+def test_readme_covers_registered_engines():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    section = readme.split("## Supported engines", 1)[1].split("\n## ", 1)[0]
+    listed_ids = re.findall(r"^\| [^|]+ \| `([a-z0-9-]+)` \|", section, re.MULTILINE)
+    # conftest registers additional test doubles in the same registry.
+    adapters = [
+        key
+        for key, factory in registry._FACTORIES.items()
+        if factory.__module__.startswith("app.engines.")
+    ]
+    assert adapters and sorted(listed_ids) == sorted(adapters)
+
+
+def test_readme_model_links_match_the_player_and_recordings():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    url = "https://mohitkale.github.io/voiceforge/"
+    assert f"]({url})" in readme
+    linked = set(re.findall(re.escape(url) + r"#([a-z0-9-]+)\)", readme))
+    html = (PLAYER / "index.html").read_text(encoding="utf-8")
+    routes = re.findall(
+        r'<a href="#([a-z0-9-]+)" data-engine="([^"]+)"(?: data-model="([^"]+)")?>', html
+    )
+    assert linked == {slug for slug, _, _ in routes}
+    groups = _catalog()
+    families = {engine for _, engine, model in routes if not model}
+    assert families == {group["engine"] for group in groups}
+    for _, engine, model in routes:
+        matches = [g for g in groups if g["engine"] == engine]
+        if model:
+            assert any(all(c["model"] == model for c in g["clips"]) for g in matches)

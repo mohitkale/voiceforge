@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
@@ -26,3 +29,39 @@ jobs:
 
       - name: Pytest
         run: pytest tests/ -q
+
+      - name: Check the Qwen3-TTS listening link in Chrome
+        run: |
+          python -m http.server 8231 --bind 127.0.0.1 --directory docs/listen &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url=http://127.0.0.1:8231/
+          curl --silent --fail --retry 5 --retry-connrefused "$url" -o /dev/null
+          google-chrome --headless --mute-audio --dump-dom "${url}#qwen3-tts-0-6b" > "$RUNNER_TEMP/gallery.html"
+          grep -Fq 'id="speaker">Qwen3-TTS 0.6B Base' "$RUNNER_TEMP/gallery.html"
+          grep -Fq 'id="total">4 clips<' "$RUNNER_TEMP/gallery.html"
+          grep -Fq 'src="audio/q06-raw.wav"' "$RUNNER_TEMP/gallery.html"
+
+      - name: Package the listening gallery
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/listen
+
+  deploy-pages:
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the listening gallery
+        id: deployment
+        uses: actions/deploy-pages@v4
