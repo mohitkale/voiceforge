@@ -1,7 +1,10 @@
 """Contract tests for hosted worker SDKs, without importing model weights."""
 
 import argparse
+import ast
+import json
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -56,3 +59,19 @@ def test_chatterbox_setup_selects_multilingual_v3(monkeypatch, tmp_path):
     assert chatterbox_worker.cmd_setup(args) == 0
     assert downloaded["revision"] == args.revision
     assert {"t3_mtl23ls_v3.safetensors", "ve.pt", "s3gen.pt"} <= set(downloaded["allow_patterns"])
+
+
+def test_bilingual_notebook_is_clean_and_parses():
+    root = Path(__file__).resolve().parents[1]
+    notebook = json.loads((root / "notebooks/bilingual_cloning.ipynb").read_text(encoding="utf-8"))
+    scripts = []
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        assert cell["outputs"] == [] and cell["execution_count"] is None
+        tree = ast.parse("".join(cell["source"]))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                if node.func.attr == "write_text" and isinstance(node.args[0], ast.Constant):
+                    scripts.append(ast.parse(node.args[0].value))
+    assert len(scripts) == 3  # Render, transcribe and score.

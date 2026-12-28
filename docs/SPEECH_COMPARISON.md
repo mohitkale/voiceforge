@@ -1,8 +1,12 @@
 # Comparing speech in Google Colab
 
+**[New bilingual comparison](BILINGUAL_CLONING.md)** · [Chatterbox V3 vs VoxCPM2](https://mohitkale.github.io/voiceforge/#compare-voices) · [New measurements](benchmarks/colab-bilingual.json)
+
+This page covers the earlier Qwen3-TTS, F5, OpenVoice and preset runs. The bilingual follow-up reuses the English test sentences and adds matched Hindi cloning and style controls.
+
 [Try the English and Hindi voice lab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voice_lab.ipynb) · [Repeat the cloning benchmark](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/compare_speech.ipynb) · [Measurements and transcripts](benchmarks/colab-speech.json)
 
-For **English cloning**, start with Qwen3-TTS 1.7B on a T4 if word accuracy matters most. The 0.6B model had a slightly higher median speaker cosine. For **expressive Indian English and Hindi**, use Svara in the voice lab. Kokoro has eight selected CPU presets. Svara, Kokoro and Piper are notebook experiments outside the VoiceForge cloning API.
+Among the earlier **English cloning** runs below, Qwen3-TTS 1.7B had the lowest word error on a T4. The 0.6B model had a slightly higher median speaker cosine. For **expressive Indian English and Hindi**, use Svara in the voice lab. Kokoro has eight selected CPU presets. Svara, Kokoro and Piper are notebook experiments outside the VoiceForge cloning API.
 
 ## What changed
 
@@ -88,7 +92,7 @@ Across the Svara pairs, the same sentence, speaker setting and seed were used wi
 
 1. Open the [comparison notebook](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/compare_speech.ipynb). A CPU runtime selects Piper, Kokoro, Qwen 0.6B and OpenVoice. A T4 selects F5 and both Qwen sizes. Use a fresh runtime for each hardware profile. The [source snapshot](https://github.com/mohitkale/voiceforge/commit/8d7f4d0bc2ce979e30dfe2626b880d88ef35ebfd) pins the original comparison code. The notebook supplies the F5 transcript pair directly.
 2. Keep the bundled [synthetic English reference](../scripts/fixtures/f5_reference_en.wav), prompts and engine settings identical. The fixed inputs are the birch sentence, a delivery instruction, a past-tense sentence and two forms of the same price. Include the 7.5-second reference only as a separate birch check. On T4 it raised Qwen 1.7B WER from 0% to 12.5% and Qwen 0.6B from 12.5% to 37.5%.
-3. Save output and metadata before leaving Colab. Every measured WAV has a SHA-256 digest. The public [JSON](benchmarks/colab-speech.json) contains 47 English renders including controls, 28 bilingual and regional presets and four Hindi follow-ups. The [listening gallery](https://mohitkale.github.io/voiceforge/) includes 36 original WAVs. [Browse the samples and playback instructions](../README.md#listen-to-the-voices).
+3. Save output and metadata before leaving Colab. Every measured WAV has a SHA-256 digest. The public [JSON](benchmarks/colab-speech.json) contains 47 English renders including controls, 28 bilingual and regional presets and four Hindi follow-ups. The [listening gallery](https://mohitkale.github.io/voiceforge/) includes 36 original WAVs from this run plus the bilingual follow-up. [Browse the samples and playback instructions](../README.md#listen-to-the-voices).
 4. On a future rented GPU, stage the same model revisions and prompts first. Run warmups separately, record the GPU and dtype, then use several seeds and isolated repeats. Compare raw and expanded pairs and check price, quantity, names, vowel quality and the last word blind. Use the [HTTP procedure](OPENVOICE_BENCHMARK.md#repeat-on-a-gpu) for service latency. Release the rented instance before offline scoring.
 
 ### Method and limits

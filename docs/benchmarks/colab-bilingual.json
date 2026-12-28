@@ -1,0 +1,1477 @@
+{
+  "models": {
+    "vox": [
+      "openbmb/VoxCPM2",
+      "7936080b41163874f38610f46f438e2c0757f9fd"
+    ],
+    "chat": [
+      "ResembleAI/chatterbox",
+      "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+    ],
+    "turbo": [
+      "ResembleAI/chatterbox-turbo",
+      "749d1c1a46eb10492095d68fbcf55691ccf137cd"
+    ],
+    "omni": [
+      "k2-fsa/OmniVoice",
+      "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1"
+    ]
+  },
+  "reference_sha256": "46de3e1c66c97988549e8ee186e8230fd083b3396651ff9a4b9f4eac934cf2b9",
+  "packages": {
+    "chat": {
+      "soundfile": "0.14.0",
+      "chatterbox-tts": "0.1.7",
+      "setuptools": "80.10.2",
+      "torch": "2.6.0+cu126",
+      "resemble-perth": "1.0.1",
+      "transformers": "5.2.0",
+      "torchaudio": "2.6.0+cu126",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0"
+    },
+    "vox": {
+      "voxcpm": "2.0.3",
+      "soundfile": "0.14.0",
+      "setuptools": "80.10.2",
+      "torchaudio": "2.8.0+cu126",
+      "numpy": "2.4.6",
+      "torch": "2.8.0+cu126",
+      "torchcodec": "0.7.0+cu126",
+      "librosa": "0.11.0",
+      "transformers": "4.57.3"
+    },
+    "omni": {
+      "soundfile": "0.14.0",
+      "setuptools": "80.10.2",
+      "torchaudio": "2.8.0+cu126",
+      "numpy": "2.4.6",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.3.0",
+      "omnivoice": "0.2.1",
+      "torchcodec": "0.7.0+cu126",
+      "librosa": "0.11.0"
+    },
+    "score": {
+      "soundfile": "0.14.0",
+      "Resemblyzer": "0.1.4",
+      "setuptools": "80.10.2",
+      "torchaudio": "2.8.0+cu126",
+      "torch": "2.8.0+cu126",
+      "openai-whisper": "20250625",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0"
+    }
+  },
+  "worker_commit": "dc387b144eb969c5ae3c1f1a6b88bd465d8b018d",
+  "app_vox": "9454c2d374038929bb93af51020a36474ca0457d",
+  "workers": {
+    "chat": [
+      24000,
+      69120,
+      "f5d025d9e423245f130eb41e0318cdc3eb769288400390431a3ae946e9e18c73"
+    ],
+    "vox": [
+      48000,
+      122880,
+      "4fbde9dfedca74963e675a3370f74422c0e3b29cc1b438abe84dedda28dedbf2"
+    ]
+  },
+  "rows": [
+    {
+      "engine": "chat",
+      "id": "birch",
+      "language": "en",
+      "text": "The birch canoe slid on the smooth planks.",
+      "input": "The birch canoe slid on the smooth planks.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "9dac3d3c8af4a708b72d4498a2e683302cbabd1b0ab87a7726718307beb61b85",
+      "rate": 24000,
+      "seconds": 2.68,
+      "runtime": 6.8483,
+      "clipped": 0,
+      "cosine": 0.88305,
+      "pitch_hz": 191.4,
+      "asr": {
+        "base.en": "The birch can also lead on the smooth blanks."
+      },
+      "spoken_wer": 0.5
+    },
+    {
+      "engine": "chat",
+      "id": "casual-cfg0",
+      "language": "hi",
+      "text": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "input": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "88e96e43f6b60c7b4b047e4a1ee96858e28ee03eb6254575620d61763769629f",
+      "rate": 24000,
+      "seconds": 3.92,
+      "runtime": 5.1563,
+      "clipped": 0,
+      "cosine": 0.83877,
+      "pitch_hz": 193.1,
+      "asr": {
+        "small": "आरे या लोकल चूट गई आप क्या करे?",
+        "large-v3-turbo": "आरे या लोकल छूट गई, अब क्या करें?"
+      },
+      "cer": {
+        "small": 0.24,
+        "large-v3-turbo": 0.08
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "casual",
+      "language": "hi",
+      "text": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "input": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "177e930a6620582cf81735acd514e3ef9d874b8cde5d5049823a60776d14668a",
+      "rate": 24000,
+      "seconds": 3.24,
+      "runtime": 3.9803,
+      "clipped": 0,
+      "cosine": 0.83451,
+      "pitch_hz": 204.6,
+      "asr": {
+        "small": "आरे यार लोकर चूट गई अप ख्या करें?",
+        "large-v3-turbo": "आरे यार लोकर छूट गई अब क्या करें"
+      },
+      "cer": {
+        "small": 0.2,
+        "large-v3-turbo": 0.08
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "delivery",
+      "language": "en",
+      "text": "Please leave the blue package beside the front door.",
+      "input": "Please leave the blue package beside the front door.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "5712b90251230df867c040c9108fda0e9be84dcaa61c4aa643ddc49510ec4c06",
+      "rate": 24000,
+      "seconds": 2.96,
+      "runtime": 4.8727,
+      "clipped": 0,
+      "cosine": 0.88444,
+      "pitch_hz": 186.4,
+      "asr": {
+        "base.en": "Please leave the blue package beside the front door."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "chat",
+      "id": "easy-cfg0",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "1dfd23c0ac66134c58a4131ebd67363543b5264335ded2757ff2ebf27c26e66d",
+      "rate": 24000,
+      "seconds": 4.4,
+      "runtime": 4.8736,
+      "clipped": 0,
+      "cosine": 0.90246,
+      "pitch_hz": 204.4,
+      "asr": {
+        "small": "हम जीब गय, चलो आज खूशी मनाते है",
+        "large-v3-turbo": "हम जीब गए। चलो आज खुशी मनाते हैं।"
+      },
+      "cer": {
+        "small": 0.16667,
+        "large-v3-turbo": 0.04167
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "easy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "647407bd110c244019523b30da29f1310da1672cf7184885c2a082c0148aa568",
+      "rate": 24000,
+      "seconds": 3.4,
+      "runtime": 4.7874,
+      "clipped": 0,
+      "cosine": 0.89682,
+      "pitch_hz": 221.9,
+      "asr": {
+        "small": "हम जीद गई, जलो आज खुशी मनाते हैं",
+        "large-v3-turbo": "हम जीत गए, चलो, आज खुशी मनाते हैं।"
+      },
+      "cer": {
+        "small": 0.125,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "formal-cfg0",
+      "language": "hi",
+      "text": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "input": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "ec64ba350ce622c3b7748b8f6053cfa858f48af37a48de66e23d606d35b633d6",
+      "rate": 24000,
+      "seconds": 4.28,
+      "runtime": 4.8055,
+      "clipped": 0,
+      "cosine": 0.88144,
+      "pitch_hz": 196.5,
+      "asr": {
+        "small": "जनाब जर तश्रीफ रकिए चाई लेंगे या कोफी",
+        "large-v3-turbo": "जनाब जरा तश्रीफ रखिये, चाय लेंगे या कॉफी"
+      },
+      "cer": {
+        "small": 0.24242,
+        "large-v3-turbo": 0.18182
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "formal",
+      "language": "hi",
+      "text": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "input": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "88b232b2fc289a64d05f6bd024f72b4ca842794766cf4e9e736f528882efa87f",
+      "rate": 24000,
+      "seconds": 4.04,
+      "runtime": 5.0328,
+      "clipped": 0,
+      "cosine": 0.87112,
+      "pitch_hz": 199.8,
+      "asr": {
+        "small": "जनाब जरा तश्रीफ रखिये चाई लेंगे या कोफी",
+        "large-v3-turbo": "जनाब जरा तश्रीफ रखिए, चाय लेंगे या कॉफी"
+      },
+      "cer": {
+        "small": 0.24242,
+        "large-v3-turbo": 0.12121
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "hi-cfg0",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "41a6bc7971ea1040eaf39f50a7f7ca8e6ffa038f822d38be1fccbf3493819808",
+      "rate": 24000,
+      "seconds": 2.68,
+      "runtime": 5.3274,
+      "clipped": 0,
+      "cosine": 0.86362,
+      "pitch_hz": 192.8,
+      "asr": {
+        "small": "अच्छा तो आप कल सुभे हारहे है",
+        "large-v3-turbo": "अच्छा तो आप कल सुबह आ रहे हैं।"
+      },
+      "cer": {
+        "small": 0.18182,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "hi-style",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": "exaggeration 0.85, CFG 0.3",
+      "seed": 42,
+      "sha256": "f107395c65c81d2be67768d0c04bb1e350f1d7a240fc50149c07adaf38e39bb8",
+      "rate": 24000,
+      "seconds": 3.12,
+      "runtime": 6.9474,
+      "clipped": 0,
+      "cosine": 0.85496,
+      "pitch_hz": 200.2,
+      "asr": {
+        "small": "अच्छा, तो आपका जुबे आदे हैं?",
+        "large-v3-turbo": "अच्छा, तो आपकर सुबै आ रहे हैं।"
+      },
+      "cer": {
+        "small": 0.22727,
+        "large-v3-turbo": 0.09091
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "hi",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "17a954a3f6ff020b91b0949f716ade93704b6593c217aba4f7dc994b21b261fb",
+      "rate": 24000,
+      "seconds": 2.68,
+      "runtime": 4.6107,
+      "clipped": 2,
+      "cosine": 0.86133,
+      "pitch_hz": 205.8,
+      "asr": {
+        "small": "अच्छ, तो आख कल सुभे आरे हैं?",
+        "large-v3-turbo": "अच्छा, तो आप कल सुभ़े आ रहे हैं।"
+      },
+      "cer": {
+        "small": 0.22727,
+        "large-v3-turbo": 0.13636
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "joy-cfg0",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "49241fb88fccbc8d891a3b70633c3dac001f81f5ecbf296efafcd2742d11b1c5",
+      "rate": 24000,
+      "seconds": 4.4,
+      "runtime": 4.8852,
+      "clipped": 0,
+      "cosine": 0.9039,
+      "pitch_hz": 205.9,
+      "asr": {
+        "small": "अम जीद कै, चलो आज जच्न मनाते है",
+        "large-v3-turbo": "हम जीत गए, चलो आज यश्न मनाते हैं"
+      },
+      "cer": {
+        "small": 0.25,
+        "large-v3-turbo": 0.04167
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "joy-style",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": "exaggeration 0.85, CFG 0.3",
+      "seed": 42,
+      "sha256": "6d5aa23555f9e6e0cc6aea54c81db8c37460a0b20c8555ff27eae445dd20bcd6",
+      "rate": 24000,
+      "seconds": 3.88,
+      "runtime": 4.453,
+      "clipped": 0,
+      "cosine": 0.86669,
+      "pitch_hz": 218.4,
+      "asr": {
+        "small": "हम जीट कै, चलो आज जच्न मनाते है.",
+        "large-v3-turbo": "हम जीत कए, चलो आज जश्न मनाते हैं।"
+      },
+      "cer": {
+        "small": 0.20833,
+        "large-v3-turbo": 0.04167
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "joy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "377c114f4ea529d47e7a068c06d73768a81434206a5936c2b0b804114f2cbc23",
+      "rate": 24000,
+      "seconds": 3.48,
+      "runtime": 5.1696,
+      "clipped": 0,
+      "cosine": 0.87317,
+      "pitch_hz": 202.1,
+      "asr": {
+        "small": "हम जीद के चलो आज जच्न मनाते हैं",
+        "large-v3-turbo": "हम जीत गई, चलो, आज जश्न मनाते हैं"
+      },
+      "cer": {
+        "small": 0.16667,
+        "large-v3-turbo": 0.04167
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "mix-cfg0",
+      "language": "hi",
+      "text": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "input": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "style": "exaggeration 0.5, CFG 0.0",
+      "seed": 42,
+      "sha256": "b3255a3671d125c5bb4c22aa70701467c2c6d14c62d87a2bfb369f02c34ae0a6",
+      "rate": 24000,
+      "seconds": 3.4,
+      "runtime": 4.9449,
+      "clipped": 0,
+      "cosine": 0.88121,
+      "pitch_hz": 186.2,
+      "asr": {
+        "small": "आज की मीतिंग पाँज़ बजे है, लिंक बेज दूं",
+        "large-v3-turbo": "आज की मीटिंग पांच बजे है, लिंक बेज दूँ."
+      },
+      "cer": {
+        "small": 0.17241,
+        "large-v3-turbo": 0.06897
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "mix",
+      "language": "hi",
+      "text": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "input": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "2c0efb8610fd226fd60f6b2af75607243dc04a3b1094d42db1289656e8cbd3ce",
+      "rate": 24000,
+      "seconds": 3.28,
+      "runtime": 4.4571,
+      "clipped": 0,
+      "cosine": 0.85739,
+      "pitch_hz": 210.9,
+      "asr": {
+        "small": "आज की मीतिंग पाजबजे है, लिंक बेजदूं",
+        "large-v3-turbo": "आज की मीटिंग पांच बजे है, लिंक भेज दू."
+      },
+      "cer": {
+        "small": 0.17241,
+        "large-v3-turbo": 0.06897
+      }
+    },
+    {
+      "engine": "chat",
+      "id": "past-hint",
+      "language": "en",
+      "text": "She red the red book before she went to bed.",
+      "input": "She red the red book before she went to bed.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "d011908ae55a7e29244093166c4c12bcbd05e6b191db55efb8982cf15596e18f",
+      "rate": 24000,
+      "seconds": 2.36,
+      "runtime": 4.2987,
+      "clipped": 0,
+      "cosine": 0.88234,
+      "pitch_hz": 179.5,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "chat",
+      "id": "past",
+      "language": "en",
+      "text": "She read the red book before she went to bed.",
+      "input": "She read the red book before she went to bed.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "c783b0029632db5c4e18a518bd28a2ed716874f7fcc5040d06033fea6278cf2a",
+      "rate": 24000,
+      "seconds": 2.56,
+      "runtime": 4.4153,
+      "clipped": 0,
+      "cosine": 0.88967,
+      "pitch_hz": 182.0,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "chat",
+      "id": "raw",
+      "language": "en",
+      "text": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "input": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "05458366e682786dd50a502aa06c85982b892c8d4f9e03a4f8eeafc78878597f",
+      "rate": 24000,
+      "seconds": 4.08,
+      "runtime": 34.1269,
+      "clipped": 0,
+      "cosine": 0.8884,
+      "pitch_hz": 212.2,
+      "asr": {
+        "base.en": "Dr Lee paid 12 bond 54 3 blue pens."
+      },
+      "spoken_wer": 0.41667
+    },
+    {
+      "engine": "chat",
+      "id": "spoken",
+      "language": "en",
+      "text": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "input": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "7dbf234890859bcab0db5b8a06201b6fd1508d31b5e68924aba7d9dc3f5b36a2",
+      "rate": 24000,
+      "seconds": 4.2,
+      "runtime": 6.1039,
+      "clipped": 0,
+      "cosine": 0.926,
+      "pitch_hz": 201.8,
+      "asr": {
+        "base.en": "Dr. Lee paid $12.50 for 3 brew pens."
+      },
+      "spoken_wer": 0.08333
+    },
+    {
+      "engine": "chat",
+      "id": "train-style",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "You mean the train is already here?",
+      "style": "exaggeration 0.85, CFG 0.3",
+      "seed": 42,
+      "sha256": "b9fe17d99731132a261b33ad81529b88ec1ea0e1523a5246b539c6a2f51fe73f",
+      "rate": 24000,
+      "seconds": 2.32,
+      "runtime": 3.1976,
+      "clipped": 0,
+      "cosine": 0.82257,
+      "pitch_hz": 187.8,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "chat",
+      "id": "train",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "You mean the train is already here?",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "6f2b537d7953a9ab09b4141dd65bc8b450bd9c1d90a73198c35c84838d4559e9",
+      "rate": 24000,
+      "seconds": 2.2,
+      "runtime": 4.6228,
+      "clipped": 0,
+      "cosine": 0.81412,
+      "pitch_hz": 191.3,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "chat",
+      "id": "won-style",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "We won. Let’s celebrate at the park this afternoon.",
+      "style": "exaggeration 0.85, CFG 0.3",
+      "seed": 42,
+      "sha256": "6ef3378783c0cd09ec67d44d9f87fe60cca4bd5c2612a307fb3b97c85c7396c7",
+      "rate": 24000,
+      "seconds": 3.8,
+      "runtime": 4.4124,
+      "clipped": 0,
+      "cosine": 0.89852,
+      "pitch_hz": 192.6,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the park this afternoon."
+      },
+      "spoken_wer": 0.2
+    },
+    {
+      "engine": "chat",
+      "id": "won",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "We won. Let’s celebrate at the park this afternoon.",
+      "style": "exaggeration 0.5, CFG 0.5",
+      "seed": 42,
+      "sha256": "ce576b3b6ef4b2f6258137452640bbd5450b5a76943215662d4ed2b27796706d",
+      "rate": 24000,
+      "seconds": 3.8,
+      "runtime": 5.7996,
+      "clipped": 0,
+      "cosine": 0.85649,
+      "pitch_hz": 204.0,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the pub this afternoon."
+      },
+      "spoken_wer": 0.3
+    },
+    {
+      "engine": "omni",
+      "id": "birch",
+      "language": "en",
+      "text": "The birch canoe slid on the smooth planks.",
+      "input": "The birch canoe slid on the smooth planks.",
+      "style": null,
+      "seed": 42,
+      "sha256": "f89b30caf89b39e0f9c1f97a644c1f6b6fc885be1ec9fac31ed6ca9d1f1964a7",
+      "rate": 24000,
+      "seconds": 3.19,
+      "runtime": 3.2435,
+      "clipped": 0,
+      "cosine": 0.89323,
+      "pitch_hz": 213.4,
+      "asr": {
+        "base.en": "The birch canoes slid on the smooth planks."
+      },
+      "spoken_wer": 0.125
+    },
+    {
+      "engine": "omni",
+      "id": "casual",
+      "language": "hi",
+      "text": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "input": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "style": null,
+      "seed": 42,
+      "sha256": "6829cd8ef3009a07ca90c8ca44171b344ad159ce2ea34c76331d0d7b2cf0aa7d",
+      "rate": 24000,
+      "seconds": 2.97,
+      "runtime": 3.4899,
+      "clipped": 0,
+      "cosine": 0.81834,
+      "pitch_hz": 209.7,
+      "asr": {
+        "small": "और यार लोकल चूट गई अप क्या करें?",
+        "large-v3-turbo": "अरे यार लोकल छूट गई, अब क्या करें?"
+      },
+      "cer": {
+        "small": 0.16,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "delivery",
+      "language": "en",
+      "text": "Please leave the blue package beside the front door.",
+      "input": "Please leave the blue package beside the front door.",
+      "style": null,
+      "seed": 42,
+      "sha256": "f736eddfdd42fefe1bb7a5dc27d42f57b600f68dda4092c1f6089202783a9003",
+      "rate": 24000,
+      "seconds": 3.5,
+      "runtime": 3.4063,
+      "clipped": 0,
+      "cosine": 0.86191,
+      "pitch_hz": 194.7,
+      "asr": {
+        "base.en": "Please leave the blue package beside the front door."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "omni",
+      "id": "easy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "style": null,
+      "seed": 42,
+      "sha256": "3233742ea37159ab38aaef9e44478075d8ea91d3196608c0973a157777d52a48",
+      "rate": 24000,
+      "seconds": 2.84,
+      "runtime": 3.4397,
+      "clipped": 0,
+      "cosine": 0.66194,
+      "pitch_hz": 212.8,
+      "asr": {
+        "small": "हम जीत गई चलो आज खूशी मनाते हैं",
+        "large-v3-turbo": "हम जीत गए चलो आज खुशी मनाते हैं"
+      },
+      "cer": {
+        "small": 0.08333,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "formal",
+      "language": "hi",
+      "text": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "input": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "style": null,
+      "seed": 42,
+      "sha256": "23cf7520a39806e572b2a0c6e2c92de2bd035dffb62fe76f3ef5b2c85178f576",
+      "rate": 24000,
+      "seconds": 3.2,
+      "runtime": 3.5748,
+      "clipped": 0,
+      "cosine": 0.85974,
+      "pitch_hz": 211.8,
+      "asr": {
+        "small": "जनाब, चाई लेंगे या कोफी",
+        "large-v3-turbo": "जनाब, चाए लेंगे या कॉफी?"
+      },
+      "cer": {
+        "small": 0.51515,
+        "large-v3-turbo": 0.48485
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "hi",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": null,
+      "seed": 42,
+      "sha256": "c1020296efeafb0eb74d77082301d75951052f25b0beaebcca6a2f4fc359f0fd",
+      "rate": 24000,
+      "seconds": 2.6,
+      "runtime": 3.3278,
+      "clipped": 0,
+      "cosine": 0.88134,
+      "pitch_hz": 204.2,
+      "asr": {
+        "small": "अच्छतो आप कल सुबा आ़ आ़हे हैं",
+        "large-v3-turbo": "अच्छा तो आप कल सुबह आ रहे हैं।"
+      },
+      "cer": {
+        "small": 0.22727,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "joy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": null,
+      "seed": 42,
+      "sha256": "1b236b98c99dd167d403f921d47634f6ccb2716c2176c2fdcc4f18c706b3ec60",
+      "rate": 24000,
+      "seconds": 3.0,
+      "runtime": 3.4742,
+      "clipped": 0,
+      "cosine": 0.90822,
+      "pitch_hz": 188.2,
+      "asr": {
+        "small": "अंजीत गय चलो आज जच्च्न मनाते हैं",
+        "large-v3-turbo": "हम जीत गए चलो आज जश्न मनाते हैं"
+      },
+      "cer": {
+        "small": 0.25,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "mix",
+      "language": "hi",
+      "text": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "input": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "style": null,
+      "seed": 42,
+      "sha256": "dfdfc9fb6dd1eb5952e7818850f715a3da9caf3a3060ad254f25360009008bce",
+      "rate": 24000,
+      "seconds": 2.79,
+      "runtime": 3.5131,
+      "clipped": 0,
+      "cosine": 0.83521,
+      "pitch_hz": 186.8,
+      "asr": {
+        "small": "आजकी मीटिंग पाजबज लिंक बेजदूं",
+        "large-v3-turbo": "आज की मीटिंग पांच बजे, लिंक भेज दूँ"
+      },
+      "cer": {
+        "small": 0.24138,
+        "large-v3-turbo": 0.10345
+      }
+    },
+    {
+      "engine": "omni",
+      "id": "past-hint",
+      "language": "en",
+      "text": "She red the red book before she went to bed.",
+      "input": "She red the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "5f049e8e971a37bc4aad89bdd0542e676b4044edc86e6c73305d787b03fdc9be",
+      "rate": 24000,
+      "seconds": 3.2,
+      "runtime": 3.9216,
+      "clipped": 0,
+      "cosine": 0.87542,
+      "pitch_hz": 192.7,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "omni",
+      "id": "past",
+      "language": "en",
+      "text": "She read the red book before she went to bed.",
+      "input": "She read the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "d7f86e951a810850c4eff1d47ac1422c01913319125d2007d5d6d0c980ca34f0",
+      "rate": 24000,
+      "seconds": 3.16,
+      "runtime": 3.2797,
+      "clipped": 0,
+      "cosine": 0.89868,
+      "pitch_hz": 199.3,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "omni",
+      "id": "raw",
+      "language": "en",
+      "text": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "input": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "d663da33ef082d13724ed5e327e19a02588a079acad063dd5627ab4333838c07",
+      "rate": 24000,
+      "seconds": 3.57,
+      "runtime": 4.6769,
+      "clipped": 0,
+      "cosine": 0.8556,
+      "pitch_hz": 205.1,
+      "asr": {
+        "base.en": "Dr. Lee paid $12 for 3 blue pens."
+      },
+      "spoken_wer": 0.33333
+    },
+    {
+      "engine": "omni",
+      "id": "spoken",
+      "language": "en",
+      "text": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "input": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "83c9cfd4ee076bdde57589fded14acc791362a878acf9b3b8a23517642d65e8e",
+      "rate": 24000,
+      "seconds": 4.99,
+      "runtime": 3.5556,
+      "clipped": 0,
+      "cosine": 0.93805,
+      "pitch_hz": 193.0,
+      "asr": {
+        "base.en": "Dr Lee paid $12.50 for 3 blue pens."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "omni",
+      "id": "train",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "You mean the train is already here?",
+      "style": null,
+      "seed": 42,
+      "sha256": "84a91f5cfbc80ef303160b040ed5d8c5333af47e58d8ea9c1193b5434c94117a",
+      "rate": 24000,
+      "seconds": 2.48,
+      "runtime": 3.2186,
+      "clipped": 0,
+      "cosine": 0.58794,
+      "pitch_hz": 212.4,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "omni",
+      "id": "won",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "We won. Let’s celebrate at the park this afternoon.",
+      "style": null,
+      "seed": 42,
+      "sha256": "34da74f2c2c21c59668dd86738cd604d1b02a6c2caf5e4ad28323167ff1b7ae9",
+      "rate": 24000,
+      "seconds": 3.8,
+      "runtime": 3.5595,
+      "clipped": 0,
+      "cosine": 0.79929,
+      "pitch_hz": 181.1,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the park this afternoon."
+      },
+      "spoken_wer": 0.2
+    },
+    {
+      "engine": "turbo",
+      "id": "birch",
+      "language": "en",
+      "text": "The birch canoe slid on the smooth planks.",
+      "input": "The birch canoe slid on the smooth planks.",
+      "style": null,
+      "seed": 42,
+      "sha256": "5560582c96a0e63fb41f7bbaf83b6023bb7df083604220386c171b9bf1700f36",
+      "rate": 24000,
+      "seconds": 3.44,
+      "runtime": 1.8901,
+      "clipped": 0,
+      "cosine": 0.88205,
+      "pitch_hz": 193.4,
+      "asr": {
+        "base.en": "This is a reference sample for voice cloning test."
+      },
+      "spoken_wer": 1.125
+    },
+    {
+      "engine": "turbo",
+      "id": "delivery",
+      "language": "en",
+      "text": "Please leave the blue package beside the front door.",
+      "input": "Please leave the blue package beside the front door.",
+      "style": null,
+      "seed": 42,
+      "sha256": "9fff23e104ac0afc7c1843db0b5ef92eb96ee88df2ad96ae992570db0a60c26b",
+      "rate": 24000,
+      "seconds": 3.12,
+      "runtime": 1.9801,
+      "clipped": 0,
+      "cosine": 0.79139,
+      "pitch_hz": 195.3,
+      "asr": {
+        "base.en": "Please leave the blue package beside the front door."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "turbo",
+      "id": "past-hint",
+      "language": "en",
+      "text": "She red the red book before she went to bed.",
+      "input": "She red the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "c9e7693cb76cd72108332075878f35e15b2c91fbc0df6149095edb5fdc4d374a",
+      "rate": 24000,
+      "seconds": 3.0,
+      "runtime": 1.6702,
+      "clipped": 0,
+      "cosine": 0.84014,
+      "pitch_hz": 190.9,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "turbo",
+      "id": "past",
+      "language": "en",
+      "text": "She read the red book before she went to bed.",
+      "input": "She read the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "64daefcb9ecc6a689d48e0683868cdfaf5d427edc25df27a29bd2881b0bf4ebc",
+      "rate": 24000,
+      "seconds": 3.16,
+      "runtime": 2.2843,
+      "clipped": 0,
+      "cosine": 0.78258,
+      "pitch_hz": 194.8,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "turbo",
+      "id": "raw",
+      "language": "en",
+      "text": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "input": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "0fc5275110b8ba580ce6e078e8cac20f15afa2db2c1a4bc5f1bd1e192af7e7b3",
+      "rate": 24000,
+      "seconds": 7.24,
+      "runtime": 8.4203,
+      "clipped": 0,
+      "cosine": 0.89379,
+      "pitch_hz": 198.7,
+      "asr": {
+        "base.en": "This is a reference sample for voice cloning tasks. This is a reference sample for voice cloning tasks."
+      },
+      "spoken_wer": 1.41667
+    },
+    {
+      "engine": "turbo",
+      "id": "spoken",
+      "language": "en",
+      "text": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "input": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "45d105b7574390092679d2f2a771ec1f8139c014827c5a3198fee00aa7880b70",
+      "rate": 24000,
+      "seconds": 4.24,
+      "runtime": 2.2388,
+      "clipped": 0,
+      "cosine": 0.8549,
+      "pitch_hz": 195.4,
+      "asr": {
+        "base.en": "Dr. Lee paid $12.50 for three blue pens."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "turbo",
+      "id": "train",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "You mean the train is already here?",
+      "style": null,
+      "seed": 42,
+      "sha256": "be7a24f1985ae1b1b2425389f222cb346aec7b94ca09e6facb172113bd1652b2",
+      "rate": 24000,
+      "seconds": 2.44,
+      "runtime": 1.4474,
+      "clipped": 0,
+      "cosine": 0.77547,
+      "pitch_hz": 194.0,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "turbo",
+      "id": "won",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "We won. Let’s celebrate at the park this afternoon.",
+      "style": null,
+      "seed": 42,
+      "sha256": "de2a269663d9eb3a765488e62268a4b9972ad3bba7b6d203574f21bf5eae7dd1",
+      "rate": 24000,
+      "seconds": 3.68,
+      "runtime": 1.9928,
+      "clipped": 0,
+      "cosine": 0.80885,
+      "pitch_hz": 197.5,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the park this afternoon."
+      },
+      "spoken_wer": 0.2
+    },
+    {
+      "engine": "vox",
+      "id": "birch",
+      "language": "en",
+      "text": "The birch canoe slid on the smooth planks.",
+      "input": "The birch canoe slid on the smooth planks.",
+      "style": null,
+      "seed": 42,
+      "sha256": "420796b5f463c6734f093241ac53d3e3273bffb1892b59ba1bd34a53dad2f9d9",
+      "rate": 48000,
+      "seconds": 3.2,
+      "runtime": 7.3475,
+      "clipped": 0,
+      "cosine": 0.88993,
+      "pitch_hz": 199.3,
+      "asr": {
+        "base.en": "The birch canoes slid on the smooth planks."
+      },
+      "spoken_wer": 0.125
+    },
+    {
+      "engine": "vox",
+      "id": "casual",
+      "language": "hi",
+      "text": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "input": "अरे यार, लोकल छूट गई! अब क्या करें?",
+      "style": null,
+      "seed": 42,
+      "sha256": "7569827d950e0a991289398c5d092a60e11a1973fd1cef1ee7634818306282d7",
+      "rate": 48000,
+      "seconds": 3.68,
+      "runtime": 8.6576,
+      "clipped": 0,
+      "cosine": 0.82942,
+      "pitch_hz": 222.5,
+      "asr": {
+        "small": "और यार लोकल चुट गई अप ख्या करें?",
+        "large-v3-turbo": "अरे यार, लोकल छूट गई, अब क्या करें?"
+      },
+      "cer": {
+        "small": 0.24,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "delivery",
+      "language": "en",
+      "text": "Please leave the blue package beside the front door.",
+      "input": "Please leave the blue package beside the front door.",
+      "style": null,
+      "seed": 42,
+      "sha256": "4e9886e1fcc099d733800cc49aa0e8950b90a90a0b0ee75a3bf847241e5a239b",
+      "rate": 48000,
+      "seconds": 3.36,
+      "runtime": 7.6904,
+      "clipped": 0,
+      "cosine": 0.87939,
+      "pitch_hz": 190.3,
+      "asr": {
+        "base.en": "Please leave the blue package beside the front door."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "easy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज खुशी मनाते हैं।",
+      "style": null,
+      "seed": 42,
+      "sha256": "e02a37f940318948d735a6a622796ad17c788ddd34abd13f780e7ff44e60664c",
+      "rate": 48000,
+      "seconds": 4.48,
+      "runtime": 10.3954,
+      "clipped": 0,
+      "cosine": 0.89335,
+      "pitch_hz": 202.7,
+      "asr": {
+        "small": "अम जीत गए चलो, आज खुशी मनाते हैं",
+        "large-v3-turbo": "हम जीत गए चलो, आज खुशी मनाते हैं"
+      },
+      "cer": {
+        "small": 0.04167,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "formal",
+      "language": "hi",
+      "text": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "input": "जनाब, ज़रा तशरीफ़ रखिए। चाय लेंगे या कॉफ़ी?",
+      "style": null,
+      "seed": 42,
+      "sha256": "304d3f800c9591e28604de3ba1231297b0be9bd771c6f5f3f9beed3af15ae53d",
+      "rate": 48000,
+      "seconds": 4.8,
+      "runtime": 11.1897,
+      "clipped": 0,
+      "cosine": 0.8782,
+      "pitch_hz": 204.9,
+      "asr": {
+        "small": "जनाब, जरा तश्रीफ रखिये चाई लेंगे या कोफी",
+        "large-v3-turbo": "जनाब, जरा तशरीफ रखिये. चाए लेंगे या कॉफी?"
+      },
+      "cer": {
+        "small": 0.24242,
+        "large-v3-turbo": 0.18182
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "hi-style",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "(surprised tone of voice)अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": "surprised tone of voice",
+      "seed": 42,
+      "sha256": "1ffcd6765fd33f0b296b97c8ef6feb2b8ddf76133aac08fd238a7a967335d8e3",
+      "rate": 48000,
+      "seconds": 2.88,
+      "runtime": 6.9327,
+      "clipped": 0,
+      "cosine": 0.83345,
+      "pitch_hz": 207.0,
+      "asr": {
+        "small": "अच्छा तो आप कल सुबहा आरहे हैं",
+        "large-v3-turbo": "अच्छा, तो आप कल सुबह आ रहे हैं।"
+      },
+      "cer": {
+        "small": 0.04545,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "hi",
+      "language": "hi",
+      "text": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "input": "अच्छा, तो आप कल सुबह आ रहे हैं?",
+      "style": null,
+      "seed": 42,
+      "sha256": "c31c98d9e61b78bf434f861679586e313f98a8c60dd5b6eb4ec42f63fff96b8a",
+      "rate": 48000,
+      "seconds": 2.88,
+      "runtime": 6.8114,
+      "clipped": 0,
+      "cosine": 0.84509,
+      "pitch_hz": 193.0,
+      "asr": {
+        "small": "अच्छा तो आपकल सुबहाय आरही है",
+        "large-v3-turbo": "अच्छा, तो आप कल सुभह आ रही हैं."
+      },
+      "cer": {
+        "small": 0.18182,
+        "large-v3-turbo": 0.09091
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "joy-style",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "(happy tone of voice)हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": "happy tone of voice",
+      "seed": 42,
+      "sha256": "3d8ecbc0e680bff819a1fb0a5f305cd8870ed41bf1a3dbf5f20519fa59b3f100",
+      "rate": 48000,
+      "seconds": 3.52,
+      "runtime": 8.3566,
+      "clipped": 0,
+      "cosine": 0.89013,
+      "pitch_hz": 193.4,
+      "asr": {
+        "small": "हम जीत गए, चलो, आज जच्न मनाते हैं",
+        "large-v3-turbo": "हम जीत गए। चलो, आज जश्न मनाते हैं।"
+      },
+      "cer": {
+        "small": 0.04167,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "joy",
+      "language": "hi",
+      "text": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "input": "हम जीत गए। चलो, आज जश्न मनाते हैं।",
+      "style": null,
+      "seed": 42,
+      "sha256": "54ca5d1516c720d20a23f5b2d81f36d2f6c4f5320046c25a69cd304a3a7b795a",
+      "rate": 48000,
+      "seconds": 4.48,
+      "runtime": 10.3463,
+      "clipped": 0,
+      "cosine": 0.86399,
+      "pitch_hz": 201.0,
+      "asr": {
+        "small": "अँ जीत गए चलो, आज जच्न मनाते हैं",
+        "large-v3-turbo": "हम जीत गए चलो, आज जश्न मनाते हैं"
+      },
+      "cer": {
+        "small": 0.125,
+        "large-v3-turbo": 0.0
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "mix",
+      "language": "hi",
+      "text": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "input": "आज की मीटिंग पाँच बजे है। लिंक भेज दूँ?",
+      "style": null,
+      "seed": 42,
+      "sha256": "85ce63a27e05e00456393b620d1f6ff1f9fb049ef64e5fae02f2c32045e5f96a",
+      "rate": 48000,
+      "seconds": 3.84,
+      "runtime": 9.093,
+      "clipped": 0,
+      "cosine": 0.88814,
+      "pitch_hz": 205.2,
+      "asr": {
+        "small": "आज की मीटिंग पाज बजे है लिंक बेज दूँ",
+        "large-v3-turbo": "आज की मीटिंग पांच बजे है, लिंक भेज दूँ."
+      },
+      "cer": {
+        "small": 0.10345,
+        "large-v3-turbo": 0.03448
+      }
+    },
+    {
+      "engine": "vox",
+      "id": "past-hint",
+      "language": "en",
+      "text": "She red the red book before she went to bed.",
+      "input": "She red the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "9e9dfbc721024f4c837052783dfd5dcec6876335c16dc931abd01be0c5039bdc",
+      "rate": 48000,
+      "seconds": 2.88,
+      "runtime": 6.6597,
+      "clipped": 0,
+      "cosine": 0.90465,
+      "pitch_hz": 197.1,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "past",
+      "language": "en",
+      "text": "She read the red book before she went to bed.",
+      "input": "She read the red book before she went to bed.",
+      "style": null,
+      "seed": 42,
+      "sha256": "8137d35d8c0e064602fb2716b808bad1df56d8c1bfad187026eeb89c9de16f7d",
+      "rate": 48000,
+      "seconds": 2.88,
+      "runtime": 6.6645,
+      "clipped": 0,
+      "cosine": 0.90391,
+      "pitch_hz": 196.1,
+      "asr": {
+        "base.en": "She read the red book before she went to bed."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "raw",
+      "language": "en",
+      "text": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "input": "Dr. Lee paid $12.50 for 3 blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "3dde0c0a5788c58b334d26f6a5268ac4d7cbeb431de5e88ff827ea851065e672",
+      "rate": 48000,
+      "seconds": 3.84,
+      "runtime": 36.9162,
+      "clipped": 0,
+      "cosine": 0.84421,
+      "pitch_hz": 207.5,
+      "asr": {
+        "base.en": "Dr. Lee paid $12.50 for 3 blue pens."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "spoken",
+      "language": "en",
+      "text": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "input": "Doctor Lee paid twelve dollars and fifty cents for three blue pens.",
+      "style": null,
+      "seed": 42,
+      "sha256": "a299052519f930f3f2b944d13a827a176f881f086b2bedb01aa78478d5afd0c2",
+      "rate": 48000,
+      "seconds": 4.32,
+      "runtime": 9.8524,
+      "clipped": 0,
+      "cosine": 0.90209,
+      "pitch_hz": 197.5,
+      "asr": {
+        "base.en": "Dr. Lee paid $12.50 for 3 blue pens."
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "train-style",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "(surprised tone of voice)You mean the train is already here?",
+      "style": "surprised tone of voice",
+      "seed": 42,
+      "sha256": "b4ace089d25110cfe59a50555e1a5f8fac5936af4df4b787f344284f72b3b32b",
+      "rate": 48000,
+      "seconds": 2.4,
+      "runtime": 5.7433,
+      "clipped": 0,
+      "cosine": 0.90954,
+      "pitch_hz": 204.9,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "train",
+      "language": "en",
+      "text": "You mean the train is already here?",
+      "input": "You mean the train is already here?",
+      "style": null,
+      "seed": 42,
+      "sha256": "cfb4790e9f675376148111138ab5e3f9bd4e31cdd19071392afed4106bc385bd",
+      "rate": 48000,
+      "seconds": 2.4,
+      "runtime": 5.6333,
+      "clipped": 0,
+      "cosine": 0.86308,
+      "pitch_hz": 210.8,
+      "asr": {
+        "base.en": "You mean the train is already here?"
+      },
+      "spoken_wer": 0.0
+    },
+    {
+      "engine": "vox",
+      "id": "won-style",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "(happy tone of voice)We won. Let’s celebrate at the park this afternoon.",
+      "style": "happy tone of voice",
+      "seed": 42,
+      "sha256": "817957c3953f81bfa2f23d9295884f439c9be5a3e55120929764833f327ddb50",
+      "rate": 48000,
+      "seconds": 4.32,
+      "runtime": 10.0323,
+      "clipped": 0,
+      "cosine": 0.85255,
+      "pitch_hz": 199.9,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the park this afternoon."
+      },
+      "spoken_wer": 0.2
+    },
+    {
+      "engine": "vox",
+      "id": "won",
+      "language": "en",
+      "text": "We won. Let’s celebrate at the park this afternoon.",
+      "input": "We won. Let’s celebrate at the park this afternoon.",
+      "style": null,
+      "seed": 42,
+      "sha256": "459ac7b11083f1106718eb00a2df06a7158a55eac3e2393df9d8b03462017ac4",
+      "rate": 48000,
+      "seconds": 4.32,
+      "runtime": 9.8356,
+      "clipped": 0,
+      "cosine": 0.86478,
+      "pitch_hz": 193.5,
+      "asr": {
+        "base.en": "We won. Let's celebrate at the park this afternoon."
+      },
+      "spoken_wer": 0.2
+    }
+  ],
+  "hardware": "Google Colab Tesla T4, 15360 MiB",
+  "seed": 42,
+  "loader": "3f35dfc8fbe63e5b29793289dc68f1875bb317a5"
+}
