@@ -5,7 +5,7 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-**[▶ Listen to 36 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Benchmarks](docs/SPEECH_COMPARISON.md)
+**[▶ Listen to 100 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Benchmarks](docs/SPEECH_COMPARISON.md)
 
 VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
@@ -23,9 +23,9 @@ capabilities and its `configured` and `ready` flags.
 | [Qwen3-TTS Base](https://mohitkale.github.io/voiceforge/#qwen3-tts) | `qwen3-tts` | Local weights, GPU recommended | [1.7B](https://mohitkale.github.io/voiceforge/#qwen3-tts-1-7b) · [0.6B](https://mohitkale.github.io/voiceforge/#qwen3-tts-0-6b) |
 | OpenVoice V2 | `openvoice-v2` | YourTTS + voice conversion, CPU verified | [Price and quantity](https://mohitkale.github.io/voiceforge/#openvoice-v2) |
 | F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
-| [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi supported | No sample yet |
+| [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi | [24 takes](https://mohitkale.github.io/voiceforge/#chatterbox) |
 | XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
-| VoxCPM2 | `voxcpm2` | Experimental worker, opt in for English and Hindi | No sample yet |
+| VoxCPM2 | `voxcpm2` | Experimental opt-in worker | [18 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
 | Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
 | CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
 | IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
@@ -33,23 +33,30 @@ capabilities and its `configured` and `ready` flags.
 
 ## Listen to the voices
 
+**[Chatterbox V3 vs VoxCPM2 · 18 matched pairs](https://mohitkale.github.io/voiceforge/#compare-voices)** · [English and Hindi results](docs/BILINGUAL_CLONING.md) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/bilingual_cloning.ipynb)
+
+VoxCPM2 had the lowest transcript error in the new four-model run. Its English mean was **2.5% word error** on five lines. Whisper large-v3-turbo measured **5.1% character error** on six Hindi lines. Listen for pacing and expression separately. The [report](docs/BILINGUAL_CLONING.md) explains the different app and benchmark checkpoints.
+
+Try the Hindi question “अच्छा, तो आप कल सुबह आ रहे हैं?” in both voices. Then switch to English and listen for the price and quantity in the Dr. Lee test. All pairs use the same synthetic reference and seed. Style controls differ by engine.
+
 **[Open the browser player](https://mohitkale.github.io/voiceforge/)** and choose a model. Select **Play A then B**
 to hear the effect of a pronunciation hint, different speaker or change in style.
 The player shows the prompt, model, hardware and timing for each take.
 No download, account or VoiceForge installation is required.
 
-The [Colab voice lab](notebooks/voice_lab.ipynb) also tested three **preset voice**
-models outside the VoiceForge API.
+The [cloning notebook](notebooks/bilingual_cloning.ipynb) and [voice lab](notebooks/voice_lab.ipynb) also tested these **notebook-only models** outside the VoiceForge API.
 
-| Preset model | What to listen for |
+| Notebook model | What to listen for |
 |---|---|
+| [Chatterbox Turbo](https://mohitkale.github.io/voiceforge/#chatterbox-turbo) | English cloning. Two takes repeated the reference. Check the price and birch-canoe examples. |
+| [OmniVoice](https://mohitkale.github.io/voiceforge/#omnivoice) | English and Hindi cloning with a reference transcript. **Noncommercial weights** |
 | [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Surprise and joy in Hindi, Indian English, Hinglish and a separate Bhojpuri greeting |
 | [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
 | [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
 
-All 36 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
+All 100 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
 Regional pronunciation and emotion still need listener review.
-[How we measured the samples](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
+[Earlier Colab comparisons](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
 
 <details>
 <summary>Direct WAV links and offline playback</summary>

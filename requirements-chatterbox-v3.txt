@@ -1,0 +1,3 @@
+# Install with --force-reinstall --no-deps AFTER requirements-chatterbox.txt.
+# V3 support landed after the PyPI 0.1.7 wheel. Keep the released Perth dependency.
+chatterbox-tts @ https://github.com/resemble-ai/chatterbox/archive/3f35dfc8fbe63e5b29793289dc68f1875bb317a5.zip

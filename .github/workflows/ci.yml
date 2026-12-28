@@ -30,7 +30,7 @@ jobs:
       - name: Pytest
         run: pytest tests/ -q
 
-      - name: Check the Qwen3-TTS listening link in Chrome
+      - name: Check the Qwen3-TTS link and bilingual player in Chrome
         run: |
           python -m http.server 8231 --bind 127.0.0.1 --directory docs/listen &
           server=$!
@@ -41,6 +41,10 @@ jobs:
           grep -Fq 'id="speaker">Qwen3-TTS 0.6B Base' "$RUNNER_TEMP/gallery.html"
           grep -Fq 'id="total">4 clips<' "$RUNNER_TEMP/gallery.html"
           grep -Fq 'src="audio/q06-raw.wav"' "$RUNNER_TEMP/gallery.html"
+          google-chrome --headless --mute-audio --dump-dom "${url}#compare-voices" > "$RUNNER_TEMP/pairs.html"
+          grep -Fq 'id="total">36 clips<' "$RUNNER_TEMP/pairs.html"
+          grep -Fq 'src="audio/chat-hi.wav"' "$RUNNER_TEMP/pairs.html"
+          grep -Fq 'aria-label="Play VoxCPM2"' "$RUNNER_TEMP/pairs.html"
 
       - name: Package the listening gallery
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -65,12 +65,19 @@ image = (
         remote_path="/root/requirements-chatterbox.txt",
         copy=True,
     )
+    .add_local_file(
+        "requirements-chatterbox-v3.txt",
+        remote_path="/root/requirements-chatterbox-v3.txt",
+        copy=True,
+    )
     .run_commands(
         "python -m venv /opt/chatterbox-venv",
         "/opt/chatterbox-venv/bin/pip install --upgrade pip",
         "/opt/chatterbox-venv/bin/pip install torch==2.6.0 torchaudio==2.6.0 "
         "--index-url https://download.pytorch.org/whl/cu126",
         "/opt/chatterbox-venv/bin/pip install -r /root/requirements-chatterbox.txt",
+        "/opt/chatterbox-venv/bin/pip install --force-reinstall --no-deps "
+        "-r /root/requirements-chatterbox-v3.txt",
     )
     .env(
         {

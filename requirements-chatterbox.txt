@@ -1,6 +1,7 @@
 # Chatterbox runs in an isolated worker venv — its pins (numpy<2, older torch)
 # conflict with coqui-tts / VoiceForge's main stack. See scripts/chatterbox_worker.py
 # and VOICEFORGE_CHATTERBOX_PYTHON.
+# Install the V3 loader from requirements-chatterbox-v3.txt as a second step.
 chatterbox-tts==0.1.7
 soundfile==0.14.0
 numpy==1.26.4

@@ -5,6 +5,8 @@ trained voice converter (RVC). Check `GET /v1/engines` for capabilities,
 configuration and cached readiness on your server. A registered adapter can
 still require weights, a separate worker or GPU verification.
 
+[Chatterbox V3 vs VoxCPM2](https://mohitkale.github.io/voiceforge/#compare-voices) · [Bilingual test results](BILINGUAL_CLONING.md)
+
 **[Listen to the Colab samples](https://mohitkale.github.io/voiceforge/)** ·
 [Qwen3-TTS 1.7B](https://mohitkale.github.io/voiceforge/#qwen3-tts-1-7b) ·
 [Qwen3-TTS 0.6B](https://mohitkale.github.io/voiceforge/#qwen3-tts-0-6b) ·
@@ -14,7 +16,7 @@ still require weights, a separate worker or GPU verification.
 The player also includes three preset models tested separately in the
 [voice lab](../notebooks/voice_lab.ipynb) — [Svara](https://mohitkale.github.io/voiceforge/#svara),
 [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) and [Piper](https://mohitkale.github.io/voiceforge/#piper).
-They have no VoiceForge engine IDs. See the [comparison](SPEECH_COMPARISON.md)
+These presets and the [Turbo](https://mohitkale.github.io/voiceforge/#chatterbox-turbo) and [OmniVoice](https://mohitkale.github.io/voiceforge/#omnivoice) cloning experiments have no VoiceForge engine IDs. See the [comparison](SPEECH_COMPARISON.md)
 for the exact models and hardware used in the notebook runs.
 
 > Application code is MIT. Each engine/model has its own terms — see
@@ -62,9 +64,9 @@ Statuses used below:
 | `openvoice-v2` | Zero-shot | Yes | Yes | Yes (via coqui stack) | MIT (OpenVoice V2 VC) + YourTTS base (verify Coqui model card) | Verified (CPU e2e) |
 | `f5-tts` | Zero-shot | Slow | Recommended | Yes | CC-BY-NC-4.0 pretrained weights; code MIT | Verified (CPU e2e) |
 | `xtts-v2` | Zero-shot | Slow | Recommended | Yes | CPML — non-commercial/research only | Verified (CPU e2e) |
-| `chatterbox` | Zero-shot | Yes (worker) | Optional | Worker venv; local snapshot required | MIT | V3 wiring; inference unverified |
+| `chatterbox` | Zero-shot | Yes (worker) | Optional | Worker venv; local snapshot required | MIT | [T4 worker](BILINGUAL_CLONING.md) · CPU unverified |
 | `qwen3-tts` | Zero-shot | Limited | Recommended | Yes (Dockerfile installs `requirements-qwen3.txt`) | Apache-2.0 (Qwen3-TTS) | Smoke-documented |
-| `voxcpm2` | Zero-shot | Experimental MPS/CPU | Recommended | No | Apache-2.0 | Disabled-by-default scaffold |
+| `voxcpm2` | Zero-shot | Experimental MPS/CPU | Recommended | No | Apache-2.0 | [T4 worker](BILINGUAL_CLONING.md) · opt-in |
 | `rvc` | Trained conversion | No (requires GPU) | Required | No — GPU image | MIT (RVC model architecture — see RVC-Project) | GPU verification needed |
 | `fish-speech` | Zero-shot via sidecar | Depends on sidecar | Recommended for sidecar | No | Fish Audio Research License; noncommercial/research | External pinned sidecar |
 | `cosyvoice-3` | Zero-shot | Limited | Recommended (`requires_gpu=True`) | No | Apache-2.0 (Fun-CosyVoice 3.0) | GPU verification needed / extra install |
@@ -108,13 +110,22 @@ Statuses used below:
 
 ### `chatterbox`
 
+Use Python 3.11 in an isolated worker environment. The PyPI 0.1.7 release
+supplies dependencies but predates the [V3 loader](https://github.com/resemble-ai/chatterbox/commit/3f35dfc8fbe63e5b29793289dc68f1875bb317a5).
+Install the pinned loader second, keeping the released Perth watermark library.
+
+```bash
+python -m pip install -r requirements-chatterbox.txt
+python -m pip install --no-deps --force-reinstall -r requirements-chatterbox-v3.txt
+```
+
 | | |
 |--|--|
 | Method | Zero-shot via isolated worker |
 | Env | `VOICEFORGE_CHATTERBOX_PYTHON` (default `/opt/chatterbox-venv/bin/python`) |
 | Model | `VOICEFORGE_CHATTERBOX_MODEL_DIR`; pinned local Multilingual V3 snapshot |
 | Languages | 23 upstream multilingual languages, including English and Hindi |
-| Colab comparison | Chatterbox was outside this run. No published clip or quality score is available. |
+| Colab comparison | [English and Hindi samples](https://mohitkale.github.io/voiceforge/#chatterbox) · V3 worker tested on Colab T4. |
 | Reason for worker | numpy&lt;2 / torch pins conflict with main coqui stack |
 | Limits | One `language_id` per request; native Hinglish is not claimed |
 
@@ -135,6 +146,7 @@ Statuses used below:
 | Languages | 30 upstream languages including Hindi and English |
 | Features | Reference cloning and style text; sample-free voice-design API remains roadmap |
 | Config | `VOICEFORGE_VOXCPM2_PYTHON`, `VOICEFORGE_VOXCPM2_MODEL_DIR`, explicit engine allowlist |
+| Colab | [English and Hindi samples](https://mohitkale.github.io/voiceforge/#voxcpm2) · [checkpoint differences](BILINGUAL_CLONING.md) |
 | Safety | Worker accepts a local directory only; no startup download |
 
 ### `rvc`
