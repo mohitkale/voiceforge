@@ -297,6 +297,27 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   .onAir #save{font-size:12px}
   #radioArt{width:43%}
 }
+#monologue{scroll-margin-top:16px;margin-bottom:18px;background:#fff0cb;color:var(--ink);border-radius:18px}
+#filmRow{display:flex;align-items:center;gap:16px;padding:13px 18px}
+#filmRow .reel{display:block;width:42px;height:42px;flex-shrink:0}
+#filmCopy{flex:1;min-width:0}
+#filmCopy h2{font-size:19px;line-height:1.22;margin:0 0 4px;letter-spacing:-.025em}
+#filmCopy p{margin:0;font-size:14px;line-height:1.45;color:#495643}
+#watchHere{background:#153d36;color:#fff;border-radius:12px;padding:11px 15px;font-size:14px;font-weight:650}
+#watchHere:hover{background:#236251}
+#filmRow a{color:#224840;font-size:14px;text-underline-offset:3px}
+#screen{padding:0 16px 16px}
+#screen iframe{display:block;margin:auto;width:100%;max-width:890px;aspect-ratio:16 / 9;border:0;border-radius:12px;background:#001514}
+@media(max-width:780px){
+  #filmRow{flex-wrap:wrap;gap:10px 14px;padding:14px}
+  #filmRow .reel{width:34px;height:34px}
+  #filmCopy{flex-basis:calc(100% - 50px)}
+  #filmCopy h2{font-size:17px}
+  #filmCopy p,#filmRow a,#watchHere{font-size:13px}
+  #watchHere{padding:10px 12px}
+  #screen{padding:0 8px 8px}
+  #screen iframe{min-height:204px}
+}
 </style>
 </head>
 <body>
@@ -418,6 +439,21 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
       <a href="#qwen3-tts-1-7b" data-engine="Qwen3-TTS" data-model="Qwen3-TTS 1.7B Base">1.7B</a>
       <a href="#qwen3-tts-0-6b" data-engine="Qwen3-TTS" data-model="Qwen3-TTS 0.6B Base">0.6B</a>
     </nav>
+<section id="monologue" aria-labelledby="filmTitle">
+  <div id="filmRow">
+    <svg class="reel" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="21" fill="#c6442f"/>
+      <path d="m17 12 16 10-16 10z" fill="#fff5d6"/>
+    </svg>
+    <div id="filmCopy">
+      <h2 id="filmTitle">Rajat’s rant · Pyaar Ka Punchnama</h2>
+      <p>Kartik Aaryan’s original monologue · Panorama Studios on YouTube</p>
+    </div>
+    <button type="button" id="watchHere" aria-controls="screen" aria-expanded="false">Watch here</button>
+    <a href="https://www.youtube.com/watch?v=HrVkN4hONcA" target="_blank" rel="noopener">YouTube ↗</a>
+  </div>
+  <div id="screen" hidden></div>
+</section>
 <main>
   <section id="player" aria-label="Listening panel">
     <section class="deck" aria-label="Audio player">
@@ -497,7 +533,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   <p><a href="#stadium/hindi">Compare the Hindi crowd and booth takes</a>. The commentators give the same performance. Listen for the bat strike, the pause before the six and the roar after it. The match is fictional.</p>
   <p><a href="#comedy">Catch nine regional comedy sketches</a> with alternating voices and English captions. Native speakers can help by sharing the line number and their suggested wording.</p>
   <p>Hear the same last-ball six in <a href="#match-day/telugu">Telugu</a>, <a href="#match-day/tamil">Tamil</a>, <a href="#match-day/kannada">Kannada</a>, <a href="#match-day/marathi">Marathi</a>, <a href="#match-day/bengali">Bengali</a>, <a href="#match-day/bhojpuri">Bhojpuri</a>, <a href="#match-day/gujarati">Gujarati</a>, <a href="#match-day/malayalam">Malayalam</a> and <a href="#match-day/punjabi">Punjabi</a>. Choose the female or male voice. Each pair shares the same words.</p>
-  <p>VoxCPM2 voices perform the three Hindi sketches. Svara reads the regional calls. All voices are synthetic. The scores measure transcription and speaker similarity. Local listeners can help judge the pronunciation.</p>
+  <p>VoxCPM2 voices perform the three Hindi sketches. Svara reads the regional calls. All VoiceForge samples use synthetic voices. The film is a separate YouTube video. The scores measure transcription and speaker similarity. Local listeners can help judge the pronunciation.</p>
   <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/STADIUM.md">Stadium and comedy notes ↗</a>
   <a href="https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/stadium.ipynb">Recreate these mixes ↗</a>
   <a href="#direction">Compare two delivery fixes</a>
@@ -1110,7 +1146,34 @@ function showError() {
                                'Could not play this clip. Try saving the WAV.';
   }
 }
+// No third-party requests until a visitor explicitly opens the film.
+function closeFilm() {
+  el('screen').replaceChildren();
+  el('screen').hidden = true;
+  el('watchHere').setAttribute('aria-expanded','false');
+  put('watchHere','Watch here');
+}
+el('watchHere').hidden = window.location.protocol === 'file:';
+el('watchHere').onclick = () => {
+  if (!el('screen').hidden) return closeFilm();
+  playlistMode(false);
+  queueNext = false;
+  media.pause();
+  updateControls();
+  const video = document.createElement('iframe');
+  video.title = 'Pyaar Ka Punchnama – Rajat’s Rant · Panorama Studios';
+  video.allowFullscreen = true;
+  video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  video.referrerPolicy = 'strict-origin-when-cross-origin';
+  video.src = 'https://www.youtube-nocookie.com/embed/HrVkN4hONcA?playsinline=1&rel=0&autoplay=1';
+  el('screen').append(video);
+  el('screen').hidden = false;
+  el('watchHere').setAttribute('aria-expanded','true');
+  put('watchHere','Close video');
+  el('monologue').scrollIntoView({block:'nearest'});
+};
 function play() {
+  closeFilm();
   const thisRevision = revision;
   el('problem').hidden = true;
   if (media.ended) media.currentTime = 0;
@@ -1326,7 +1389,12 @@ function showStudy(section) {
   }
 }
 function browse() {
-  const [hash, slug] = (window.location.hash || '#stadium').split('/');
+  closeFilm();
+  // A README link to the film should keep the opening radio programme available.
+  const filmLink = window.location.hash === '#monologue';
+  const [hash, slug] = (filmLink ? '#stadium' : window.location.hash || '#stadium').split('/');
+  el('monologue').hidden = !['#stadium','#showcase','#comedy'].includes(hash);
+  if (filmLink) el('monologue').scrollIntoView({block:'start'});
   const link = [...families,...sizes].find(a => a.hash === hash) || families[0];
   const {engine, model} = link.dataset;
   const mode = modes.find(([a]) => a.hash === hash);

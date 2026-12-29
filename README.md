@@ -13,6 +13,10 @@ You can switch engines without changing how you call the API.
 
 ## Gully Radio
 
+**[Watch Kartik Aaryan’s original monologue from *Pyaar Ka Punchnama*](https://mohitkale.github.io/voiceforge/#monologue)**
+Choose **Watch here** to load “Rajat’s Rant” from [Panorama Studios on YouTube](https://www.youtube.com/watch?v=HrVkN4hONcA).
+The film plays separately from the 231 synthetic voice samples.
+
 **[▶ Six to win](https://mohitkale.github.io/voiceforge/#stadium/hindi)** · **[Play nine regional comedies](https://mohitkale.github.io/voiceforge/#comedy)** · [How we made them](docs/STADIUM.md) · [Replay on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/stadium.ipynb)
 
 India need six from the last ball. Two synthetic Hindi commentators are on the mic.
@@ -52,8 +56,7 @@ Six to win. One ball left. Why is Sharma ji on his balcony?
 
 Choose **Play all three** or tap a numbered line to jump ahead. English captions
 follow the Hindi dialogue. **Copy link** shares the selected recording page.
-All voices are synthetic. The Goa rant is original. The player also links to
-[Panorama Studios’ film clip](https://www.youtube.com/watch?v=HrVkN4hONcA).
+The Goa sketch is an original script voiced by a synthetic speaker.
 
 Try both commentators on the same last-ball call in
 [తెలుగు · Telugu](https://mohitkale.github.io/voiceforge/#match-day/telugu),

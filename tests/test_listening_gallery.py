@@ -207,7 +207,11 @@ def test_readme_model_links_match_the_player_and_recordings():
     modes = {"compare-voices", "weights", "pauses", "expression", "conversations", "voice-notes"}
     modes.update(PUBLIC_ROOMS | {"stadium", "comedy"})
     assert all(f'href="#{mode}"' in html for mode in modes)
-    assert linked == {slug for slug, _, _ in routes} | modes
+    assert linked == {slug for slug, _, _ in routes} | modes | {"monologue"}
+    assert 'id="monologue"' in html
+    assert '<iframe' not in html
+    assert 'youtube-nocookie.com/embed/HrVkN4hONcA' in html
+    assert 'youtube.com/watch?v=HrVkN4hONcA' in html
     groups = _catalog()
     families = {engine for _, engine, model in routes if not model}
     assert families == {group["engine"] for group in groups}

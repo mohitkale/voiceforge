@@ -29,6 +29,19 @@ function testPage(width, route) {
         check(el('audio').paused, 'Unexpected autoplay');
         if (route === 'comedy' || route === 'stadium') {
           const funny = route === 'comedy';
+          check(!el('monologue').hidden && !doc.querySelector('iframe'), 'Film loaded early');
+          if (!funny) {
+            // Exercise the player without requesting YouTube from CI.
+            const create = doc.createElement.bind(doc);
+            doc.createElement = name => create(name === 'iframe' ? 'div' : name);
+            el('watchHere').click();
+            doc.createElement = create;
+            check(el('screen').firstChild.src.includes('/embed/HrVkN4hONcA'), 'Film URL');
+            check(!el('screen').hidden && el('audio').paused, 'Film and audio overlap');
+            fits();
+            el('watchHere').click();
+            check(el('screen').hidden && !el('screen').childNodes.length, 'Film still active');
+          }
           const buttons = el('list').querySelectorAll('button');
           check(buttons.length === (funny ? 9 : 10), 'Missing broadcasts');
           el('audio').muted = true;
