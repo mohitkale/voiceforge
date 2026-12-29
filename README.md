@@ -5,7 +5,7 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-**[▶ Listen to 151 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/VOXCPM2.md)
+**[▶ Listen to 177 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/CONVERSATIONS.md)
 
 VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
@@ -25,11 +25,36 @@ capabilities and its `configured` and `ready` flags.
 | F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
 | [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi | [24 takes](https://mohitkale.github.io/voiceforge/#chatterbox) |
 | XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
-| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [69 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
+| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [95 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
 | Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
 | CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
 | IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
 | RVC | `rvc` | Trained voice conversion, GPU required | No sample yet |
+
+## Hear the conversations
+
+**[Six-turn conversations](https://mohitkale.github.io/voiceforge/#conversations)** · **[Uninterrupted voice notes](https://mohitkale.github.io/voiceforge/#voice-notes)** · [Listening notes and measurements](docs/CONVERSATIONS.md) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/conversations.ipynb)
+
+Try **The family video** in Hinglish. Pick turn four, then switch A and B to hear
+how the same question changes with the delivery. **Play A then B** starts both
+scenes from the beginning. The full script lets you replay any line.
+
+| Listen for | Example |
+|---|---|
+| English accents | The little bakery · [Indian English](https://mohitkale.github.io/voiceforge/#conversations/english-delivery) and [US vs UK](https://mohitkale.github.io/voiceforge/#conversations/english-us-uk) synthetic reference voices |
+| Hindi expression | The blue bicycle · [two casts](https://mohitkale.github.io/voiceforge/#conversations/hindi-cast), [a change of mood](https://mohitkale.github.io/voiceforge/#conversations/hindi-delivery) and [shorter pauses](https://mohitkale.github.io/voiceforge/#conversations/hindi-timing) |
+| Hinglish pronunciation | The family video · [mixed script vs Devanagari](https://mohitkale.github.io/voiceforge/#conversations/hinglish-spelling) and [faster replies](https://mohitkale.github.io/voiceforge/#conversations/hinglish-timing) |
+| Regional prompts | Delhi vs Mumbai on identical lines in [Hindi](https://mohitkale.github.io/voiceforge/#conversations/hindi-regional) and [Hinglish](https://mohitkale.github.io/voiceforge/#conversations/hinglish-regional) |
+| Continuity | [The old camera](https://mohitkale.github.io/voiceforge/#voice-notes/english), [the Shimla trip](https://mohitkale.github.io/voiceforge/#voice-notes/hindi-retry) and [the Goa photos](https://mohitkale.github.io/voiceforge/#voice-notes/hinglish) · one take per voice |
+
+**Check the ending.** In the [first Hindi voice note](https://mohitkale.github.io/voiceforge/#voice-notes/hindi),
+the male voice continues after the script ends. Whisper missed the extra speech.
+Compare the [second seed](https://mohitkale.github.io/voiceforge/#voice-notes/hindi-retry) with the same words and voices.
+
+These 26 recordings use VoxCPM2 and synthetic female and male references. The
+conversations join separately generated lines. The voice notes test one long
+generation. Delhi and Mumbai are **requested accents** awaiting local listener
+review. The comparison leaves Studio defaults unchanged.
 
 ## Listen to the voices
 
@@ -73,21 +98,26 @@ The [cloning notebook](notebooks/bilingual_cloning.ipynb) and [voice lab](notebo
 | [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
 | [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
 
-All 151 recordings are synthetic. Cloning tests used a [synthetic reference](scripts/fixtures/f5_reference_en.wav).
+All 177 recordings are synthetic. Cloning tests used an [English fixture](scripts/fixtures/f5_reference_en.wav)
+or [synthetic voices from the gallery](docs/CONVERSATIONS.md#how-the-scenes-were-made).
 Regional pronunciation and emotion still need listener review.
 [Earlier Colab comparisons](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
 
 <details>
 <summary>Direct WAV links and offline playback</summary>
 
-[Download the complete offline player](https://github.com/mohitkale/voiceforge/releases/download/v0.4.0/VoiceForge-Listen.html) and open it in a browser.
+[Download the v0.4.0 offline player with the previous 151 clips](https://github.com/mohitkale/voiceforge/releases/download/v0.4.0/VoiceForge-Listen.html) and open it in a browser.
 
-Alternatively, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
+For all 177 recordings offline, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
 If you [download only the player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html),
 select **Use GitHub audio** to stream individual files. The links below open or download WAVs.
 
 | Listen for | Engine · Colab hardware | Take A | Take B |
 |---|---|---|---|
+| Hinglish · The family video | VoxCPM2 · T4 | [▶ Standard](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/talk-mix-hi-directed.wav) | [▶ Tighter](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/quick-mix-hi-directed.wav) |
+| English · The old camera | VoxCPM2 · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-en-enf-directed.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-en-enm-directed.wav) |
+| Hindi · The Shimla trip | VoxCPM2 · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-hi-hif-directed.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-hi-him-directed.wav) |
+| Hinglish · The Goa photos | VoxCPM2 · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-mix-mixf-directed.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-mix-mixm-directed.wav) |
 | Hindi · pause before चलो | VoxCPM2 · T4 | [▶ Original](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-joy.wav) | [▶ Shorter pause](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-joy-paced.wav) |
 | English · “We won” | VoxCPM2 · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-won-paced.wav) | [▶ Excited](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/va-won-bold-paced.wav) |
 | Hindi · अच्छा, तो आप कल सुबह आ रहे हैं? | Svara · T4 | [▶ Neutral](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-m.wav) | [▶ Surprise](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/svara-hi-surprise.wav) |

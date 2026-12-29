@@ -22,16 +22,23 @@ checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experimen
 
 ## Public listening samples
 
-The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 151 mono PCM16 WAVs
+The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 177 mono PCM16 WAVs
 from the saved Colab sessions. Each file matches a SHA-256 in the
 [first benchmark](../benchmarks/colab-speech.json), [bilingual follow-up](../benchmarks/colab-bilingual.json)
-or [checkpoint comparison](../benchmarks/voxcpm2-revisions.json). The sample table in the
+[checkpoint comparison](../benchmarks/voxcpm2-revisions.json) or [conversation study](../benchmarks/colab-conversations.json). The sample table in the
 player contains the original input, device, voice or synthetic reference,
 duration, sample rate and available transcripts. Waveforms show peak levels
-relative to each file. We kept the original WAVs, including pronunciation
+relative to each file. The earlier studies include the original WAVs with pronunciation
 mistakes. The separately labelled 320 ms takes shorten long internal quiet gaps.
 The player reuses a file when a new render matches its SHA-256. No speaker upload, private notebook, model weights or API key is
 included.
+
+The [conversation study](../CONVERSATIONS.md) uses ten synthetic Svara and
+Kokoro clips already in the gallery as audio references for VoxCPM2 `9454c2d`.
+It adds 15 six-turn conversations, three shorter edits of the same speech and
+eight single-pass voice notes, including a second seed for Hindi. The notebook assembles and downsamples the WAVs
+from 48 to 24 kHz. Turn metadata includes hashes of each reference and raw
+generation. Regional instructions describe the requested delivery.
 
 | Source | Configuration |
 |---|---|

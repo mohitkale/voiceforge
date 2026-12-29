@@ -1,5 +1,11 @@
 # Reproducible benchmark harness
 
+To compare a GPU on conversational speech, use the [T4 conversation study](CONVERSATIONS.md)
+and [replay notebook](../notebooks/conversations.ipynb). The notebook contains
+the English, Hindi and Hinglish scripts, synthetic references, per-turn seeds
+and timing settings. Use the raw generation durations for speed comparisons.
+The tighter edits reuse existing speech.
+
 For the matched English and Hindi T4 run, see the [VoxCPM2 report](VOXCPM2.md)
 and [replay notebook](../notebooks/voxcpm2_revisions.ipynb).
 

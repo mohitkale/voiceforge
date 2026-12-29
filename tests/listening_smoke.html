@@ -50,6 +50,33 @@ function testPage(width, route) {
           }
           fits();
         }
+        const longForm = ['conversations','voice-notes'].includes(route);
+        check(el('sceneReport').hidden !== longForm, 'Wrong study for ' + route);
+        if (longForm) {
+          check(el('sceneRows').children.length === (route === 'conversations' ? 3 : 4), 'Missing comparison rows');
+          check(el('permalink').hash.startsWith('#' + route + '/'), 'Wrong pair link');
+        }
+        if (route === 'conversations') {
+          check(el('turns').children.length === 6, 'Missing turn selectors');
+          check(el('lines').children.length === 6, 'Missing script');
+          check(el('cues').children.length === 5, 'Incorrect handoff markers');
+          el('turns').children[3].click();
+          check(el('turnInfo').textContent.includes('4 of 6  /  Male'), 'Turn selector failed');
+          const line = el('prompt').textContent;
+          el('takes').children[1].click();
+          check(el('prompt').textContent === line, 'Switching takes changed lines');
+          el('seek').value = 0;
+          el('seek').dispatchEvent(new Event('input'));
+          check(el('turnInfo').textContent.includes('1 of 6  /  Female'), 'Seek failed');
+          el('script').open = true;
+          el('lines').children[5].click();
+          check(el('turnInfo').textContent.includes('6 of 6'), 'Script navigation failed');
+          el('pair').click();
+          check(el('turnInfo').textContent.includes('1 of 6'), 'Play A then B must restart');
+          fits();
+        } else {
+          check(el('turns').hidden && el('script').hidden, 'Unexpected dialogue controls');
+        }
         el('toggle').click();
         check(!el('models').hidden, 'Missing model menu');
         fits();
@@ -62,11 +89,11 @@ function testPage(width, route) {
 }
 (async () => {
   for (const width of [320,390,768,1024,1440]) {
-    for (const route of ['expression','pauses','weights','compare-voices']) {
+    for (const route of ['conversations','voice-notes','expression','pauses','weights','compare-voices']) {
       await testPage(width,route);
     }
   }
-  result.textContent = 'Passed 20 responsive comparisons';
+  result.textContent = 'Passed 30 responsive comparisons';
 })().catch(error => { result.textContent = String(error); });
 </script>
 </body>
