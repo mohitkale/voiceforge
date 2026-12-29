@@ -72,20 +72,24 @@ def test_api_forwards_timing_and_style(client, monkeypatch):
     received = []
 
     async def record(voice_id, artifact, text, opts):
-        received.append((opts.pause_limit_ms, opts.style))
+        received.append((opts.pause_limit_ms, opts.style, opts.seed))
         return await original(voice_id, artifact, text, opts)
 
     monkeypatch.setattr(engine, "synthesize", record)
     body = {"voiceId": voice["id"], "text": "We won!", "style": "cheerful"}
-    for options in ({}, {"pauseLimitMs": 500}, {"pauseLimitMs": None}):
+    for options in ({}, {"pauseLimitMs": 500, "seed": 43}, {"pauseLimitMs": None, "seed": 0}):
         assert client.post("/v1/synthesize", json={**body, **options}).status_code == 200
-    assert received == [(320, "cheerful"), (500, "cheerful"), (None, "cheerful")]
+    assert received == [(320, "cheerful", 42), (500, "cheerful", 43), (None, "cheerful", 0)]
+    for invalid in (-1, 2**32, 1.5, True, None, "43"):
+        assert client.post("/v1/synthesize", json={**body, "seed": invalid}).status_code == 422
+    assert len(received) == 3
 
 
 @pytest.mark.parametrize(("target", "frames"), [(None, 48000), (320, 24960)])
 async def test_engine_applies_pacing_before_export(target, frames, settings, monkeypatch, tmp_path):
     async def worker(*, args, **kwargs):
         assert args[args.index("--style") + 1] == "warm"
+        assert args[args.index("--seed") + 1] == ("42" if target is None else "43")
         signal = np.ones(48000, dtype=np.float32) * 0.1
         signal[4800:-4800] = 0.0
         sf.write(args[args.index("--output") + 1], signal, 48000)
@@ -100,6 +104,7 @@ async def test_engine_applies_pacing_before_export(target, frames, settings, mon
     artifact = VoiceArtifact(
         engine_id="voxcpm2", tier="instant", data={"ref_audio_path": str(ref)}
     )
-    opts = SynthesizeOptions(sample_rate=48000, style="warm", pause_limit_ms=target)
+    seed_opts = {} if target is None else {"seed": 43}
+    opts = SynthesizeOptions(sample_rate=48000, style="warm", pause_limit_ms=target, **seed_opts)
     result = await voxcpm2.VoxCpm2Engine().synthesize("test", artifact, "Hello.", opts)
     assert sf.info(io.BytesIO(result)).frames == frames

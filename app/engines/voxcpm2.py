@@ -163,7 +163,7 @@ class VoxCpm2Engine:
             "--device",
             resolve_torch_device(get_settings().device),
             "--seed",
-            "42",
+            str(opts.seed),
         ]
         ref_text = artifact.data.get("ref_text")
         if ref_text:

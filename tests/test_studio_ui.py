@@ -15,3 +15,7 @@ def test_studio_ui_served(client):
     assert b'voice?.engineId !== "voxcpm2"' in resp.content
     assert b'$("voxDelivery").value : $("synthStyle").value || null' in resp.content
     assert b'pauseLimitMs:' in resp.content
+    assert b'id="voxSeed"' in resp.content
+    assert b'id="nextSeed"' in resp.content
+    assert b'$("voxSeed").reportValidity()' in resp.content
+    assert b'<option value="280">Brisk' in resp.content

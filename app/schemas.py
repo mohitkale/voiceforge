@@ -56,6 +56,13 @@ class SynthesizeRequest(CamelModel):
     speed: float | None = Field(default=None, gt=0.25, le=4.0)
     language: str | None = None
     style: str | None = Field(default=None, max_length=500)
+    seed: int = Field(
+        default=42,
+        ge=0,
+        le=4_294_967_295,
+        strict=True,
+        description="VoxCPM2 only. Reuse a seed to compare styles or change it for a retake.",
+    )
     pause_limit_ms: int | None = Field(
         default=320,
         ge=200,

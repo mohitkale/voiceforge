@@ -90,7 +90,7 @@
       color: var(--muted);
       margin: 0.75rem 0 0.35rem;
     }
-    input[type="text"], input[type="password"], select, textarea {
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
       width: 100%;
       background: var(--box);
       border: 1px solid var(--stroke);
@@ -340,6 +340,8 @@
           <select id="voxDelivery">
             <option value="">Use the style field below</option>
             <option value="warm, friendly, conversational tone">Warm conversation</option>
+            <option value="warm, friendly, conversational tone, quietly delighted">Quiet delight</option>
+            <option value="warm, friendly, conversational tone, clear unhurried question">Clear question</option>
             <option value="slightly faster, cheerful tone">Cheerful</option>
             <option value="very excited, joyful exclamation, smiling, energetic and fast">Excited</option>
             <option value="genuinely surprised, rising intonation">Surprised</option>
@@ -347,11 +349,19 @@
           <label for="voxPause">Long pauses between phrases</label>
           <select id="voxPause">
             <option value="320">Conversational · 320 ms</option>
+            <option value="280">Brisk · 280 ms</option>
             <option value="500">Relaxed · 500 ms</option>
             <option value="">Keep original timing</option>
           </select>
           <p class="hint">Only trims internal quiet gaps at least 90 ms longer than the target.
             Speech speed stays the same. Listen for changes in pronunciation with each style.</p>
+          <label for="voxSeed">Take seed</label>
+          <input id="voxSeed" type="number" min="0" max="4294967295" step="1" required
+            value="42" aria-describedby="seedHelp" />
+          <p class="hint" id="seedHelp">Keep the seed fixed to compare delivery. Listen through
+            the ending. If you hear extra speech or a change of voice, try another seed
+            and synthesize again.</p>
+          <button id="nextSeed" class="secondary" type="button">Use next seed</button>
         </div>
         <label for="synthStyle">Custom style or delivery (optional)</label>
         <input
@@ -850,12 +860,20 @@
       return entries;
     }
 
+    $("nextSeed").addEventListener("click", () => {
+      const input = $("voxSeed");
+      input.value = input.checkValidity() ? String((input.valueAsNumber + 1) % 4294967296) : "42";
+    });
+
     $("synthBtn").addEventListener("click", async () => {
       const voiceId = $("voiceSelect").value;
       if (!voiceId) {
         log("No ready voice selected.");
         return;
       }
+      const useVox = !$("voxControls").hidden;
+      if (useVox && !$("voxSeed").reportValidity()) return;
+      const seed = useVox ? $("voxSeed").valueAsNumber : null;
       $("synthBtn").disabled = true;
       try {
         const pronunciations = readPronunciations();
@@ -869,16 +887,17 @@
             ...(Object.keys(pronunciations).length ? { pronunciations } : {}),
             language: $("synthLanguage").value || null,
             style: $("synthStyle").disabled ? $("voxDelivery").value : $("synthStyle").value || null,
-            ...($("voxControls").hidden ? {} : {
+            ...(useVox ? {
+              seed,
               pauseLimitMs: $("voxPause").value ? Number($("voxPause").value) : null,
-            }),
+            } : {}),
           }),
         });
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         $("player").src = url;
         $("player").play().catch(() => {});
-        log(`Got WAV (${blob.size} bytes).`);
+        log(`Got WAV (${blob.size} bytes)${useVox ? ` · VoxCPM2 seed ${seed}` : ""}.`);
       } catch (err) {
         log(`Synth failed: ${err.message}`);
       } finally {

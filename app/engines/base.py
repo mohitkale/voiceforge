@@ -9,7 +9,7 @@ from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Literal, Protocol, runtime_checkable
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Tier = Literal["instant", "high_fidelity"]
 
@@ -35,6 +35,7 @@ class SynthesizeOptions(BaseModel):
     language: str | None = None
     style: str | None = None
     pause_limit_ms: int | None = 320
+    seed: int = Field(default=42, ge=0, le=4_294_967_295, strict=True)
 
 
 class VoiceArtifact(BaseModel):
