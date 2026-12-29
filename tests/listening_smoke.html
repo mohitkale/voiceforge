@@ -164,12 +164,14 @@ function testPage(width, route) {
   });
 }
 (async () => {
+  let passed = 0;
   for (const width of [320,390,768,1024,1440]) {
     for (const route of ['stadium','comedy','showcase','match-day','direction','conversations','voice-notes','expression','pauses','weights','compare-voices']) {
       await testPage(width,route);
+      passed++;
     }
   }
-  result.textContent = 'Passed 45 responsive comparisons';
+  result.textContent = `Passed ${passed} responsive comparisons`;
 })().catch(error => { result.textContent = String(error); });
 </script>
 </body>
