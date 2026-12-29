@@ -35,7 +35,7 @@ Follow the English captions and tap a line to replay it.
 | മലയാളം · Malayalam | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/malayalam) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/malayalam) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/malayalam) |
 | ਪੰਜਾਬੀ · Punjabi | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/punjabi) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/punjabi) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/punjabi) |
 
-The regional mixes use the original Svara calls with a quicker delivery and
+The [stadium mixes](https://mohitkale.github.io/voiceforge/#stadium) use the original Svara calls with a quicker delivery and
 timed effects. The comedy dialogue is new. Native-speaker feedback is welcome.
 
 ### Hindi sketches
