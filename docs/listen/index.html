@@ -130,6 +130,11 @@ table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:
 th,td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
 th:first-child,td:first-child{text-align:left}
 thead{background:#eff6ef}
+.companion{margin-top:32px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);background:var(--foam);border-radius:20px;gap:18px;flex-wrap:wrap}
+.companion h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.03em}
+.companion p{max-width:56ch;margin-top:6px}
+.companion .try{padding:12px 18px;border-radius:24px;color:white;background:var(--teal);font-weight:650;text-decoration:none}
+.companion .try:hover{text-decoration:underline}
 footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
 @media(max-width:950px){
   main{gap:14px;grid-template-columns:minmax(0,1.22fr) minmax(312px,1fr)}
@@ -574,6 +579,13 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   <a href="https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voxcpm2_revisions.ipynb">Run on Colab ↗</a>
   <a href="https://github.com/mohitkale/voiceforge#supported-engines">All integrations ↗</a>
 </section>
+<aside class="row between companion" aria-labelledby="reelTitle">
+  <div><h2 id="reelTitle">Give your voice a scene</h2>
+    <p>Preview a line as an animation in Reel Studio. When you're ready to narrate,
+      <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/REEL_STUDIO.md">connect VoiceForge locally</a>
+      and use a voice you have permission to use.</p></div>
+  <a class="try" href="https://mohitkale.github.io/reel-studio/gallery.html#try">Try Reel Studio ↗</a>
+</aside>
 <footer class="row between">
   <span>AI-generated speech · Preset voices and synthetic references</span>
   <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/assets/AUDIO_SOURCES.md" target="_blank" rel="noopener">Sources and model terms ↗</a>
