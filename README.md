@@ -11,6 +11,10 @@ VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
 You can switch engines without changing how you call the API.
 
+**Making a video?** [Try the Reel Studio gallery](https://mohitkale.github.io/reel-studio/gallery.html#try)
+in your browser, then [connect your local VoiceForge server](docs/REEL_STUDIO.md)
+to narrate a storyboard using a voice you have permission to use.
+
 ## Gully Radio
 
 **[Watch Kartik Aaryan’s original monologue from *Pyaar Ka Punchnama*](https://mohitkale.github.io/voiceforge/#monologue)**
@@ -411,7 +415,8 @@ Interactive docs: `/docs`. Configuration: `.env.example` (`VOICEFORGE_*`).
 
 ## Reel Studio integration
 
-VoiceForge stays audio-only. Reel Studio (or any client) calls HTTP:
+[Reel Studio](https://github.com/mohitkale/reel-studio) turns scripts into animated
+videos and podcasts locally. It requests speech from VoiceForge over HTTP.
 
 ```mermaid
 flowchart LR
