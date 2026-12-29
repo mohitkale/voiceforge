@@ -52,13 +52,13 @@ jobs:
           grep -Fq 'aria-label="Play Mumbai prompt"' "$RUNNER_TEMP/regions.html"
 
           google-chrome --headless --mute-audio --dump-dom "$url" > "$RUNNER_TEMP/intro.html"
-          grep -Fq 'src="audio/stage-final.wav"' "$RUNNER_TEMP/intro.html"
+          grep -Fq 'src="audio/stand-hi.wav"' "$RUNNER_TEMP/intro.html"
           google-chrome --headless --mute-audio --dump-dom \
             "${url}#match-day/marathi" > "$RUNNER_TEMP/marathi.html"
           grep -Fq 'src="audio/radio-mr-f.wav"' "$RUNNER_TEMP/marathi.html"
           google-chrome --headless --mute-audio --virtual-time-budget=25000 --dump-dom \
             http://127.0.0.1:8231/tests/listening_smoke.html > "$RUNNER_TEMP/responsive.html"
-          grep -Fq '>Passed 45 responsive comparisons</output>' "$RUNNER_TEMP/responsive.html" || {
+          grep -Fq '>Passed 55 responsive comparisons</output>' "$RUNNER_TEMP/responsive.html" || {
             grep '<output' "$RUNNER_TEMP/responsive.html"
             exit 1
           }

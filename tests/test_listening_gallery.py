@@ -16,6 +16,8 @@ BILINGUAL = BENCHMARK.with_name("colab-bilingual.json")
 REVISIONS = BENCHMARK.with_name("voxcpm2-revisions.json")
 TALKS = BENCHMARK.with_name("colab-conversations.json")
 SHOW = BENCHMARK.with_name("colab-showcase.json")
+LIVE = BENCHMARK.with_name("colab-stadium.json")
+PUBLIC_ROOMS = {"showcase", "match-day", "direction"}
 REGIONS = {
     "Telugu", "Tamil", "Kannada", "Marathi", "Bengali",
     "Bhojpuri", "Gujarati", "Malayalam", "Punjabi",
@@ -49,6 +51,8 @@ def test_gallery_uses_verified_audio_and_metadata():
     talks = json.loads(TALKS.read_text(encoding="utf-8"))
     recordings = {row["file"]: row for row in talks["rows"]}
     show = json.loads(SHOW.read_text(encoding="utf-8"))
+    live = json.loads(LIVE.read_text(encoding="utf-8"))
+    broadcasts = {item["file"]: item for item in live["rows"]}
     episodes = {item["file"]: item for item in show["rows"]}
     files = set()
     seen = set()
@@ -65,7 +69,19 @@ def test_gallery_uses_verified_audio_and_metadata():
             files.add(name)
             path = AUDIO / name
             assert hashlib.sha256(path.read_bytes()).hexdigest() == clip["sha256"]
-            if "room" in group:
+            if clip.get("production"):
+                item = broadcasts[name]
+                device, record = "t4", {
+                    **item,
+                    "text": item.get("text") or " ".join(t["text"] for t in item["turns"]),
+                    "rate": item["hz"],
+                }
+                assert group["engine"] == item["engine"]
+                assert clip["revision"] == live["revisions"][item["engine"]][:12]
+                assert clip["sha256"] == item["sha256"]
+                assert clip["peaks"] == item["peaks"]
+                assert clip.get("runtime") == item.get("runtime")
+            elif "room" in group:
                 item = episodes[name]
                 device, record = "t4", {
                     **item,
@@ -150,7 +166,9 @@ def test_gallery_uses_verified_audio_and_metadata():
     assert set(recordings) == {
         c["file"] for g in _catalog() if "series" in g for c in g["clips"]
     }
-    assert set(episodes) == {c["file"] for g in _catalog() if "room" in g for c in g["clips"]}
+    assert set(episodes) == {
+        c["file"] for g in _catalog() if g.get("room") in PUBLIC_ROOMS for c in g["clips"]
+    }
     assert {name for name, trial in seen if trial} == set(trial_files)
     assert files and files == {p.name for p in AUDIO.glob("*.wav")}
 
@@ -187,7 +205,7 @@ def test_readme_model_links_match_the_player_and_recordings():
     )
     assert "compare-voices" in linked and 'href="#compare-voices"' in html
     modes = {"compare-voices", "weights", "pauses", "expression", "conversations", "voice-notes"}
-    modes.update({"showcase", "match-day", "direction"})
+    modes.update(PUBLIC_ROOMS | {"stadium", "comedy"})
     assert all(f'href="#{mode}"' in html for mode in modes)
     assert linked == {slug for slug, _, _ in routes} | modes
     groups = _catalog()
@@ -301,7 +319,7 @@ def test_conversation_cues_and_comparisons():
 
 
 def test_showcase_cues_and_delivery_controls():
-    episodes = [g for g in _catalog() if "room" in g]
+    episodes = [g for g in _catalog() if g.get("room") in PUBLIC_ROOMS]
     results = json.loads(SHOW.read_text(encoding="utf-8"))
     records = {item["file"]: item for item in results["rows"]}
     assert len(records) == len(results["rows"]) == 25
@@ -341,3 +359,46 @@ def test_showcase_cues_and_delivery_controls():
             assert [a["voice"], b["voice"]] == ["Female", "Male"]
             assert all(records[c["file"]]["language"] == g["lang"] for c in g["clips"])
     assert {g["language"] for g in episodes if g["room"] == "match-day"} == REGIONS
+
+
+def test_live_commentary_and_sketches():
+    data = json.loads(LIVE.read_text(encoding="utf-8"))
+    records = {row["file"]: row for row in data["rows"]}
+    assert len(records) == len(data["rows"]) == 29
+    groups = [g for g in _catalog() if g.get("room") in {"stadium", "comedy"}]
+    assert len(groups) == len({(g["room"], g["slug"]) for g in groups}) == 19
+    assert {g["language"] for g in groups if g["room"] == "comedy"} == REGIONS
+    assert {g["language"] for g in groups if g["room"] == "stadium"} == REGIONS | {"Hindi"}
+    assert {clip["file"] for g in groups for clip in g["clips"]} == set(records)
+    for group in groups:
+        clips = group["clips"]
+        if group["room"] == "comedy":
+            assert len(clips) == 1 and len(clips[0]["turns"]) in (3, 4)
+        else:
+            assert len(clips) == 2
+            assert clips[0]["prompt"] == clips[1]["prompt"]
+            if group["lang"] == "hi":
+                assert [c["label"] for c in clips] == ["Stadium", "Booth"]
+                assert clips[0]["seconds"] == clips[1]["seconds"]
+                for i, j in zip(clips[0]["turns"], clips[1]["turns"], strict=True):
+                    assert i["start"] == j["start"] and i["end"] == j["end"]
+            else:
+                assert [c["label"] for c in clips] == ["Female", "Male"]
+        for clip in clips:
+            row = records[clip["file"]]
+            assert row["language"] == group["lang"]
+            assert row["clipped"] == 0 and row["peak_dbfs"] < 0
+            if "source" in row:
+                assert 0 < clip["impact"] < clip["six"] < clip["seconds"]
+                source = AUDIO / row["source"]
+                assert hashlib.sha256(source.read_bytes()).hexdigest() == row["source_sha256"]
+            end = 0
+            for t, cue in zip(row.get("turns", []), clip.get("turns", []), strict=True):
+                assert end <= t["start"] < t["end"] <= clip["seconds"]
+                end = t["end"]
+                assert t["translation"] and t.get("ended", True)
+                for field in ("text", "translation", "start", "end", "seed", "style", "transcript"):
+                    assert t[field] == cue[field]
+                if "reference_sha256" in t:
+                    path = AUDIO / (t["voice"] + ".wav")
+                    assert hashlib.sha256(path.read_bytes()).hexdigest() == t["reference_sha256"]
