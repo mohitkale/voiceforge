@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Compare English, Hindi, Hinglish and Bhojpuri speech samples recorded on Colab. Hear Chatterbox, VoxCPM2, Qwen3-TTS and more on the same prompts.">
-<title>Voice samples · VoiceForge</title>
+<meta name="description" content="Listen to synthetic cricket commentary in nine Indian languages, Hindi sketches and original comedy. Compare voices, delivery and engines on VoiceForge.">
+<title>Gully Radio &amp; voice samples · VoiceForge</title>
 <style>
 :root{
   --ink:#122f30; --muted:#516665; --teal:#006d62; --foam:#dff6eb;
@@ -225,6 +225,77 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   #turns button{min-height:38px}
   #tabs button{font-size:13px;padding:8px}
 }
+/* The radio opens on three skits. The original comparison rooms keep the waveform. */
+#radioArt{display:none;position:absolute;right:0;top:5%;width:48%;height:90%;z-index:-1}
+.onAir #radioArt{display:block}
+.onAir .art{display:none}
+.onAir .hero{padding:27px 0}
+.onAir .eyebrow:before{background:#ec563e}
+.onAir h1 span{color:#eb573a}
+.onAir #overview{font-size:15px;max-width:52%}
+#more,#runList,#copyLink{line-height:1.3;border-radius:12px;font-size:14px;font-weight:600}
+#more{padding:11px 15px;min-height:44px;border:1px solid #c5d4cf;background:#fff}
+#more[aria-current=true]{background:var(--teal);color:white}
+#more[aria-expanded=true]{border-color:var(--teal)}
+#labTabs{border-radius:16px;border:1px solid var(--line);background:#fff;margin:0 0 16px;padding:10px}
+#labTabs a{font-size:14px}
+#translation{margin:-5px 0 15px;border-left:2px solid #f2bd6e;color:#d4ece6;padding:0 0 0 12px;font-size:15px;line-height:1.5}
+#copyLink,#runList{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;color:var(--mint);background:#ffffff10}
+#runList{background:#f9d088;color:#143833}
+#runList:hover{background:#ffdc9d}
+#copyLink:hover{background:#ffffff20}
+#copyStatus{font-size:13px;color:var(--mint);overflow-wrap:anywhere}
+#turns button[data-role=male][aria-current=true]{background:#ffdda9;border-color:#ffdda9}
+#turns button[data-role=female][aria-current=true]{background:var(--mint);border-color:var(--mint)}
+#cues i[data-role=male]:after{background:#ffdda9}
+#cues i[data-role=female]:after{background:var(--mint)}
+#prompt[data-length=stage]{min-height:0;font-size:clamp(21px,2vw,26px);line-height:1.56;margin:12px 0 15px}
+#prompt[data-length=radio]{font-size:clamp(21px,2vw,26px);line-height:1.65}
+#tuneIn{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin:6px 14px 16px;padding:15px 17px;background:#fff0cb;border-radius:16px;text-decoration:none;color:var(--ink)}
+#tuneIn small{display:block;font-size:14px;margin-top:4px}
+#tuneIn span:last-child{font-size:23px}
+#tuneIn:hover{background:#ffe7ac}
+.onAir .choice .number{color:var(--teal)}
+.onAir .choice[aria-current=true]{background:#dcf6e9}
+.onAir .choice[aria-current=true] .number{color:#fff;background:var(--teal)}
+.onAir #list h3{margin-top:14px}
+#list b[lang]{font-size:18px;letter-spacing:0}
+#showIntro{color:var(--muted);font-size:14px;line-height:1.5}
+#showIntro a{font-weight:600}
+#stageReport p a{margin:0}
+#film{margin-top:12px;color:var(--muted);font-size:14px}
+#wholeCollection{display:block;text-align:center;margin:0 16px 15px;padding:8px;font-weight:600;font-size:14px}
+#translation:empty{display:none}
+#showIntro{width:100%}
+@media(max-width:900px){
+  .tabs{gap:5px}
+  .tabs a,#more,#toggle{padding:8px 9px;font-size:13px}
+}
+@media(max-width:780px){
+  .onAir .hero{padding:17px 0 15px}
+  #tuneIn{margin-bottom:14px}
+  #translation{font-size:14px}
+}
+@media(max-width:550px){
+  .tabs{grid-template-columns:1fr 1fr}
+  #toggle{grid-column:auto}
+  #labTabs{grid-template-columns:1fr 1fr}
+  #labTabs a:last-child{grid-column:span 2}
+  .tabs a,#more,#toggle{min-width:0;font-size:13px;padding:6px 4px;min-height:38px}
+  #radioArt{width:48%;top:-5%;right:-2%}
+  .onAir h1{font-size:clamp(30px,8.9vw,40px);margin:6px 0}
+  .onAir #overview{max-width:100%;font-size:13px}
+  .onAir .hero{padding:16px 0}
+  #runList,#copyLink{font-size:13px;padding:10px 8px}
+  #prompt[data-length=stage]{font-size:19px;margin:8px 0 13px}
+  .onAir .transport{margin-top:15px}
+  .onAir #turnInfo{margin-top:10px}
+}
+@media(max-width:380px){
+  .tools #copyLink{font-size:12px}
+  .onAir #save{font-size:12px}
+  #radioArt{width:43%}
+}
 </style>
 </head>
 <body>
@@ -241,9 +312,48 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
 </div></header>
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">Listening room</div>
-    <h1>Voice samples<span>.</span></h1>
+    <div class="eyebrow" id="station">Listening room</div>
+    <h1><b id="pageTitle" style="font-weight:inherit">Voice samples</b><span>.</span></h1>
     <p id="overview">Synthetic speech recorded on Google Colab</p>
+    <svg id="radioArt" aria-hidden="true" viewBox="0 0 560 182" fill="none">
+      <defs>
+        <pattern id="crowd" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.25" fill="#199177"/>
+        </pattern>
+        <linearGradient id="leather" x2=".25" y2="1">
+          <stop stop-color="#fa6b44"/><stop offset="1" stop-color="#cc3025"/>
+        </linearGradient>
+      </defs>
+      <path d="M58 138Q222 -62 477 79" stroke="#569a88" stroke-width="2" stroke-dasharray="5 7"/>
+      <path d="M165 156a108 108 0 0 1 216 0" fill="#f9cc69"/>
+      <path d="M142 156a107 107 0 0 1 210-28" fill="url(#crowd)" opacity=".4"/>
+      <path d="M35 157H510" stroke="#32635b" stroke-width="2"/>
+      <g fill="#97ddbf" stroke="#0e4a46" stroke-width="3" stroke-linejoin="round">
+        <path d="M154 156l-13-58-22-3-12 9-9 1-16-7-16 8v50z"/>
+        <path d="M519 156v-46h-12l-15-13-11 13h-26v-13h-12v-18h-5v18h-13v59"/>
+        <path d="M45 156l1-36h57v36M427 156v-28h22v-10h18v38"/>
+      </g>
+      <path d="M56 132h38m-38 12h38m327-35h22m29 18h36m-36 12h36" stroke="#0e4a46" stroke-width="5" stroke-dasharray="6 6"/>
+      <g transform="rotate(-20 272 93)" stroke="#123e3b" stroke-width="4" stroke-linecap="round">
+        <rect x="172" y="59" width="221" height="62" rx="16" fill="#fff6d9"/>
+        <path d="M341 60v60" stroke-width="3"/>
+        <path d="M197 70h51v41h-51z" fill="#ec9e41" stroke="none"/>
+        <path d="M207 77v26m9-26v26m9-26v26" stroke="#fbdb86" stroke-width="3"/>
+        <path d="M393 73l40 8h71q9 0 9 9t-9 9h-71l-40 8" fill="#f7da9a"/>
+        <path d="M441 81h61v18h-61z" fill="#14866e"/>
+        <path d="M450 83l-4 14m15-14l-4 14m15-14l-4 14m15-14l-4 14m15-14l-4 14" stroke="#68d4ac" stroke-width="3"/>
+      </g>
+      <g stroke="#0a594b" stroke-width="3" stroke-linecap="round">
+        <path d="M144 69l-22-7m23-3-10-9m21 6-3-19M385 113l11 6m-18 3 4 12"/>
+      </g>
+      <g transform="rotate(38 349 118)">
+        <circle cx="349" cy="118" r="39" fill="url(#leather)" stroke="#123e3b" stroke-width="3"/>
+        <path d="M349 80q-18 37 0 76" stroke="#8f352c" stroke-width="3"/>
+        <path d="M345 80q-19 37 0 76m9-76q-19 37 0 76" stroke="#fff5ce" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M363 92q10 5 13 14" stroke="#ffab7c" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M283 158h122m9 0h23m-278 0h-45" stroke="#123e3b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
     <svg class="art" viewBox="0 -14 600 208" preserveAspectRatio="none" aria-hidden="true" fill="none">
       <defs>
         <linearGradient id="ribbon">
@@ -261,15 +371,21 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
     </svg>
   </div>
   <nav class="tabs" aria-label="Listening comparisons">
+    <a id="showLink" href="#showcase">Gully Radio</a>
+    <a id="matchLink" href="#match-day">Match day</a>
     <a id="talkLink" href="#conversations">Conversations</a>
     <a id="noteLink" href="#voice-notes">Voice notes</a>
+    <button id="more" aria-controls="labTabs" aria-expanded="false">Voice tests ▾</button>
+    <button id="toggle" aria-controls="models" aria-expanded="false"><span id="modelTitle">Browse models</span>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button>
+  </nav>
+  <nav id="labTabs" class="tabs" hidden aria-label="Voice tests">
+    <a id="directionLink" href="#direction">Speaker consistency</a>
     <a id="expressionLink" href="#expression">Expression</a>
     <a id="pausesLink" href="#pauses">Pauses</a>
     <a id="weightsLink" href="#weights">Model versions</a>
     <a id="compare" href="#compare-voices">Chatterbox vs VoxCPM2</a>
-    <button id="toggle" aria-controls="models" aria-expanded="false"><span id="modelTitle">Browse models</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-    </button>
   </nav>
 <nav id="models" hidden aria-label="Browse by model">
   <a href="#all" data-engine="">All models</a>
@@ -314,6 +430,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
       <div>
         <div id="turnInfo" hidden></div>
         <blockquote id="prompt"></blockquote>
+        <p id="translation" lang="en" hidden></p>
       </div>
       <div id="takes" role="group" aria-label="Play a take"></div>
       <div class="transport">
@@ -329,15 +446,21 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
       </div>
       <div class="row between times"><span id="elapsed">0.00 s</span><span id="duration"></span></div>
       <div class="tools">
+        <button id="runList" hidden>Play all three</button>
         <button id="pair"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3L10 10L1 17ZM10 3L19 10L10 17Z"/></svg><span id="pairText">Play A then B</span></button>
+        <button id="copyLink" hidden>
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l2-2a4 4 0 0 1 6 6l-2 2M6 8l-2 2a4 4 0 0 0 6 6l2-2M7 13l6-6"/></svg>Copy link
+        </button>
         <a id="save" download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Save WAV</a>
       </div>
+      <p role="status" id="copyStatus"></p>
       <p role="status" id="problem" hidden></p>
     </section>
   </section>
   <section class="library" aria-label="Sample library">
     <div class="filters">
-      <div class="row between"><h2>Prompts</h2><span id="total"></span></div>
+      <div class="row between"><h2 id="libraryTitle">Prompts</h2><span id="total"></span></div>
+      <p id="showIntro" hidden>Pick a scene and press play. Follow the English captions or jump to any line.</p>
       <div id="tabs" role="group" aria-label="Filter by language"></div>
     </div>
     <div id="source" hidden>
@@ -345,10 +468,13 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
       <label for="remote">Use GitHub audio if you saved just the HTML</label>
     </div>
     <div id="list"></div>
+    <a id="tuneIn" href="#match-day" hidden><span><b>One ball, nine languages</b><small>Jump to the regional commentary</small></span><span aria-hidden="true">↗</span></a>
+    <a id="wholeCollection" href="#all" hidden>Browse all recordings</a>
   </section>
     <div class="guide">
       <p id="note"></p>
-      <a id="permalink" hidden>Link to this pair</a>
+      <p id="film" hidden>For the film performance, watch <a href="https://www.youtube.com/watch?v=HrVkN4hONcA" rel="noopener" target="_blank">Kartik Aaryan’s original rant in <i>Pyaar Ka Punchnama</i> ↗</a> on Panorama Studios’ channel.</p>
+      <a id="permalink" hidden>Direct link</a>
       <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/CONVERSATIONS.md" id="scriptLink" hidden>Read the conversation benchmark ↗</a>
       <details id="script" hidden>
         <summary>Full script · play any line</summary>
@@ -361,6 +487,15 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
       </details>
     </div>
 </main>
+<section class="results" id="stageReport" aria-labelledby="radioHeading" hidden>
+  <div class="eyebrow">Behind the mic · Colab T4</div>
+  <h2 id="radioHeading">One match. Nine more ways to call it.</h2>
+  <p>Hear the same last-ball six in <a href="#match-day/telugu">Telugu</a>, <a href="#match-day/tamil">Tamil</a>, <a href="#match-day/kannada">Kannada</a>, <a href="#match-day/marathi">Marathi</a>, <a href="#match-day/bengali">Bengali</a>, <a href="#match-day/bhojpuri">Bhojpuri</a>, <a href="#match-day/gujarati">Gujarati</a>, <a href="#match-day/malayalam">Malayalam</a> and <a href="#match-day/punjabi">Punjabi</a>. Choose the female or male voice. Each pair shares the same words.</p>
+  <p>VoxCPM2 voices perform the three Hindi sketches. Svara reads the regional calls. All voices are synthetic. The scores measure transcription and speaker similarity. Local listeners can help judge the pronunciation.</p>
+  <a href="#direction">Compare two delivery fixes</a>
+  <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/SHOWCASE.md">Results and credits ↗</a>
+  <a href="https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/showcase.ipynb">Run on Colab ↗</a>
+</section>
 <section class="results" id="sceneReport" aria-labelledby="sceneHeading" hidden>
   <div class="eyebrow">Conversation study · Colab T4</div>
   <h2 id="sceneHeading"></h2>
@@ -396,13 +531,27 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   <a href="https://github.com/mohitkale/voiceforge#supported-engines">All integrations ↗</a>
 </section>
 <footer class="row between">
-  <span>AI-generated speech · Presets and clones of a synthetic reference</span>
+  <span>AI-generated speech · Preset voices and synthetic references</span>
   <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/assets/AUDIO_SOURCES.md" target="_blank" rel="noopener">Sources and model terms ↗</a>
 </footer>
 </div>
 <noscript>Enable JavaScript to compare the clips, or open the WAV files in the audio folder.</noscript>
 <audio id="audio" preload="none"></audio>
 <script id="catalog" type="application/json">[
+  {"engine":"VoxCPM2","room":"showcase","slug":"last-ball","title":"The balcony catch","language":"Hindi","lang":"hi","focus":"Cricket","note":"Six needed off the last ball. Everyone is on the roof. Keep an ear out for Sharma ji.","clips":[{"file":"stage-final.wav","label":"The balcony catch","model":"VoxCPM2","device":"Tesla T4","voice":"Svara duo","mode":"Cricket","prompt":"आख़िरी गेंद, छह रन चाहिए! पूरा मोहल्ला छत पर है। ये दौड़े गेंदबाज़, और ये फुल टॉस! बल्ला घूमा, गेंद हवा में! बहुत ऊँची गई है! नीचे शर्मा जी हैं। दोनों हाथ ऊपर, और ये कैच पकड़ लिया! अरे रुको, शर्मा जी तो अपनी बालकनी में हैं! ये तो छक्का है! मैच हम जीत गए! और शर्मा जी पूछ रहे हैं, खिड़की का पैसा कौन देगा?","seconds":22.67,"hz":24000,"sha256":"1fc9cbc8b55f5fc64d99ff4ea63107eb9432b164b0f269331873891fdd0a53e8","precision":"BF16","runtime":64.069,"revision":"9454c2d37403","peaks":[25,21,25,20,21,24,27,24,23,14,24,26,27,24,21,14,22,27,23,26,8,24,23,23,22,8,7,25,25,21,15,21,23,24,17,26,30,20,25,24,10,5,20,26,27,14,11,7,27,25,37,21,20,25,25,36,34,25,14,4,28,25,23,8,21,22,19,19,27,18,18,12,15,22,13,27,17,15,24,23,15,19,28,21,17,27,22,26,17,16,20,17,18,17,24,25,19,25,29,28],"gaps":[200,170,270,310,160,180,260,270,280,230,260,270,220,270,250,160],"asr":{},"turns":[{"role":"Male","speaker":"Svara Hindi","text":"आख़िरी गेंद, छह रन चाहिए! पूरा मोहल्ला छत पर है।","start":0,"end":3.41,"seed":47,"style":"energetic live cricket commentator, fast, suspenseful","similarity":0.8428,"runtime":15.7313,"transcript":"आखरी गेंद छे रन चाहिए, पूरा महला चत पर है।","translation":"Last ball. Six to win. The whole neighbourhood is up on the roof."},{"role":"Female","speaker":"Svara Hindi","text":"ये दौड़े गेंदबाज़, और ये फुल टॉस! बल्ला घूमा, गेंद हवा में!","start":3.51,"end":7.86,"seed":48,"style":"excited sports announcer, quick rising pitch, energetic","similarity":0.7532,"runtime":10.5335,"transcript":"ये दोड़े गेंद बास और ये फुल टॉस बल्ला घूमा गेंद हवा में।","translation":"The bowler runs in. A full toss! A big swing, and the ball goes straight up!"},{"role":"Male","speaker":"Svara Hindi","text":"बहुत ऊँची गई है! नीचे शर्मा जी हैं। दोनों हाथ ऊपर, और ये कैच पकड़ लिया!","start":7.96,"end":13.44,"seed":49,"style":"excited, very fast live commentary, building suspense","similarity":0.8532,"runtime":15.1996,"transcript":"बहुत उची गई है, नीचे शर्मा जी है, दोनों हाथ उपर और ये कैच पकड़ लिया।","translation":"It’s gone way up! Sharma ji’s underneath it. Both hands up… and he’s taken the catch!"},{"role":"Female","speaker":"Svara Hindi","text":"अरे रुको, शर्मा जी तो अपनी बालकनी में हैं! ये तो छक्का है!","start":13.6,"end":17.42,"seed":50,"style":"very excited, joyful exclamation, smiling, energetic and fast","similarity":0.784,"runtime":10.2291,"transcript":"अरे रुको, शर्मा जी तो अपनी बालकनी में है, ये तो छक्का है।","translation":"Hang on. Sharma ji’s standing on his balcony. That’s a six!"},{"role":"Male","speaker":"Svara Hindi","text":"मैच हम जीत गए! और शर्मा जी पूछ रहे हैं, खिड़की का पैसा कौन देगा?","start":17.56,"end":22.67,"seed":51,"style":"amused, animated and smiling","similarity":0.8382,"runtime":12.3755,"transcript":"पैज हम जीत गए और शर्मा जी पूछ रहे हैं खिड़की का पैसा कौन देगा?","translation":"We’ve won! And Sharma ji wants to know who’s paying for his window."}],"errorRate":0.07658}]},
+  {"engine":"VoxCPM2","room":"showcase","slug":"rasode","title":"Rasode mein kaun tha?","language":"Hindi","lang":"hi","focus":"Meme remix","note":"A familiar question, a pressure cooker and a very unpopular ringtone. A new punchline for the kitchen meme.","clips":[{"file":"stage-kitchen.wav","label":"Rasode mein kaun tha?","model":"VoxCPM2","device":"Tesla T4","voice":"Svara duo","mode":"Meme remix","prompt":"अच्छा, एक बात बताओ। रसोड़े में कौन था? मैं था। पर सुनो, मैंने तो बस कुकर की सीटी रिकॉर्ड की थी। अच्छा? और अब हर सुबह साढ़े छह बजे पूरा मोहल्ला क्यों उठ जाता है? पापा ने उसे अपना अलार्म बना लिया। अब मम्मी तीन सीटी के बाद ही उठती हैं!","seconds":15.59,"hz":24000,"sha256":"c10aacd5408adc0a1a29f531a8d78115b3a634fb5b3c93addfdfe96e0f27e5dd","precision":"BF16","runtime":40.1616,"revision":"9454c2d37403","peaks":[17,20,19,24,20,29,19,17,8,12,22,22,21,21,18,11,2,28,31,29,37,11,2,15,20,26,20,3,19,23,24,31,23,28,22,19,26,33,31,15,17,14,2,30,21,14,5,18,24,25,9,3,28,24,27,26,23,26,17,25,27,19,20,24,23,24,25,22,21,24,22,18,6,2,33,30,36,25,33,23,34,36,32,27,19,12,2,31,23,23,16,16,21,24,33,33,22,22,20,10],"gaps":[280,240,280,280,190,280,280,320,280],"asr":{},"turns":[{"role":"Female","speaker":"Svara Hindi","text":"अच्छा, एक बात बताओ। रसोड़े में कौन था?","start":0,"end":2.54,"seed":61,"style":"suspicious, clear, unhurried question, rising intonation","similarity":0.857,"runtime":7.4388,"transcript":"अच्छा, एक बात बताव, रसोडे में कौन था?","translation":"Right, tell me one thing. Who was in the kitchen?"},{"role":"Male","speaker":"Svara Hindi","text":"मैं था। पर सुनो, मैंने तो बस कुकर की सीटी रिकॉर्ड की थी।","start":2.71,"end":6.57,"seed":62,"style":"nervous, apologetic, conversational","similarity":0.7716,"runtime":10.639,"transcript":"मैं था, पर सुनो, मैंने तो बस कुकर की CT रिकॉर्ड की थी।","translation":"I was. But listen, all I did was record the pressure cooker whistle."},{"role":"Female","speaker":"Svara Hindi","text":"अच्छा? और अब हर सुबह साढ़े छह बजे पूरा मोहल्ला क्यों उठ जाता है?","start":6.69,"end":11.31,"seed":63,"style":"incredulous, slow teasing question","similarity":0.8689,"runtime":12.0893,"transcript":"अच्छा, और अब हर सुबह साड़े छे बजे पूरा मुहला क्यों उठ जाता है?","translation":"Really? Then why does the entire neighbourhood wake up at half past six every morning?"},{"role":"Male","speaker":"Svara Hindi","text":"पापा ने उसे अपना अलार्म बना लिया। अब मम्मी तीन सीटी के बाद ही उठती हैं!","start":11.54,"end":15.59,"seed":64,"style":"amused, conspiratorial, smiling","similarity":0.7955,"runtime":9.9945,"transcript":"पापा ने उसे अपना अलाम बना लिया, अब ममी तीन सीटी के बाद ही उठती हैं।","translation":"Dad made it his alarm. Now Mum sleeps through the first two whistles!"}],"errorRate":0.08721}]},
+  {"engine":"VoxCPM2","room":"showcase","slug":"goa","title":"The Goa group chat","language":"Hindi","lang":"hi","focus":"Comic monologue","note":"A simple weekend plan turns one friend into a travel agent. This is an original rant delivered by a synthetic voice.","clips":[{"file":"stage-goa.wav","label":"The Goa group chat","model":"VoxCPM2","device":"Tesla T4","voice":"Kokoro Omega","mode":"Comic monologue","prompt":"भाई, मैंने क्या बोला था? बस इतना, कि इस बार गोवा चलते हैं। अब मैं एक ट्रैवल एजेंसी चला रहा हूँ। एक कहता है बीच के पास होटल चाहिए। दूसरा कहता है सस्ता चाहिए। तीसरा कहता है, भाई, मेरे कमरे से सूरज निकलता हुआ दिखना चाहिए। अरे, तू दोपहर को ढाई बजे उठता है! तेरे लिए सूरज को भी ओवरटाइम करना पड़ेगा! चलो, मैंने होटल ढूँढ लिया। ट्रेन ढूँढ ली। सबकी छुट्टियाँ भी एक ही दिन मिल गईं। अब बस पैसे भेज दो। सन्नाटा। वही लोग, जो रात के तीन बजे तक ग्रुप में बहस कर रहे थे, अचानक सब ध्यान लगाने बैठ गए। फिर आज सुबह एक मैसेज आया। भाई, गोवा का प्लान तो पक्का है ना? मैंने कहा, हाँ। मैं पहुँच गया हूँ।","seconds":41.12,"hz":24000,"sha256":"c3e3c5bb0cb9bdbba11cf85ca4c6b908450662926ad6980c84ba121f2dba91e0","precision":"BF16","runtime":113.013,"revision":"9454c2d37403","peaks":[34,35,34,31,31,29,32,33,33,23,30,35,33,32,26,35,30,35,32,34,19,32,33,36,35,17,34,33,36,37,35,30,32,33,33,22,24,28,36,34,36,36,24,32,34,36,37,37,32,36,25,33,33,33,34,33,26,33,34,34,33,34,32,31,33,33,26,32,31,8,37,32,37,30,36,33,34,33,22,35,35,34,28,13,33,35,34,34,36,35,35,36,36,30,35,33,36,35,35,37],"gaps":[150,290,380,290,280,310,290,290,200,290,370,280,300,290,280,300,290,470,370,220,260,350,300,220,290,240,300],"asr":{},"turns":[{"role":"Male","speaker":"Kokoro Omega","text":"भाई, मैंने क्या बोला था? बस इतना, कि इस बार गोवा चलते हैं। अब मैं एक ट्रैवल एजेंसी चला रहा हूँ।","start":0,"end":5.98,"seed":71,"style":"wry, exasperated, natural conversational tone","similarity":0.8546,"runtime":15.873,"transcript":"भाई मैंने क्या बोला था, बस इतना कि इस बार गोवा चलते हैं, अब मैं एक ट्रैवल एजनसी चला रहा हूँ.","translation":"All I said was, “Let’s go to Goa this time.” Now I’m running a travel agency."},{"role":"Male","speaker":"Kokoro Omega","text":"एक कहता है बीच के पास होटल चाहिए। दूसरा कहता है सस्ता चाहिए। तीसरा कहता है, भाई, मेरे कमरे से सूरज निकलता हुआ दिखना चाहिए।","start":6.17,"end":14.71,"seed":72,"style":"amused, increasingly impatient, fast conversational rhythm","similarity":0.87,"runtime":22.6354,"transcript":"एक कहता है बीच के पास होटल चाहिए, दूसरा कहता है सस्ता चाहिए, तीसरा कहता है भाई, मेरे कमरे से सूरज निकलता हुआ दिखना चाहिए.","translation":"One wants a hotel by the beach. One wants it cheap. Another wants to see the sunrise from his room."},{"role":"Male","speaker":"Kokoro Omega","text":"अरे, तू दोपहर को ढाई बजे उठता है! तेरे लिए सूरज को भी ओवरटाइम करना पड़ेगा!","start":14.81,"end":20.09,"seed":73,"style":"playful disbelief, energetic, mock outrage","similarity":0.8827,"runtime":13.1317,"transcript":"अरे, तु दोपहर को ढाई बजे उठता है, तेरे लिए सूरज को भी ओवर टाइम करना पड़ेगा।","translation":"You wake up at half past two in the afternoon! Even the sun would have to work overtime for you!"},{"role":"Male","speaker":"Kokoro Omega","text":"चलो, मैंने होटल ढूँढ लिया। ट्रेन ढूँढ ली। सबकी छुट्टियाँ भी एक ही दिन मिल गईं। अब बस पैसे भेज दो।","start":20.33,"end":27.38,"seed":74,"style":"warm conversational tone, then expectant","similarity":0.8937,"runtime":23.1825,"transcript":"चलो, मैंने होटल ढूंड लिया, ट्रेन ढूंड ली, सबकी छुट्टियां भी एक ही दिन मिल गई, अब बस पैसे भेज दो.","translation":"Fine. I found a hotel. Found a train. Everyone got the same day off. Now just send the money."},{"role":"Male","speaker":"Kokoro Omega","text":"सन्नाटा। वही लोग, जो रात के तीन बजे तक ग्रुप में बहस कर रहे थे, अचानक सब ध्यान लगाने बैठ गए।","start":27.8,"end":34.29,"seed":75,"style":"dry, amused, exaggerated patience","similarity":0.8939,"runtime":18.8837,"transcript":"सन्नाटा वही लोग जो रात के तीन बजे तक ग्रूप में बहस कर रहे थे अचानक सब ध्यान लगाने बैठ गए.","translation":"Silence. The same people arguing in the group chat till three in the morning have all taken up meditation."},{"role":"Male","speaker":"Kokoro Omega","text":"फिर आज सुबह एक मैसेज आया। भाई, गोवा का प्लान तो पक्का है ना? मैंने कहा, हाँ। मैं पहुँच गया हूँ।","start":34.51,"end":41.12,"seed":76,"style":"very dry, deadpan, then quietly triumphant","similarity":0.8958,"runtime":19.3067,"transcript":"फिर आज सुभए एक मेसेज आया, भाई, गोवा का प्लान तो पक्का है न? मैंने कहा, हाँ, मैं पहुँच गया हूँ.","translation":"Then this morning a message comes in. “Bro, are we still on for Goa?” I said, “Yep. I’m already here.”"}],"errorRate":0.03271}]},
+  {"engine":"VoxCPM2","room":"direction","slug":"the-reveal","title":"We got the apartment!","language":"English","lang":"en","focus":"English · Delivery","note":"The same synthetic voice delivers the reveal twice. Listen to how the level of excitement affects the speaker’s sound.","clips":[{"file":"stage-big.wav","label":"Excited","model":"VoxCPM2","device":"Tesla T4","voice":"Svara India · Male","mode":"Delivery","prompt":"We got the apartment! And the bakery is right across the street.","seconds":3.33,"hz":24000,"sha256":"47dc5d2f28cfcc28a61b66e1c73f8340d6473d03c880a1cc83d16535d0e50726","precision":"BF16","runtime":7.6202,"revision":"9454c2d37403","peaks":[3,3,9,14,20,33,32,22,12,7,12,31,33,31,28,16,5,4,22,28,29,32,12,6,4,22,23,33,32,32,27,12,5,14,18,19,11,5,6,8,6,3,2,2,2,6,36,37,27,15,26,25,10,7,33,36,35,26,9,10,12,20,25,30,30,24,15,16,14,13,35,37,37,34,35,35,9,10,18,32,35,35,25,15,11,20,22,20,20,13,17,31,35,30,17,5,7,10,4,3],"gaps":[190],"asr":{},"turns":[{"role":"Male","speaker":"Svara India","text":"We got the apartment! And the bakery is right across the street.","start":0,"end":3.33,"seed":47,"style":"very excited, joyful exclamation, smiling, energetic and fast","similarity":0.5772,"runtime":7.6202,"transcript":"We got the apartment! And the bakery is right across the street."}],"cosine":0.5772,"seed":47,"style":"very excited, joyful exclamation, smiling, energetic and fast","errorRate":0},{"file":"stage-warm.wav","label":"Quiet delight","model":"VoxCPM2","device":"Tesla T4","voice":"Svara India · Male","mode":"Delivery","prompt":"We got the apartment! And the bakery is right across the street.","seconds":3.17,"hz":24000,"sha256":"c058dc557c5b2c4cb4e0271fa3f57443bc1a8e3ca97db1603396c7cd76496670","precision":"BF16","runtime":10.2633,"revision":"9454c2d37403","peaks":[3,3,17,26,33,29,24,17,17,37,37,30,24,8,10,20,24,34,25,11,7,28,36,36,33,33,22,7,12,18,19,15,10,3,2,2,2,2,2,2,3,25,28,19,18,31,27,11,7,36,30,30,22,9,9,19,18,21,24,27,25,20,17,20,19,14,27,37,36,35,29,24,21,21,8,10,9,33,34,34,27,14,13,8,16,18,19,20,18,7,12,27,33,33,22,11,10,8,4,3],"gaps":[260],"asr":{},"turns":[{"role":"Male","speaker":"Svara India","text":"We got the apartment! And the bakery is right across the street.","start":0,"end":3.17,"seed":47,"style":"warm, friendly, conversational tone, quietly delighted","similarity":0.6833,"runtime":10.2633,"transcript":"We got the apartment and the bakery is right across the street."}],"cosine":0.6833,"seed":47,"style":"warm, friendly, conversational tone, quietly delighted","errorRate":0}]},
+  {"engine":"VoxCPM2","room":"direction","slug":"the-bicycle","title":"Where did you find it?","language":"Hindi","lang":"hi","focus":"Hindi · Delivery","note":"Listen for “तुम्हें” in the last question. Only the delivery instruction changes.","clips":[{"file":"stage-surprise.wav","label":"Surprised","model":"VoxCPM2","device":"Tesla T4","voice":"Svara Hindi · Male","mode":"Delivery","prompt":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","seconds":3.02,"hz":24000,"sha256":"8224656477b58e9e60b01e4d35da7474b2ff3de5b4f6ef95541f6e55fbc2d44b","precision":"BF16","runtime":8.8807,"revision":"9454c2d37403","peaks":[15,28,28,32,35,36,36,27,24,20,26,30,23,5,8,31,32,30,28,24,8,5,2,2,2,2,29,37,37,36,30,6,26,31,29,8,10,21,22,10,6,4,22,23,25,27,27,28,24,19,24,24,18,13,12,25,29,32,29,18,5,11,22,26,23,21,34,34,24,7,4,2,2,2,2,2,2,2,2,15,21,22,7,25,33,30,25,30,32,18,17,26,24,16,18,18,16,10,5,2],"gaps":[160,280],"asr":{},"turns":[{"role":"Male","speaker":"Svara Hindi","text":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","start":0,"end":3.02,"seed":43,"style":"genuinely surprised, rising intonation","similarity":0.8245,"runtime":8.8807,"transcript":"अरे ये तो पापा की पुरानी साइकल है, मैं कहा मिली?","translation":"Hey, that’s Dad’s old bike! Where did you find it?"}],"cosine":0.8245,"seed":43,"style":"genuinely surprised, rising intonation","errorRate":0.16667},{"file":"stage-clear.wav","label":"Clear question","model":"VoxCPM2","device":"Tesla T4","voice":"Svara Hindi · Male","mode":"Delivery","prompt":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","seconds":2.72,"hz":24000,"sha256":"7f018f112f422f4f1ce8a1b3908cf323239b192abc9898113317aaa10ba098a1","precision":"BF16","runtime":6.8917,"revision":"9454c2d37403","peaks":[12,23,26,24,30,32,30,26,24,22,18,21,29,27,8,2,24,29,10,6,28,37,37,34,9,15,31,28,10,13,19,19,10,3,15,19,23,29,31,31,28,18,21,21,17,11,12,26,34,33,25,9,3,8,29,31,18,22,31,31,31,19,8,3,2,2,2,2,2,2,2,2,4,21,22,15,17,26,24,7,8,25,31,32,22,32,31,25,14,17,26,25,15,20,20,16,9,6,2,2],"gaps":[280],"asr":{},"turns":[{"role":"Male","speaker":"Svara Hindi","text":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","start":0,"end":2.72,"seed":43,"style":"warm, friendly, conversational tone, clear unhurried question","similarity":0.8165,"runtime":6.8917,"transcript":"अरे ये तो पापा की पुरानी साइकल है, तुम्हें कहां मिली?","translation":"Hey, that’s Dad’s old bike! Where did you find it?"}],"cosine":0.8165,"seed":43,"style":"warm, friendly, conversational tone, clear unhurried question","errorRate":0.04762}]},
+  {"engine":"Svara","room":"match-day","lang":"te","native":"తెలుగు","language":"Telugu","slug":"telugu","title":"Telugu · తెలుగు","focus":"Match day","note":"Both presets read the same Telugu call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-te-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Telugu · Female","mode":"Cricket","prompt":"చివరి బంతికి ఆరు పరుగులు కావాలి. బంతి గాల్లోకి లేచింది. సిక్స్! మనం గెలిచాం!","seconds":6.82667,"hz":24000,"sha256":"777a943343b173771dabaf53e1891cda50bb6c4bd4d527f9516bc5d2579ddea4","precision":"FP16","runtime":26.955,"revision":"db8a02fc1e4e","peaks":[4,4,4,4,4,4,5,5,14,28,28,25,27,24,27,23,15,16,11,20,20,19,4,30,24,24,18,21,22,23,20,31,19,30,28,24,25,24,22,10,4,4,4,4,4,4,10,35,32,18,26,37,18,24,24,24,23,15,22,25,22,13,15,14,25,21,4,4,4,4,6,12,32,31,15,16,13,11,5,5,5,4,20,37,34,25,20,24,32,17,13,21,28,23,11,5,4,4,2,2],"gaps":[],"asr":{"Whisper large-v3-turbo":"చివరి బందికి ఆరు పరుగులు కావాలి బంది గాలోకు లేట్యంది సిక్స్ మనం గిలిచామ్"},"seed":42,"style":"happy"},{"file":"radio-te-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Telugu · Male","mode":"Cricket","prompt":"చివరి బంతికి ఆరు పరుగులు కావాలి. బంతి గాల్లోకి లేచింది. సిక్స్! మనం గెలిచాం!","seconds":6.12667,"hz":24000,"sha256":"828f472b65281959ffa62bfe3650c7f00c92066ddc157434a112f5e1bc7e44ce","precision":"FP16","runtime":24.695,"revision":"db8a02fc1e4e","peaks":[3,3,2,7,13,23,21,22,20,22,24,15,16,9,22,21,19,9,3,3,8,24,35,37,21,20,24,26,21,19,18,15,19,27,29,25,22,17,15,2,2,2,2,2,2,2,5,7,12,28,27,15,19,16,28,31,23,18,19,18,16,20,19,20,20,15,20,15,17,20,7,2,5,10,21,25,6,11,11,10,6,5,3,2,8,17,18,18,11,19,16,18,17,23,21,7,2,2,2,2],"gaps":[160,190,490,150,220],"asr":{"Whisper large-v3-turbo":"చివరి బంతి కి ఆరు పరగులు కావాలి బంతి గాలులోకి లేచింది సిక్స్ వనం గెలిచాము"},"seed":42,"style":"happy","trim":700}]},
+  {"engine":"Svara","room":"match-day","lang":"ta","native":"தமிழ்","language":"Tamil","slug":"tamil","title":"Tamil · தமிழ்","focus":"Match day","note":"Both presets read the same Tamil call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-ta-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Tamil · Female","mode":"Cricket","prompt":"கடைசி பந்தில் ஆறு ரன்கள் தேவை. பந்து பறக்குது. சிக்ஸர்! நாம ஜெயிச்சுட்டோம்!","seconds":5.03467,"hz":24000,"sha256":"88e4b4df9cd41a5cf7b3bb0a5524ffbb797cd0115a6c5ab8f243dbe7ebd392b7","precision":"FP16","runtime":20.311,"revision":"db8a02fc1e4e","peaks":[2,2,2,14,34,36,29,25,18,28,28,3,30,30,20,22,26,30,37,31,34,34,31,26,26,28,20,19,35,36,30,11,28,28,23,26,25,25,14,2,2,2,2,2,3,28,31,28,23,26,22,18,35,34,34,12,24,24,30,27,17,25,22,9,16,31,31,25,20,3,3,2,2,4,17,21,22,28,30,29,23,26,11,28,27,25,22,16,20,11,26,37,33,21,3,2,2,2,2,2],"gaps":[340,260],"asr":{"Whisper large-v3-turbo":"கடைசி பந்தில் ஆரி இரண்பர் தேவை பந்து பரக்குது சிக்ச நாம ஜெயிச்சுட்டோம்."},"seed":47,"style":"happy"},{"file":"radio-ta-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Tamil · Male","mode":"Cricket","prompt":"கடைசி பந்தில் ஆறு ரன்கள் தேவை. பந்து பறக்குது. சிக்ஸர்! நாம ஜெயிச்சுட்டோம்!","seconds":5.80267,"hz":24000,"sha256":"74d100a7dcb36317962d5bff2604cc5ed449d61b72d2958da0a691fc083befb3","precision":"FP16","runtime":21.605,"revision":"db8a02fc1e4e","peaks":[2,2,2,2,13,37,37,33,22,21,24,19,31,22,22,23,22,21,32,33,35,37,28,26,25,30,28,18,24,27,19,6,26,26,22,24,19,3,3,2,2,2,2,2,21,29,27,17,25,24,28,30,27,6,21,24,28,18,2,3,2,2,5,18,29,26,21,18,30,27,23,4,2,2,2,2,2,12,16,28,30,28,24,22,19,31,31,27,15,18,25,32,32,21,11,2,2,2,2,2],"gaps":[460,300,390],"asr":{"Whisper large-v3-turbo":"கடைசி பந்தில் 6 ரண்கள் தேவை, பந்து பரக்குது, சிக்சர், நாம ஜேச்சுடோம்."},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"kn","native":"ಕನ್ನಡ","language":"Kannada","slug":"kannada","title":"Kannada · ಕನ್ನಡ","focus":"Match day","note":"Both presets read the same Kannada call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-kn-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Kannada · Female","mode":"Cricket","prompt":"ಕೊನೆಯ ಎಸೆತಕ್ಕೆ ಆರು ರನ್ ಬೇಕು. ಚೆಂಡು ಆಕಾಶಕ್ಕೆ ಹಾರಿದೆ. ಸಿಕ್ಸರ್! ನಾವು ಗೆದ್ದೆವು!","seconds":6.31467,"hz":24000,"sha256":"4c2cd21b39705ce9c34e236a468bf595f1a8f620bbefa650e82b00edbe8e1b81","precision":"FP16","runtime":22.461,"revision":"db8a02fc1e4e","peaks":[24,27,24,24,25,27,27,29,26,22,30,26,2,30,30,32,37,35,29,30,26,31,32,27,22,25,24,14,11,21,18,11,2,2,2,2,2,16,25,26,21,28,34,36,35,33,9,30,33,20,25,15,15,28,28,20,30,28,25,24,22,24,18,23,22,19,24,18,19,23,29,23,22,19,7,3,2,2,2,18,27,25,21,20,15,13,23,22,18,11,34,30,23,24,20,12,2,2,2,2],"gaps":[390,330],"asr":{"Whisper large-v3-turbo":"ಕೊನೆ ಎಸೆತಕೆ ಆರು ರನ್ಬೇಕು ಚೆಂಡು ಆಕಾಶಕ್ಕೆ ಹಾರಿದೆ ಸಿಕ್ಸಯರ್ ನಾವ್ ಗೆದ್ದೆವು."},"seed":47,"style":"happy"},{"file":"radio-kn-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Kannada · Male","mode":"Cricket","prompt":"ಕೊನೆಯ ಎಸೆತಕ್ಕೆ ಆರು ರನ್ ಬೇಕು. ಚೆಂಡು ಆಕಾಶಕ್ಕೆ ಹಾರಿದೆ. ಸಿಕ್ಸರ್! ನಾವು ಗೆದ್ದೆವು!","seconds":6.31467,"hz":24000,"sha256":"a68fc4f8d88ac859cef2b8c5df5a160150b11c6c9f6e9882c3e7e52dba219e59","precision":"FP16","runtime":22.751,"revision":"db8a02fc1e4e","peaks":[20,25,23,24,24,25,30,13,26,12,22,19,23,29,21,28,35,37,30,22,21,24,24,17,26,25,20,9,21,20,17,3,2,2,2,2,2,2,2,14,25,28,19,19,28,33,33,12,27,29,15,25,8,25,28,31,32,30,24,16,26,26,20,4,6,11,12,20,8,12,14,21,26,29,27,12,2,6,11,17,24,25,23,18,19,9,19,27,17,8,30,27,22,17,18,13,3,2,2,2],"gaps":[520],"asr":{"Whisper large-v3-turbo":"ಕೊನೆ ಯೇಸೆತಕೆ ಆರುರನ್ದೆಕು. ಚೆಂಡು ಆಕಾಶಕ್ಕೆ ಹಾರಿದೆ ಸಿಕ್ಸರ್ ನಾವು ಗೆದ್ದೆವು."},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"mr","native":"मराठी","language":"Marathi","slug":"marathi","title":"Marathi · मराठी","focus":"Match day","note":"Both presets read the same Marathi call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-mr-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Marathi · Female","mode":"Cricket","prompt":"शेवटच्या चेंडूवर सहा धावा हव्यात. चेंडू हवेत उंच गेला. षटकार! आपण जिंकलो!","seconds":6.656,"hz":24000,"sha256":"8ea337aa0e8a8a3268b52bd9a7ee8a130574b6fe4720218686cbe6f336bfde06","precision":"FP16","runtime":23.516,"revision":"db8a02fc1e4e","peaks":[3,11,18,25,34,22,31,23,13,22,21,11,26,26,17,19,18,29,21,15,23,27,11,27,26,18,24,24,35,26,27,24,27,25,18,7,3,3,3,4,4,12,31,30,17,22,26,18,23,21,31,17,10,16,20,17,17,26,24,27,23,30,31,13,3,8,13,24,24,5,9,22,26,26,19,3,3,4,3,4,37,19,27,24,19,17,24,20,15,16,25,21,14,9,3,3,2,2,2,2],"gaps":[150,170],"asr":{"Whisper large-v3-turbo":"शेवट चा चेंडू अर साहा धवा हव्यात, चेंडू हवेत उन्स डेला, शटकार अपन जिंकलो।"},"seed":42,"style":"happy"},{"file":"radio-mr-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Marathi · Male","mode":"Cricket","prompt":"शेवटच्या चेंडूवर सहा धावा हव्यात. चेंडू हवेत उंच गेला. षटकार! आपण जिंकलो!","seconds":7.76533,"hz":24000,"sha256":"a040d1afae0bc956dc115d16ef1d8ebcd5374bb291c6a7fd3118f7c1b57ad2c5","precision":"FP16","runtime":27.531,"revision":"db8a02fc1e4e","peaks":[3,11,13,18,21,26,28,11,31,29,17,28,24,16,30,28,25,26,9,25,27,35,37,21,27,34,33,30,30,29,25,17,3,8,4,3,3,3,3,10,23,23,23,14,25,28,18,27,26,29,30,9,17,19,15,14,28,26,28,25,26,21,16,3,3,3,7,12,20,19,13,5,26,27,23,24,9,3,3,3,3,3,7,21,24,9,26,26,21,23,23,12,19,34,27,23,9,2,2,2],"gaps":[260,180,350],"asr":{"Whisper large-v3-turbo":"शेवर्चा चेंडु वर सहाधावा हवेत, चेंडु हवेत उन्च गेला शटकार आपण जींकलो"},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"bn","native":"বাংলা","language":"Bengali","slug":"bengali","title":"Bengali · বাংলা","focus":"Match day","note":"Both presets read the same Bengali call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-bn-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Bengali · Female","mode":"Cricket","prompt":"শেষ বলে ছয় রান চাই। বলটা আকাশে উঠেছে। ছক্কা! আমরা জিতে গেছি!","seconds":5.54667,"hz":24000,"sha256":"2ea4646e5b30ceef8bd489723e145b96f050c8bba38ed61837c16e7a4940f251","precision":"FP16","runtime":21.077,"revision":"db8a02fc1e4e","peaks":[3,4,3,3,3,3,3,3,3,8,12,16,26,27,23,12,14,24,21,31,31,15,14,26,29,32,28,26,30,26,18,14,17,31,30,25,15,6,3,3,9,10,23,27,28,20,21,32,37,36,26,21,27,16,21,24,21,20,20,20,20,22,18,21,28,27,4,3,27,28,20,9,4,5,4,3,26,31,29,23,26,24,17,21,22,23,24,11,26,24,20,17,24,20,12,3,3,2,2,2],"gaps":[240,170],"asr":{"Whisper large-v3-turbo":"সেষ বুলে ছয় রান চাই বলটা আকাশে উঠিছে ছককা আমে জিতে গেছি"},"seed":42,"style":"happy"},{"file":"radio-bn-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Bengali · Male","mode":"Cricket","prompt":"শেষ বলে ছয় রান চাই। বলটা আকাশে উঠেছে। ছক্কা! আমরা জিতে গেছি!","seconds":5.12,"hz":24000,"sha256":"e69864188e3419613761d345d208d3aa77d769b3e1114e37f0205b8d32cfd855","precision":"FP16","runtime":17.534,"revision":"db8a02fc1e4e","peaks":[3,3,4,4,2,3,3,5,9,10,24,27,28,17,14,11,26,26,25,25,8,14,13,23,29,33,31,37,36,25,14,14,29,28,23,17,8,5,4,4,4,8,15,25,30,24,16,21,29,29,28,8,23,21,10,17,18,18,17,17,9,16,16,4,15,20,31,22,3,2,18,21,13,5,5,4,14,24,25,13,25,26,8,14,18,10,25,25,23,23,11,13,12,13,9,4,3,3,3,2],"gaps":[],"asr":{"Whisper large-v3-turbo":"সেস বলে ছয়ে রান চাই বলটা আকাসে উঠেচে ছকতা আম্রা জিঠে গেছি"},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"bho","native":"भोजपुरी","language":"Bhojpuri","slug":"bhojpuri","title":"Bhojpuri · भोजपुरी","focus":"Match day","note":"Both presets read the same Bhojpuri call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-bho-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Bhojpuri · Female","mode":"Cricket","prompt":"आखिरी गेना पर छव रन चाहीं। गेना हवा में ऊपर गइल। छक्का! हमनी के जीत हो गइल!","seconds":6.74133,"hz":24000,"sha256":"29a5d03608e883c1e4b41a9de5e3caaaed88aefee3f8289f8b730522f5f4085d","precision":"FP16","runtime":23.738,"revision":"db8a02fc1e4e","peaks":[2,2,2,2,2,2,2,4,35,37,9,22,25,26,14,24,25,26,25,9,37,37,19,13,12,32,31,21,26,25,17,29,36,21,20,19,10,2,2,2,11,26,27,18,31,23,29,30,32,33,18,20,19,16,7,35,32,17,26,26,21,16,2,2,2,10,18,36,2,12,34,33,22,4,2,2,2,6,29,25,20,24,13,23,18,15,21,23,9,23,22,25,24,21,13,2,2,2,2,2],"gaps":[220,280,300],"asr":{"Whisper large-v3-turbo":"आफिरी गेना पर चौवरन चाही गेना हवा में उपर गई छक्का हमनी के जीप हो गई"},"seed":42,"style":"happy"},{"file":"radio-bho-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Bhojpuri · Male","mode":"Cricket","prompt":"आखिरी गेना पर छव रन चाहीं। गेना हवा में ऊपर गइल। छक्का! हमनी के जीत हो गइल!","seconds":7.936,"hz":24000,"sha256":"b16cab41fbd01e720522534352fc4ef34c31b8d54f1cf3523006b90d992bb899","precision":"FP16","runtime":28.539,"revision":"db8a02fc1e4e","peaks":[2,2,2,2,2,2,2,13,27,32,10,15,18,19,21,18,8,22,23,24,28,23,22,22,15,15,21,26,29,26,20,14,10,26,18,13,16,17,15,8,2,2,7,8,23,24,30,36,17,29,28,33,33,21,24,22,2,16,14,20,34,20,26,32,14,3,2,3,17,32,3,35,37,36,34,16,3,2,2,12,23,14,25,23,27,16,11,22,21,15,21,18,24,23,14,3,2,2,2,2],"gaps":[240,250,320],"asr":{"Whisper large-v3-turbo":"आखिरी गेना पर चोर अंचाही गेना हावा में उपर गईल चक्का हमने के जीत हो गईल"},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"gu","native":"ગુજરાતી","language":"Gujarati","slug":"gujarati","title":"Gujarati · ગુજરાતી","focus":"Match day","note":"Both presets read the same Gujarati call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-gu-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Gujarati · Female","mode":"Cricket","prompt":"છેલ્લા બોલે છ રન જોઈએ છે. બોલ હવામાં ઊંચે ગયો. છગ્ગો! આપણે જીતી ગયા!","seconds":6.588,"hz":24000,"sha256":"bd2c704a3d3d3ba4ba9c9ff51e1ef756d1f1586e419235f640b7908759571de9","precision":"FP16","runtime":29.89,"revision":"db8a02fc1e4e","peaks":[4,4,4,4,5,16,18,27,26,23,23,21,20,30,23,21,12,17,14,24,31,19,17,13,13,29,26,16,24,20,14,20,18,8,6,7,17,24,33,32,20,28,27,35,24,24,28,21,13,16,18,23,24,22,27,22,16,9,3,3,3,3,3,2,5,18,28,31,7,18,22,23,15,4,4,3,29,37,4,19,19,12,14,19,20,25,23,29,29,21,18,10,3,4,4,3,4,2,2,2],"gaps":[240],"asr":{"Whisper large-v3-turbo":"છેલા બોને છારણ જોઈએછે બોલવવવવવવવવવવ ઉછે ગયો છગો આપરેન જીતી ગયા"},"seed":42,"style":"happy","trim":1860},{"file":"radio-gu-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Gujarati · Male","mode":"Cricket","prompt":"છેલ્લા બોલે છ રન જોઈએ છે. બોલ હવામાં ઊંચે ગયો. છગ્ગો! આપણે જીતી ગયા!","seconds":7.688,"hz":24000,"sha256":"84acb2bca5a140b047a9781f75fdcf0ef3115c828a79cd6e8b72e27056f0ed94","precision":"FP16","runtime":30.504,"revision":"db8a02fc1e4e","peaks":[3,4,4,12,20,23,20,34,35,27,27,24,25,8,15,12,31,33,30,24,24,13,19,23,21,30,31,14,29,27,22,6,2,3,3,3,8,19,25,34,32,27,29,24,34,28,24,24,20,19,11,29,28,26,25,24,19,6,4,3,3,2,3,12,31,9,13,30,30,17,3,3,3,3,13,37,34,20,23,21,16,22,8,21,19,28,32,31,29,11,4,3,3,4,3,2,2,2,2,2],"gaps":[150,310,190],"asr":{"Whisper large-v3-turbo":"છેલા બોલે છોરણ જોઈએ છે બોલ હવામાં ઉચે ગયો છગુક આપણે જીતી ગયા"},"seed":42,"style":"happy","trim":760}]},
+  {"engine":"Svara","room":"match-day","lang":"ml","native":"മലയാളം","language":"Malayalam","slug":"malayalam","title":"Malayalam · മലയാളം","focus":"Match day","note":"Both presets read the same Malayalam call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-ml-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Malayalam · Female","mode":"Cricket","prompt":"അവസാന പന്തിൽ ആറ് റൺസ് വേണം. പന്ത് ഉയർന്നു പൊങ്ങുന്നു. സിക്സർ! നമ്മൾ ജയിച്ചു!","seconds":6.4,"hz":24000,"sha256":"5bc0b926908538486114de79e6836b17982bf11c6d28c0cda4155c069ad75036","precision":"FP16","runtime":22.606,"revision":"db8a02fc1e4e","peaks":[32,33,27,26,17,35,36,31,32,17,28,24,21,22,13,3,2,2,2,2,22,25,25,37,36,29,30,29,27,23,21,16,23,24,23,20,14,3,2,2,2,2,2,2,27,26,17,17,20,24,24,24,24,28,26,20,26,20,29,25,21,21,21,17,8,2,2,2,8,12,23,20,12,13,26,27,20,2,2,2,2,2,2,7,19,30,28,21,26,29,23,28,32,25,19,15,22,21,2,2],"gaps":[360,470,270,470],"asr":{"Whisper large-v3-turbo":"അവസാനപനത്ല് ആരു രന്സവെണം പനത് ഉയര്ന്ന്ന് സിക്സര് നമില് ജേച്ച്."},"seed":42,"style":"happy"},{"file":"radio-ml-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Malayalam · Male","mode":"Cricket","prompt":"അവസാന പന്തിൽ ആറ് റൺസ് വേണം. പന്ത് ഉയർന്നു പൊങ്ങുന്നു. സിക്സർ! നമ്മൾ ജയിച്ചു!","seconds":5.632,"hz":24000,"sha256":"a66de49ba61f6c64bb435464bffa55396128cb978a8882aa1279dedd63651f5d","precision":"FP16","runtime":20.339,"revision":"db8a02fc1e4e","peaks":[25,28,28,36,28,29,30,27,29,31,32,20,28,30,27,24,5,2,2,2,2,2,2,34,33,36,36,32,29,29,29,22,19,30,30,24,23,7,2,2,2,2,2,2,30,34,27,17,17,32,32,35,35,34,31,28,23,29,33,23,32,27,30,24,7,3,2,2,2,12,20,29,15,20,23,35,33,27,14,3,2,2,2,2,18,34,30,32,33,19,28,37,37,36,15,27,28,8,2,2],"gaps":[370,400,260,280],"asr":{"Whisper large-v3-turbo":"അവസാനപന്ദിയു ആരു ന്സയന്ന് പന്ദു വയരു പന്ന്ന് സിക്സയ്യു നമിയുചു."},"seed":42,"style":"happy"}]},
+  {"engine":"Svara","room":"match-day","lang":"pa","native":"ਪੰਜਾਬੀ","language":"Punjabi","slug":"punjabi","title":"Punjabi · ਪੰਜਾਬੀ","focus":"Match day","note":"Both presets read the same Punjabi call with a happy style tag. Compare the build-up, the call for six and the celebration. Native-speaker feedback is welcome.","translation":"Six needed off the last ball. It’s up in the air. Six! We’ve won!","clips":[{"file":"radio-pa-f.wav","label":"Female","model":"Svara v1","device":"Tesla T4","voice":"Punjabi · Female","mode":"Cricket","prompt":"ਆਖ਼ਰੀ ਗੇਂਦ ਤੇ ਛੇ ਦੌੜਾਂ ਚਾਹੀਦੀਆਂ ਨੇ। ਗੇਂਦ ਹਵਾ ਵਿੱਚ ਉੱਠੀ। ਛੱਕਾ! ਅਸੀਂ ਜਿੱਤ ਗਏ!","seconds":7.08267,"hz":24000,"sha256":"1e838696c6eaf6ad6f8587512b540f53a9f655ed21f85f858f72e1a5923afdcb","precision":"FP16","runtime":26.336,"revision":"db8a02fc1e4e","peaks":[2,2,2,2,2,2,2,2,13,34,37,5,14,14,14,7,14,15,16,12,4,13,13,9,2,2,2,12,15,19,16,8,26,26,23,20,9,21,21,10,7,18,21,17,8,5,2,2,2,6,7,19,19,17,16,18,20,28,22,17,8,8,13,12,11,14,13,3,2,2,3,13,19,14,2,27,23,3,2,2,3,30,19,11,13,10,17,16,8,7,26,16,10,2,2,2,2,2,2,2],"gaps":[310,330,310,250],"asr":{"Whisper large-v3-turbo":"ਆਖਰੀ ਗੇਂਦ ਪੇ ਛੇ ਦੋਣਾ ਚਾਇਦੀਆਨੇ ਗੇਂਦ ਹਵਾਵੀਚ ਉਠੀ ਛਕਕਾ ਅਸੀ ਜੀਕਰ ਗਲੇ"},"seed":42,"style":"happy"},{"file":"radio-pa-m.wav","label":"Male","model":"Svara v1","device":"Tesla T4","voice":"Punjabi · Male","mode":"Cricket","prompt":"ਆਖ਼ਰੀ ਗੇਂਦ ਤੇ ਛੇ ਦੌੜਾਂ ਚਾਹੀਦੀਆਂ ਨੇ। ਗੇਂਦ ਹਵਾ ਵਿੱਚ ਉੱਠੀ। ਛੱਕਾ! ਅਸੀਂ ਜਿੱਤ ਗਏ!","seconds":6.144,"hz":24000,"sha256":"b8762d6e0cd8d0c4158f34dd15a585ecbbb2b148430263b50204220b4f15f41c","precision":"FP16","runtime":21.805,"revision":"db8a02fc1e4e","peaks":[2,4,37,37,34,4,19,25,25,12,27,29,22,16,11,10,30,31,5,17,26,29,27,25,28,31,26,23,14,30,20,22,14,23,24,24,19,20,19,8,2,2,2,2,2,2,9,8,26,26,25,22,20,21,33,27,33,29,23,24,12,2,19,9,14,25,24,16,27,8,12,31,29,24,4,2,2,2,2,2,2,36,29,12,21,19,11,28,31,3,15,26,26,22,18,9,2,2,2,2],"gaps":[420,460],"asr":{"Whisper large-v3-turbo":"ਆਖਰੀ ਗੇਂਦ ਕੇ ਛੇ ਦਾਡਾ ਚਾਇਦੀਆ ਮੇ ਗੇਂਦ ਹਵਾ ਵੀਚ ਉਠੀ ਚਕਾ ਅਸੀ ਜਿਤ ਗੇ ਆਖਰੀ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇਂਦ ਗੇ�"},"seed":42,"style":"happy"}]},
   {"engine":"VoxCPM2","language":"Hinglish","series":"dialogue","focus":"Neutral vs directed","title":"The family video","note":"Listen to “family group”, “replay” and the punchline about the video becoming a status. Both takes use the same two voices. Pick a turn, then switch A or B to replay it.","clips":[{"file":"talk-mix-hi-neutral.wav","label":"Neutral","model":"VoxCPM2","device":"Tesla T4","voice":"Hindi · Svara","mode":"Dialogue","prompt":"यार, एक second, तुमने family group में वो video भेज दिया क्या? हाँ, क्यों? सबको बहुत पसंद आया। मम्मी ने तो तीन बार replay किया। Oh no! मैंने तो बोला था, पहले last वाला part काट देना। कौन सा part? जहाँ तुम cake लेकर आती हो और lights चली जाती हैं? नहीं, उसके बाद! जब मैं अँधेरे में बोलती हूँ, surprise किसके लिए था? अरे, वही तो best part है! और सुनो, पापा ने उसे अपना status बना लिया।","seconds":25.21,"hz":24000,"sha256":"6a95c174c4cdc81480e53a81f18d655e892a23bfbd3d400654bc32875ed6bbff","precision":"BF16","runtime":90.0977,"revision":"9454c2d37403","peaks":[17,16,19,19,20,14,17,18,22,17,19,17,18,17,19,16,9,33,30,2,29,19,25,25,37,26,20,18,3,23,22,26,24,27,17,8,22,18,10,20,21,21,19,2,23,25,21,22,22,19,14,24,30,34,4,26,30,26,32,29,22,34,27,30,18,17,24,16,22,24,25,2,22,19,18,18,15,14,9,22,20,20,19,9,23,28,21,27,36,25,6,24,26,23,28,24,26,24,26,26],"gaps":[320,330,320,370,350,330,220,320,320,340,350,230,310,350,290,340,320,230],"asr":{},"direction":"Neutral","turns":[{"speaker":"Svara Hindi","text":"यार, एक second, तुमने family group में वो video भेज दिया क्या?","start":0,"end":4.16,"style":"","seed":42,"runtime":41.7481,"similarity":0.8567,"transcript":"यार, एक सेकंड, तुमने फैमिली ग्रूप में वो विडियो भेज दिया क्या?"},{"speaker":"Svara Hindi","text":"हाँ, क्यों? सबको बहुत पसंद आया। मम्मी ने तो तीन बार replay किया।","start":4.37,"end":9.05,"style":"","seed":43,"runtime":11.3782,"similarity":0.8565,"transcript":"हाँ, क्यों? सबको बहुत पसंद आया. ममी ने तो तीन बार रीपले किया."},{"speaker":"Svara Hindi","text":"Oh no! मैंने तो बोला था, पहले last वाला part काट देना।","start":9.2,"end":12.78,"style":"","seed":44,"runtime":9.2557,"similarity":0.833,"transcript":"ओ नो, मैंने तो बोला था, पहले लास्ट वाला पार्ट काट देना."},{"speaker":"Svara Hindi","text":"कौन सा part? जहाँ तुम cake लेकर आती हो और lights चली जाती हैं?","start":13.02,"end":16.38,"style":"","seed":45,"runtime":7.5529,"similarity":0.8113,"transcript":"कौन सा पार्ट? जहां तुम केक लेकर आती हो और लाइट्स चली जाती हैं?"},{"speaker":"Svara Hindi","text":"नहीं, उसके बाद! जब मैं अँधेरे में बोलती हूँ, surprise किसके लिए था?","start":16.55,"end":21.09,"style":"","seed":46,"runtime":10.7339,"similarity":0.805,"transcript":"नहीं, उसके बाद जब मैं अंधेरे में बोलती हूँ, सप्राइज किसके लिए था?"},{"speaker":"Svara Hindi","text":"अरे, वही तो best part है! और सुनो, पापा ने उसे अपना status बना लिया।","start":21.35,"end":25.21,"style":"","seed":47,"runtime":9.4289,"similarity":0.7898,"transcript":"अरे वही तो best part है और सुनो पापा ने उसे अपना status बना लिया"}]},{"file":"talk-mix-hi-directed.wav","label":"Directed","model":"VoxCPM2","device":"Tesla T4","voice":"Hindi · Svara","mode":"Dialogue","prompt":"यार, एक second, तुमने family group में वो video भेज दिया क्या? हाँ, क्यों? सबको बहुत पसंद आया। मम्मी ने तो तीन बार replay किया। Oh no! मैंने तो बोला था, पहले last वाला part काट देना। कौन सा part? जहाँ तुम cake लेकर आती हो और lights चली जाती हैं? नहीं, उसके बाद! जब मैं अँधेरे में बोलती हूँ, surprise किसके लिए था? अरे, वही तो best part है! और सुनो, पापा ने उसे अपना status बना लिया।","seconds":26.52,"hz":24000,"sha256":"2cc5da177d9bb399ceea1e0072b2ee0dc161c94caa27bd1c7b4dccb130e21a20","precision":"BF16","runtime":66.522,"revision":"9454c2d37403","peaks":[14,14,18,20,17,8,16,20,19,16,16,15,16,15,17,13,30,31,2,23,13,23,22,34,23,18,4,19,20,20,26,26,14,6,21,16,12,23,22,22,10,23,24,23,21,22,23,16,13,3,2,13,17,16,2,16,17,19,21,18,20,23,27,26,15,11,23,16,18,19,22,5,25,18,18,20,15,14,3,23,22,16,17,17,9,31,18,37,34,37,10,13,33,8,25,27,24,24,25,25],"gaps":[330,360,320,380,330,320,150,230,330,340,710,340,250,310,380,280,350,320,350],"asr":{},"direction":"Per turn","turns":[{"speaker":"Svara Hindi","text":"यार, एक second, तुमने family group में वो video भेज दिया क्या?","start":0,"end":4.16,"style":"worried and a little out of breath","seed":42,"runtime":11.435,"similarity":0.8671,"transcript":"यार, एक सेकंड, तुमने फैमिली ग्रूप में वो वीडियो भेज दिया क्या?"},{"speaker":"Svara Hindi","text":"हाँ, क्यों? सबको बहुत पसंद आया। मम्मी ने तो तीन बार replay किया।","start":4.37,"end":8.85,"style":"warm, friendly, conversational tone","seed":43,"runtime":11.4623,"similarity":0.8342,"transcript":"हाँ, क्यों? सबको बहुत पसंद आया, मम्मी ने तो तीन बार रीपले किया"},{"speaker":"Svara Hindi","text":"Oh no! मैंने तो बोला था, पहले last वाला part काट देना।","start":9,"end":12.91,"style":"alarmed, mildly embarrassed","seed":44,"runtime":9.7151,"similarity":0.8211,"transcript":"ओ नो, मैंने तो बोला था, पहले लास्ट वाला पार्ट काड़ देना."},{"speaker":"Svara Hindi","text":"कौन सा part? जहाँ तुम cake लेकर आती हो और lights चली जाती हैं?","start":13.15,"end":17.36,"style":"curious, softly surprised","seed":45,"runtime":12.1724,"similarity":0.7576,"transcript":"कौन सा पार्ट? जहां तुम केक लेकर आती हो और लाइट्स चली जाती हैं?"},{"speaker":"Svara Hindi","text":"नहीं, उसके बाद! जब मैं अँधेरे में बोलती हूँ, surprise किसके लिए था?","start":17.53,"end":22.26,"style":"playful and exasperated","seed":46,"runtime":11.1745,"similarity":0.7785,"transcript":"नहीं, उसके बाद जब मैं अंधेरे में बोलती हूँ, सर्प्राइज किसके लिए था?"},{"speaker":"Svara Hindi","text":"अरे, वही तो best part है! और सुनो, पापा ने उसे अपना status बना लिया।","start":22.52,"end":26.52,"style":"amused, animated and smiling","seed":47,"runtime":10.5627,"similarity":0.8086,"transcript":"अरे वही तो best part है, और सुनो, पापा ने उसे अपना status बना लिया,"}]}],"slug":"hinglish-delivery"},
   {"engine":"VoxCPM2","language":"Hindi","series":"dialogue","focus":"Neutral vs directed","title":"The blue bicycle","note":"Listen for the shift from nostalgia to surprise when the rain interrupts their plans. Both takes use the same two voices. Pick a turn, then switch A or B to replay it.","clips":[{"file":"talk-hi-hi-neutral.wav","label":"Neutral","model":"VoxCPM2","device":"Tesla T4","voice":"Hindi · Svara","mode":"Dialogue","prompt":"सुनो, ज़रा खिड़की से बाहर देखो। वो नीली साइकिल दिख रही है? अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली? कल दादी के घर गई थी। बरामदे में खड़ी थी, धूल से पूरी सफ़ेद हो गई थी। सच में? मुझे तो लगा था कि पापा ने इसे बेच दिया। घंटी अभी भी बजती है? बिलकुल! और पीछे की सीट भी ठीक करवा दी है। चलो, एक चक्कर लगाएँ? अभी? बाहर बारिश हो रही है! अच्छा रुको, मैं चाय रखकर आता हूँ।","seconds":24.94,"hz":24000,"sha256":"c576286ba5ddde6fd211fe3131a2cbf2058bcba67fcef77ccc5518c8d29cdc09","precision":"BF16","runtime":66.8479,"revision":"9454c2d37403","peaks":[19,15,5,19,19,13,19,15,15,8,21,19,18,15,16,13,2,37,20,34,34,33,30,35,35,25,25,31,34,14,24,25,19,19,16,11,21,22,23,17,10,2,13,17,17,16,19,16,16,9,26,26,2,19,28,30,23,5,29,32,26,22,18,24,31,21,25,17,30,25,24,27,23,21,20,23,21,24,15,2,25,18,19,21,18,2,25,20,30,32,28,25,4,18,28,18,23,32,27,18],"gaps":[330,330,280,320,220,350,410,320,320,330,330,250,320,400,180,340,330,330,240],"asr":{},"direction":"Neutral","turns":[{"speaker":"Svara Hindi","text":"सुनो, ज़रा खिड़की से बाहर देखो। वो नीली साइकिल दिख रही है?","start":0,"end":4.04,"style":"","seed":42,"runtime":14.3898,"similarity":0.8489,"transcript":"सुनो, जरा खिड़की से बाहर देखो, वो नीली साइकल दिख रही है।"},{"speaker":"Svara Hindi","text":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","start":4.25,"end":7.37,"style":"","seed":43,"runtime":8.1069,"similarity":0.8016,"transcript":"अरे, ये तो पापा की पुरानी साइकल है, तुम्हें कहां मिली?"},{"speaker":"Svara Hindi","text":"कल दादी के घर गई थी। बरामदे में खड़ी थी, धूल से पूरी सफ़ेद हो गई थी।","start":7.52,"end":12.37,"style":"","seed":44,"runtime":12.0808,"similarity":0.8793,"transcript":"काल दाधी के घर गई थी, बरामदे में खड़ी थी, धूल से पूरी सफेध हो गई थी."},{"speaker":"Svara Hindi","text":"सच में? मुझे तो लगा था कि पापा ने इसे बेच दिया। घंटी अभी भी बजती है?","start":12.61,"end":16.92,"style":"","seed":45,"runtime":12.8113,"similarity":0.8583,"transcript":"सच में, मुझे तो लगा था कि पापा ने इसे बेज दिया, गंटी अभी भी बचती है।"},{"speaker":"Svara Hindi","text":"बिलकुल! और पीछे की सीट भी ठीक करवा दी है। चलो, एक चक्कर लगाएँ?","start":17.09,"end":21.21,"style":"","seed":46,"runtime":10.2575,"similarity":0.7925,"transcript":"बिल्कुल और पीछे की सीट भी ठीक करवा दी है चलो एक चक्कर लगाएं"},{"speaker":"Svara Hindi","text":"अभी? बाहर बारिश हो रही है! अच्छा रुको, मैं चाय रखकर आता हूँ।","start":21.47,"end":24.94,"style":"","seed":47,"runtime":9.2016,"similarity":0.7587,"transcript":"अभी बाहर बारिश हो रही है, अच्छा रुको मैं चाय रखकर आता हूँ."}],"errorRate":0.04762},{"file":"talk-hi-hi-directed.wav","label":"Directed","model":"VoxCPM2","device":"Tesla T4","voice":"Hindi · Svara","mode":"Dialogue","prompt":"सुनो, ज़रा खिड़की से बाहर देखो। वो नीली साइकिल दिख रही है? अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली? कल दादी के घर गई थी। बरामदे में खड़ी थी, धूल से पूरी सफ़ेद हो गई थी। सच में? मुझे तो लगा था कि पापा ने इसे बेच दिया। घंटी अभी भी बजती है? बिलकुल! और पीछे की सीट भी ठीक करवा दी है। चलो, एक चक्कर लगाएँ? अभी? बाहर बारिश हो रही है! अच्छा रुको, मैं चाय रखकर आता हूँ।","seconds":26.53,"hz":24000,"sha256":"e29be0feab614f0789a77a9f2581a6c8329ad27e7abbd7f8d084ecd7986fa19d","precision":"BF16","runtime":70.6229,"revision":"9454c2d37403","peaks":[15,14,16,16,17,14,15,15,8,14,16,15,17,14,10,26,33,29,34,33,25,26,29,31,14,30,23,20,25,21,18,18,11,4,21,22,17,12,5,17,16,16,15,19,16,10,5,30,14,9,18,23,25,29,18,34,29,23,28,32,19,3,16,32,27,31,28,7,27,24,2,27,19,19,22,21,28,12,12,28,20,27,24,17,23,24,2,26,26,24,27,2,33,32,14,28,30,31,37,22],"gaps":[330,350,290,160,320,230,350,320,330,320,270,150,330,250,350,390,170,360,320,320,230],"asr":{},"direction":"Per turn","turns":[{"speaker":"Svara Hindi","text":"सुनो, ज़रा खिड़की से बाहर देखो। वो नीली साइकिल दिख रही है?","start":0,"end":3.96,"style":"curious, softly surprised","seed":42,"runtime":11.5856,"similarity":0.868,"transcript":"सुनो, जड़ा खिड़की से बाहर देखो, वो नीली साइकल दिख रही है?"},{"speaker":"Svara Hindi","text":"अरे, ये तो पापा की पुरानी साइकिल है! तुम्हें कहाँ मिली?","start":4.17,"end":7.23,"style":"genuinely surprised, rising intonation","seed":43,"runtime":7.7963,"similarity":0.8198,"transcript":"अरे ये तो पापा की पुरानी साइकल है, मैं कहा मिली?"},{"speaker":"Svara Hindi","text":"कल दादी के घर गई थी। बरामदे में खड़ी थी, धूल से पूरी सफ़ेद हो गई थी।","start":7.38,"end":12.2,"style":"warm, friendly, conversational tone","seed":44,"runtime":14.0303,"similarity":0.8816,"transcript":"कल दादी के घर गई थी, बरामदे में खड़ी थी, धूल से पूरी सफेध हो गई थी."},{"speaker":"Svara Hindi","text":"सच में? मुझे तो लगा था कि पापा ने इसे बेच दिया। घंटी अभी भी बजती है?","start":12.44,"end":17.85,"style":"curious, nostalgic and soft","seed":45,"runtime":15.5893,"similarity":0.8327,"transcript":"सच में, मुझे तो लगा था कि पापा ने इसे बेच दिया, घंटी अभी भी बचती है।"},{"speaker":"Svara Hindi","text":"बिलकुल! और पीछे की सीट भी ठीक करवा दी है। चलो, एक चक्कर लगाएँ?","start":18.02,"end":22.17,"style":"amused, animated and smiling","seed":46,"runtime":10.448,"similarity":0.789,"transcript":"बिल्कुल और पीछे की सीट भी ठीक करवा दिये है। चलो एक चक्कर लगाए।"},{"speaker":"Svara Hindi","text":"अभी? बाहर बारिश हो रही है! अच्छा रुको, मैं चाय रखकर आता हूँ।","start":22.43,"end":26.53,"style":"playful, gently teasing","seed":47,"runtime":11.1734,"similarity":0.7772,"transcript":"अभी बाहर बारिश हो रही है, अच्छा रुको मैं चाय रखकर आता हूँ."}],"errorRate":0.06593}],"slug":"hindi-delivery"},
   {"engine":"VoxCPM2","language":"English","series":"dialogue","focus":"Neutral vs directed","title":"The little bakery","note":"Listen to the hesitation before the key appears and the excitement in the last line. Both takes use the same two voices. Pick a turn, then switch A or B to replay it.","clips":[{"file":"talk-en-in-neutral.wav","label":"Neutral","model":"VoxCPM2","device":"Tesla T4","voice":"Indian English · Svara","mode":"Dialogue","prompt":"Wait, did you really take the night train just to bring me a cake? Well, you said you missed the little bakery near the station. Remember the one with the blue door? Of course I do! We used to split a slice and argue about who got the cherry. Exactly. So this time, I asked for two cherries. Open the box. Oh, hang on. There's a key in here. Is that what I think it is? We got the apartment! And the bakery is right across the street.","seconds":27.66,"hz":24000,"sha256":"70bd291043bfe3f3f513250e61a04ca4340b29b32cbec948bb088221fce09681","precision":"BF16","runtime":63.4424,"revision":"9454c2d37403","peaks":[17,34,5,33,33,32,35,30,26,35,35,31,36,12,4,5,35,9,33,32,32,30,36,27,34,19,5,5,10,36,36,32,31,32,12,6,32,36,34,16,5,28,22,31,37,36,37,37,37,37,25,6,5,27,34,20,29,31,32,34,35,29,32,16,34,34,37,11,5,6,23,25,24,11,6,26,22,24,25,6,6,18,34,26,24,29,6,2,22,35,31,31,11,32,33,27,35,34,30,23],"gaps":[270,210,250,230,360,160],"asr":{},"direction":"Neutral","turns":[{"speaker":"Svara India","text":"Wait, did you really take the night train just to bring me a cake?","start":0,"end":4,"style":"","seed":42,"runtime":9.5168,"similarity":0.8615,"transcript":"Wait, did you really take the night train just to bring me a cake?"},{"speaker":"Svara India","text":"Well, you said you missed the little bakery near the station. Remember the one with the blue door?","start":4.21,"end":9.72,"style":"","seed":43,"runtime":12.7025,"similarity":0.7544,"transcript":"Well, you said you missed the little bakery near the station. Remember the one with the blue door?"},{"speaker":"Svara India","text":"Of course I do! We used to split a slice and argue about who got the cherry.","start":9.87,"end":14.35,"style":"","seed":44,"runtime":11.411,"similarity":0.8643,"transcript":"Of course I do. We used to split a slice and argue about who got the cherry."},{"speaker":"Svara India","text":"Exactly. So this time, I asked for two cherries. Open the box.","start":14.59,"end":18.88,"style":"","seed":45,"runtime":9.7902,"similarity":0.779,"transcript":"Exactly. So this time I asked for two cherries. Open the box."},{"speaker":"Svara India","text":"Oh, hang on. There's a key in here. Is that what I think it is?","start":19.05,"end":24.1,"style":"","seed":46,"runtime":11.6425,"similarity":0.8273,"transcript":"Oh hang on. There's a key in here. Is that what I think it is?"},{"speaker":"Svara India","text":"We got the apartment! And the bakery is right across the street.","start":24.36,"end":27.66,"style":"","seed":47,"runtime":8.3794,"similarity":0.7251,"transcript":"We got the apartment and the bakery is right across the street."}],"errorRate":0},{"file":"talk-en-in-directed.wav","label":"Directed","model":"VoxCPM2","device":"Tesla T4","voice":"Indian English · Svara","mode":"Dialogue","prompt":"Wait, did you really take the night train just to bring me a cake? Well, you said you missed the little bakery near the station. Remember the one with the blue door? Of course I do! We used to split a slice and argue about who got the cherry. Exactly. So this time, I asked for two cherries. Open the box. Oh, hang on. There's a key in here. Is that what I think it is? We got the apartment! And the bakery is right across the street.","seconds":26.7,"hz":24000,"sha256":"6c11d53d5df17752578727d5763e92cc8c9fb195e85f4da60b8f748f442e32cc","precision":"BF16","runtime":60.5462,"revision":"9454c2d37403","peaks":[5,22,17,3,4,18,18,21,21,21,24,23,23,28,22,23,22,7,37,33,29,30,32,34,27,31,34,20,4,4,33,35,34,32,34,33,36,35,34,23,6,6,33,28,31,36,31,37,37,36,37,31,36,6,18,36,16,4,27,33,29,7,34,26,27,32,8,4,32,36,34,6,37,37,33,5,33,27,27,20,5,37,36,26,25,6,4,11,32,32,31,32,14,36,35,29,36,34,30,34],"gaps":[280,210,310,230,360,180],"asr":{},"direction":"Per turn","turns":[{"speaker":"Svara India","text":"Wait, did you really take the night train just to bring me a cake?","start":0,"end":4.67,"style":"curious, softly surprised","seed":42,"runtime":10.9351,"similarity":0.6487,"transcript":"Wait, did you really take the night train just to bring me a cake?"},{"speaker":"Svara India","text":"Well, you said you missed the little bakery near the station. Remember the one with the blue door?","start":4.88,"end":9.62,"style":"warm, friendly, conversational tone","seed":43,"runtime":10.8956,"similarity":0.7726,"transcript":"Well, you said you missed the little bakery near the station. Remember the one with the blue door?"},{"speaker":"Svara India","text":"Of course I do! We used to split a slice and argue about who got the cherry.","start":9.77,"end":14.25,"style":"amused, animated and smiling","seed":44,"runtime":10.2227,"similarity":0.8533,"transcript":"Of course I do. We used to split a slice and argue about who got the cherry."},{"speaker":"Svara India","text":"Exactly. So this time, I asked for two cherries. Open the box.","start":14.49,"end":19.1,"style":"playful, gently teasing","seed":45,"runtime":10.5515,"similarity":0.7254,"transcript":"Exactly. So this time I asked for two cherries. Open the box."},{"speaker":"Svara India","text":"Oh, hang on. There's a key in here. Is that what I think it is?","start":19.27,"end":23.11,"style":"genuinely surprised, rising intonation","seed":46,"runtime":10.2397,"similarity":0.8299,"transcript":"Oh, hang on. There's a key in here. Is that what I think it is?"},{"speaker":"Svara India","text":"We got the apartment! And the bakery is right across the street.","start":23.37,"end":26.7,"style":"very excited, joyful exclamation, smiling, energetic and fast","seed":47,"runtime":7.7016,"similarity":0.5782,"transcript":"We got the apartment! And the bakery is right across the street."}],"errorRate":0}],"slug":"english-delivery"},
@@ -613,7 +762,18 @@ for (const g of conversations) {
     g.clips.unshift({...turnsByFile.get(g.referenceTake),label:g.referenceLabel});
   }
 }
+const onStage = groups.filter(g => g.room === 'showcase');
+const matchDay = groups.filter(g => g.room === 'match-day');
+const directionTests = groups.filter(g => g.room === 'direction');
+const studyUrl = 'https://github.com/mohitkale/voiceforge/blob/main/docs/';
+const roomFor = g => g.room || (g.series === 'note' ? 'voice-notes' : 'conversations');
+function directLink(g) {
+  return '#' + roomFor(g) + '/' + g.slug;
+}
 const modes = [
+  [el('showLink'),onStage,'Gully Radio'],
+  [el('matchLink'),matchDay,'The last ball · Svara'],
+  [el('directionLink'),directionTests,'Speaker consistency'],
   [el('talkLink'),conversations,'VoxCPM2 · Conversations'],
   [el('noteLink'),voiceNotes,'VoxCPM2 · One continuous take'],
   [el('expressionLink'),expression,'VoxCPM2 · Delivery'],
@@ -653,7 +813,14 @@ function showFacts(c) {
   addField('Model', c.model);
   addField('Colab hardware', c.device + (c.precision ? ' · ' + c.precision : ''));
   addField('WAV format', (c.hz / 1000) + ' kHz · mono');
-  if (c.turns) {
+  if (current.room && c.turns) {
+    addField('Pause target','280 ms');
+    addField('Performance',c.mode);
+    if (c.errorRate !== undefined) {
+      addField(current.language === 'English' ? 'Word error' : 'Character error',
+        (100*c.errorRate).toFixed(1) + '%');
+    }
+  } else if (c.turns) {
     addField('Pause target',c.file.startsWith('quick-') ? '230 ms' : '320 ms');
     addField('Performance',isDialogue(c) ? 'Six turns' : 'Single pass');
     addField('Style', c.direction);
@@ -669,11 +836,18 @@ function showFacts(c) {
   if (c.pitch !== undefined) addField('Pitch estimate',c.pitch + ' Hz');
   if (c.speed) addField('Voice speed', c.speed + '×');
   if (c.seed !== undefined) addField('Seed', c.seed);
+  if (c.trim) addField('Opening trimmed', (c.trim / 1000).toFixed(2) + ' s');
   if (c.wer !== undefined) addField('Word error', c.wer.toFixed(1) + '%');
   if (c.cer !== undefined) addField('Character error', c.cer.toFixed(1) + '%');
   const facts = el('facts');
   facts.replaceChildren();
   if (c.turns) {
+    if (current.room) {
+      facts.append(node('p',isDialogue(c)
+        ? 'Each line uses a synthetic reference voice. Lines were generated separately, level matched and joined with timed pauses.'
+        : 'Same script, reference, seed and timing policy. Only the delivery instruction changes.'));
+      facts.append(node('p','Generated at 48 kHz. The listening copy is 24 kHz. Render time excludes loading and assembly.'));
+    } else {
     facts.append(node('p',isDialogue(c)
       ? 'Each speaker’s lines were generated separately. Switch takes to hear the same turn. Play A then B always starts at the beginning.'
       : 'One uninterrupted generation. Both voices receive the same text and warm delivery instruction.'));
@@ -683,6 +857,7 @@ function showFacts(c) {
     if (current.language === 'Hinglish') {
       facts.append(node('p','Hinglish can be written in either script. Compare by ear. The recognizer used Hindi as its language hint.'));
     }
+    }
     for (const [i,t] of c.turns.entries()) {
       const label = isDialogue(c) ? 'Turn ' + (i+1) + ' · ' + turnLabel(c,i) : c.voice;
       facts.append(node('strong',label),
@@ -691,6 +866,10 @@ function showFacts(c) {
         node('p','Input · ' + t.text),node('p','Whisper large-v3-turbo · ' + t.transcript));
     }
     facts.append(node('p','Automatic transcripts can mishear speech. Speaker cosine measures similarity to the synthetic reference. Neither is a rating of naturalness or accent.'));
+  }
+  if (current.room === 'match-day') {
+    facts.append(node('p','Svara v1 · synthetic preset voice · SNAC at 24 kHz. The English caption gives the meaning. The transcript can contain recognition errors.'));
+    if (current.language === 'Bhojpuri') facts.append(node('p','Whisper used a Hindi language hint for Bhojpuri.'));
   }
   if (c.source) facts.append(node('p','Shortened internal gaps in ' + c.source + '. Render time is for the source take.'));
   if (c.clipped) facts.append(node('p',c.clipped + ' samples reached or exceeded full scale before WAV export.'));
@@ -737,8 +916,8 @@ function drawWave(c) {
 // Use the measured boundaries of each recording, never a fraction of the script.
 let currentLine = -1;
 const isDialogue = c => c.turns?.length > 1;
-const person = i => i % 2 ? 'Male' : 'Female';
-const turnLabel = (c,i) => person(i) + ' · ' + c.turns[i].speaker;
+const person = (c,i) => c.turns[i].role || (i % 2 ? 'Male' : 'Female');
+const turnLabel = (c,i) => person(c,i) + ' · ' + c.turns[i].speaker;
 function followTurn(t) {
   const c = clip();
   if (!isDialogue(c)) return;
@@ -746,8 +925,9 @@ function followTurn(t) {
   while (index + 1 < c.turns.length && t >= c.turns[index+1].start) index++;
   if (currentLine === index) return;
   currentLine = index;
-  put('turnInfo', 'Turn ' + (index+1) + ' of ' + c.turns.length + '  /  ' + turnLabel(c,index));
-  el('turnInfo').dataset.role = person(index).toLowerCase();
+  put('turnInfo', (current.room ? 'Line ' : 'Turn ') + (index+1) + ' of ' + c.turns.length + '  /  ' + turnLabel(c,index));
+  el('turnInfo').dataset.role = person(c,index).toLowerCase();
+  captions(c,index);
   put('prompt',c.turns[index].text);
   for (const parent of [el('turns'),el('lines')]) {
     [...parent.children].forEach((b,i) => b.setAttribute('aria-current',String(i===index)));
@@ -766,23 +946,28 @@ function showTurns(c) {
   const show = isDialogue(c);
   for (const id of ['turns','lines','cues']) el(id).replaceChildren();
   for (const id of ['turnInfo','turns','script','cues']) el(id).hidden = !show;
-  el('scriptLink').hidden = !c.turns;
-  el('prompt').dataset.length = c.turns && !show ? 'note' : 'short';
+  stageInfo(current);
+  captions(c,0);
+  el('prompt').dataset.length = current.room === 'showcase' ? 'stage' :
+    current.room === 'match-day' ? 'radio' : c.turns && !show ? 'note' : 'short';
   if (!show) return;
   c.turns.forEach((line,i) => {
     const jump = node('button',String(i+1));
     const label = turnLabel(c,i);
     jump.setAttribute('aria-label','Play turn ' + (i+1) + ' · ' + label);
     jump.title = label;
+    jump.dataset.role = person(c,i).toLowerCase();
     const detail = node('button');
     const sentence = node('span',line.text);
     sentence.lang = el('prompt').lang;
     detail.append(node('small',line.start.toFixed(1) + ' s · ' + label),sentence);
+    if (line.translation) detail.append(node('span', line.translation));
     jump.onclick = detail.onclick = () => playLine(i);
     el('turns').append(jump);
     el('lines').append(detail);
     if (i) {
       const mark = node('i');
+      mark.dataset.role = person(c,i).toLowerCase();
       mark.style.left = (100*line.start/c.seconds) + '%';
       el('cues').append(mark);
     }
@@ -803,7 +988,51 @@ function updateControls() {
   el('play').setAttribute('aria-label',(running ? 'Pause ' : 'Play ') + clip().label);
   put('pairText', queueNext ? 'Cancel sequence' : 'Play A then B');
 }
+// A playlist only starts with an explicit click. Changing scenes ends the queue.
+let playlist = false;
+function playlistMode(active) {
+  playlist = active;
+  put('runList',active ? 'Stop playlist' : 'Play all three');
+  el('runList').setAttribute('aria-pressed',String(active));
+}
+function startScene(i) {
+  selectGroup(visible[i]);
+  playlistMode(true);
+  play();
+}
+el('runList').onclick = () => {
+  if (playlist) {
+    playlistMode(false);
+    media.pause();
+  } else startScene(0);
+};
+el('copyLink').onclick = async () => {
+  const url = 'https://mohitkale.github.io/voiceforge/' + directLink(current);
+  const selected = current;
+  try {
+    await navigator.clipboard.writeText(url);
+    if (selected === current) put('copyStatus','Link copied');
+  } catch {
+    if (selected === current) put('copyStatus',url);
+  }
+};
+function captions(c,index) {
+  const caption = c.turns?.[index]?.translation || current.translation || '';
+  put('translation',caption);
+  el('translation').hidden = !caption;
+}
+function stageInfo(g) {
+  el('copyLink').hidden = !g.slug;
+  el('film').hidden = g.slug !== 'goa';
+  el('runList').hidden = selected !== onStage;
+  el('takes').hidden = g.room === 'showcase';
+  put('copyStatus','');
+  el('scriptLink').hidden = !g.room && !g.series;
+  el('scriptLink').href = studyUrl + (g.room ? 'SHOWCASE.md' : 'CONVERSATIONS.md');
+  put('scriptLink',g.room ? 'Studio notes and results ↗' : 'Read the conversation benchmark ↗');
+}
 function showError() {
+  playlistMode(false);
   queueNext = false;
   updateControls();
   const msg = el('problem');
@@ -830,6 +1059,7 @@ function play() {
   media.play().catch(error => {
     if (thisRevision !== revision || error.name === 'AbortError') return;
     if (error.name === 'NotAllowedError') {
+      playlistMode(false);
       queueNext = false;
       updateControls();
       put('problem', 'Press play to continue.');
@@ -848,7 +1078,7 @@ function setTake(index) {
   put('heading',current.title);
   put('speaker',c.model + (c.trial || c.turns ? ' · ' + c.revision.slice(0,7) : '') + ' · ' + c.voice);
   put('prompt',c.prompt);
-  el('prompt').lang = {English:'en',Hindi:'hi',Hinglish:'hi',Bhojpuri:'bho'}[current.language];
+  el('prompt').lang = current.lang || {English:'en',Hindi:'hi',Hinglish:'hi',Bhojpuri:'bho'}[current.language];
   showTurns(c);
   put('note',current.note);
   el('pair').hidden = current.clips.length < 2;
@@ -859,10 +1089,11 @@ function setTake(index) {
   updateControls();
 }
 function selectGroup(g) {
+  playlistMode(false);
   current = g;
   el('permalink').hidden = !g.slug;
   if (g.slug) {
-    el('permalink').href = (g.series === 'note' ? '#voice-notes/' : '#conversations/') + g.slug;
+    el('permalink').href = directLink(g);
   }
   const index = visible;
   el('prev').hidden = el('next').hidden = index.length < 2;
@@ -889,7 +1120,7 @@ function selectGroup(g) {
 function filterLibrary() {
   visible = selected.filter(g => language === 'All' || language === g.language);
   const languages = new Set(selected.map(g => g.language));
-  el('tabs').hidden = languages.size < 2;
+  el('tabs').hidden = languages.size < 2 || selected === matchDay || selected === onStage;
   for (const button of el('tabs').children) {
     button.hidden = button.textContent !== 'All' && !languages.has(button.textContent);
     button.setAttribute('aria-pressed',String(button.textContent === language));
@@ -899,7 +1130,7 @@ function filterLibrary() {
   put('total', total + (total === 1 ? ' clip' : ' clips'));
   let lastModel;
   visible.forEach((g,i) => {
-    const model = (g.series === 'dialogue' && sectionTitle ? g.focus : sectionTitle) || (g.series === 'dialogue' ? 'VoxCPM2 · Conversations' :
+    const model = (g.room && !sectionTitle ? g.focus : '') || (g.series === 'dialogue' && sectionTitle ? g.focus : sectionTitle) || (g.series === 'dialogue' ? 'VoxCPM2 · Conversations' :
                    g.series === 'note' ? 'VoxCPM2 · Voice notes' : g.trial === 'weights' ? 'VoxCPM2 · Checkpoints' :
                    g.trial === 'pauses' ? 'VoxCPM2 · Pause length' :
                    g.trial === 'acting' ? 'VoxCPM2 · Stronger direction' : g.clips[0].model);
@@ -908,11 +1139,16 @@ function filterLibrary() {
     const row = node('button',undefined,'choice');
     row.dataset.item = g.rowKey || g.clips[0].file;
     const description = node('span');
-    description.append(node('b',g.title),node('small',g.language + ' · ' + (g.series ? Math.round(g.clips[0].seconds) + ' s / ' +
+    if (g.room) {
+      const title = node('b', g.native || g.title);
+      if (g.native) title.lang = g.lang;
+      const caption = g.room === 'showcase' ? g.focus : g.language;
+      description.append(title,node('small',caption + ' · ' + g.clips.map(c => Math.round(c.seconds) + ' s').join(' / ')));
+    } else description.append(node('b',g.title),node('small',g.language + ' · ' + (g.series ? Math.round(g.clips[0].seconds) + ' s / ' +
       Math.round(g.clips[1].seconds) + ' s' : g.focus ||
       (g.trial === 'pauses' ? g.clips[0].revision.slice(0,7) : g.clips[0].device))));
     row.append(node('span',String(i+1).padStart(2,'0'),'number'),
-               description, node('span',g.clips.length===1?'1 take':'A / B','count'));
+               description, node('span',g.room === 'showcase' ? '▶' : g.clips.length===1?'1 take':'A / B','count'));
     row.onclick = () => {
       selectGroup(g);
       if (window.matchMedia('(max-width:780px)').matches) el('player').scrollIntoView();
@@ -943,7 +1179,11 @@ media.addEventListener('play',updateControls);
 media.addEventListener('pause',updateControls);
 media.addEventListener('timeupdate', () => progress(media.currentTime));
 media.addEventListener('ended', () => {
-  if (queueNext && take===0 && current.clips.length===2) {
+  if (playlist) {
+    const index = visible.indexOf(current) + 1;
+    if (index < visible.length) startScene(index);
+    else { playlistMode(false); updateControls(); }
+  } else if (queueNext && take===0 && current.clips.length===2) {
     setTake(1);
     play();
   } else updateControls();
@@ -953,7 +1193,39 @@ function toggleModels(open) {
   el('models').hidden = !open;
   el('toggle').setAttribute('aria-expanded', String(open));
 }
-el('toggle').onclick = () => toggleModels(el('models').hidden);
+function toggleTests(open) {
+  el('labTabs').hidden = !open;
+  el('more').setAttribute('aria-expanded',String(open));
+}
+el('more').onclick = () => {
+  toggleTests(el('labTabs').hidden);
+  toggleModels(false);
+};
+el('toggle').onclick = () => {
+  toggleModels(el('models').hidden);
+  toggleTests(false);
+};
+function showChannel(section) {
+  const stage = section === onStage, match = section === matchDay;
+  const lab = section === directionTests;
+  const radio = stage || match;
+  document.body.classList.toggle('onAir',radio);
+  put('pageTitle',stage ? 'Gully Radio' : match ? 'Match day' : 'Voice samples');
+  put('station',radio ? 'VoiceForge · Listening room' : 'Listening room');
+  document.title = el('pageTitle').textContent + ' · VoiceForge';
+  if (radio) put('overview',stage ? 'Last-ball drama and two comedies in Hindi.' :
+    'Nine languages, two voices, one winning six.');
+  put('libraryTitle',stage ? 'On the air' : match ? 'Languages' : lab ? 'Delivery tests' : 'Prompts');
+  el('showIntro').hidden = !stage;
+  el('tuneIn').hidden = !stage;
+  el('wholeCollection').hidden = !radio;
+  put('wholeCollection','Browse all ' + countClips(groups) + ' recordings →');
+  el('stageReport').hidden = !radio && !lab;
+  if (radio || lab) el('checkpointReport').hidden = true;
+  const testRoom = Boolean(section && section !== conversations && section !== voiceNotes && !radio);
+  el('more').setAttribute('aria-current',String(testRoom));
+  toggleTests(testRoom);
+}
 for (const a of families) a.onclick = () => toggleModels(false);
 function showStudy(section) {
   const notes = section === voiceNotes;
@@ -989,7 +1261,7 @@ function showStudy(section) {
   }
 }
 function browse() {
-  const [hash, slug] = (window.location.hash || '#conversations').split('/');
+  const [hash, slug] = (window.location.hash || '#showcase').split('/');
   const link = [...families,...sizes].find(a => a.hash === hash) || families[0];
   const {engine, model} = link.dataset;
   const mode = modes.find(([a]) => a.hash === hash);
@@ -1000,6 +1272,7 @@ function browse() {
   put('modelTitle',mode ? 'Browse models' : (model || engine || 'All models'));
   el('toggle').setAttribute('aria-current',String(!mode));
   put('overview', countClips(groups) + ' recordings · ' + (families.length-1) + ' models · ' + new Set(groups.map(g => g.language)).size + ' language categories');
+  showChannel(mode && mode[1]);
   selected = mode ? mode[1] : groups.filter(g => (!engine || engine === g.engine) &&
                                 (!model || model === g.clips[0].model));
   for (const a of families) a.setAttribute('aria-current',String(!mode && a.dataset.engine === engine));
@@ -1045,7 +1318,7 @@ el('remote').onchange = () => {
   online = el('remote').checked;
   setTake(take);
 };
-for (const name of ['All','Hinglish','Hindi','English','Bhojpuri']) {
+for (const name of ['All',...new Set(['Hinglish','Hindi','English','Bhojpuri',...groups.map(g => g.language)])]) {
   const button = node('button',name);
   button.onclick = () => { language = name; filterLibrary(); };
   el('tabs').append(button);

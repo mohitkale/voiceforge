@@ -5,11 +5,41 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-**[▶ Listen to 177 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/CONVERSATIONS.md)
+**[▶ Listen to 202 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/SHOWCASE.md)
 
 VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
 You can switch engines without changing how you call the API.
+
+## Gully Radio
+
+**[▶ Play the sketches](https://mohitkale.github.io/voiceforge/#showcase)** · **[Cricket in nine languages](https://mohitkale.github.io/voiceforge/#match-day)** · [Studio notes](docs/SHOWCASE.md) · [Replay on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/showcase.ipynb)
+
+Six to win. One ball left. Why is Sharma ji on his balcony?
+
+| Listen | On the air |
+|---|---|
+| [The balcony catch](https://mohitkale.github.io/voiceforge/#showcase/last-ball) | Two commentators call the last ball of a neighbourhood cricket match. |
+| [Rasode mein kaun tha?](https://mohitkale.github.io/voiceforge/#showcase/rasode) | A familiar question, a pressure cooker and a new punchline. |
+| [The Goa group chat](https://mohitkale.github.io/voiceforge/#showcase/goa) | One friend plans a group holiday and accidentally starts a travel agency. |
+
+Choose **Play all three** or tap a numbered line to jump ahead. English captions
+follow the Hindi dialogue. **Copy link** shares the selected recording page.
+All voices are synthetic. The Goa rant is original. The player also links to
+[Panorama Studios’ film clip](https://www.youtube.com/watch?v=HrVkN4hONcA).
+
+Try both commentators on the same last-ball call in
+[తెలుగు · Telugu](https://mohitkale.github.io/voiceforge/#match-day/telugu),
+[தமிழ் · Tamil](https://mohitkale.github.io/voiceforge/#match-day/tamil),
+[ಕನ್ನಡ · Kannada](https://mohitkale.github.io/voiceforge/#match-day/kannada),
+[मराठी · Marathi](https://mohitkale.github.io/voiceforge/#match-day/marathi),
+[বাংলা · Bengali](https://mohitkale.github.io/voiceforge/#match-day/bengali),
+[भोजपुरी · Bhojpuri](https://mohitkale.github.io/voiceforge/#match-day/bhojpuri),
+[ગુજરાતી · Gujarati](https://mohitkale.github.io/voiceforge/#match-day/gujarati),
+[മലയാളം · Malayalam](https://mohitkale.github.io/voiceforge/#match-day/malayalam)
+or [ਪੰਜਾਬੀ · Punjabi](https://mohitkale.github.io/voiceforge/#match-day/punjabi).
+These calls use Svara presets in the Colab notebook. Pronunciation still needs
+native-speaker review.
 
 ## Supported engines
 
@@ -25,7 +55,7 @@ capabilities and its `configured` and `ready` flags.
 | F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
 | [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi | [24 takes](https://mohitkale.github.io/voiceforge/#chatterbox) |
 | XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
-| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [95 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
+| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [102 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
 | Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
 | CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
 | IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
@@ -70,8 +100,12 @@ weights tied at 1.79% English word error. Hindi character error was 2.59% versus
 them the other way. The [report](docs/VOXCPM2.md) covers all 40 matched renders,
 the four stronger delivery tests and how trimming affected recognition.
 
-In Studio, choose a ready VoxCPM2 voice to try **Warm conversation**, **Cheerful**,
-**Excited** or **Surprised**. Long internal pauses default to a 320 ms target.
+In Studio, try the [speaker consistency tests](https://mohitkale.github.io/voiceforge/#direction)
+with a ready VoxCPM2 voice. Compare [Quiet delight](https://mohitkale.github.io/voiceforge/#direction/the-reveal)
+with Excited, or [Clear question](https://mohitkale.github.io/voiceforge/#direction/the-bicycle) with Surprised.
+Keep the seed fixed when comparing styles. To regenerate a line, select
+**Use next seed** and synthesize again. The API accepts `"seed": 43` and
+defaults to 42. Long pauses use a 320 ms target by default. **Brisk** uses 280 ms.
 Choose **Keep original timing** or send `"pauseLimitMs": null` in `POST /v1/synthesize`
 to preserve intentional breaks.
 
@@ -94,11 +128,11 @@ The [cloning notebook](notebooks/bilingual_cloning.ipynb) and [voice lab](notebo
 |---|---|
 | [Chatterbox Turbo](https://mohitkale.github.io/voiceforge/#chatterbox-turbo) | English cloning. Two takes repeated the reference. Check the price and birch-canoe examples. |
 | [OmniVoice](https://mohitkale.github.io/voiceforge/#omnivoice) | English and Hindi cloning with a reference transcript. **Noncommercial weights** |
-| [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Surprise and joy in Hindi, Indian English, Hinglish and a separate Bhojpuri greeting |
+| [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Nine regional cricket calls plus surprise and joy in Hindi, Indian English and Hinglish |
 | [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
 | [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
 
-All 177 recordings are synthetic. Cloning tests used an [English fixture](scripts/fixtures/f5_reference_en.wav)
+All 202 recordings are synthetic. Cloning tests used an [English fixture](scripts/fixtures/f5_reference_en.wav)
 or [synthetic voices from the gallery](docs/CONVERSATIONS.md#how-the-scenes-were-made).
 Regional pronunciation and emotion still need listener review.
 [Earlier Colab comparisons](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
@@ -108,12 +142,14 @@ Regional pronunciation and emotion still need listener review.
 
 [Download the v0.4.0 offline player with the previous 151 clips](https://github.com/mohitkale/voiceforge/releases/download/v0.4.0/VoiceForge-Listen.html) and open it in a browser.
 
-For all 177 recordings offline, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
+For all 202 recordings offline, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
 If you [download only the player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html),
 select **Use GitHub audio** to stream individual files. The links below open or download WAVs.
 
 | Listen for | Engine · Colab hardware | Take A | Take B |
 |---|---|---|---|
+| Telugu · last ball | Svara · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/radio-te-f.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/radio-te-m.wav) |
+| Hindi · bicycle question | VoxCPM2 · T4 | [▶ Surprised](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/stage-surprise.wav) | [▶ Clear question](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/stage-clear.wav) |
 | Hinglish · The family video | VoxCPM2 · T4 | [▶ Standard](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/talk-mix-hi-directed.wav) | [▶ Tighter](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/quick-mix-hi-directed.wav) |
 | English · The old camera | VoxCPM2 · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-en-enf-directed.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-en-enm-directed.wav) |
 | Hindi · The Shimla trip | VoxCPM2 · T4 | [▶ Female](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-hi-hif-directed.wav) | [▶ Male](https://raw.githubusercontent.com/mohitkale/voiceforge/main/docs/listen/audio/note-hi-him-directed.wav) |
