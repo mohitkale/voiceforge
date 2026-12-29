@@ -1,5 +1,9 @@
 # Reproducible benchmark harness
 
+For live-style cricket commentary, speech with and without cheering and
+nine regional comedy scenes, see the [stadium report](STADIUM.md)
+and [Colab notebook](../notebooks/stadium.ipynb).
+
 For the Hindi sketches, regional cricket calls and paired delivery checks,
 see the [Gully Radio report](SHOWCASE.md) and [replay notebook](../notebooks/showcase.ipynb).
 
