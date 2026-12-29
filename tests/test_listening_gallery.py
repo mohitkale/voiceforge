@@ -15,6 +15,11 @@ BENCHMARK = ROOT / "docs" / "benchmarks" / "colab-speech.json"
 BILINGUAL = BENCHMARK.with_name("colab-bilingual.json")
 REVISIONS = BENCHMARK.with_name("voxcpm2-revisions.json")
 TALKS = BENCHMARK.with_name("colab-conversations.json")
+SHOW = BENCHMARK.with_name("colab-showcase.json")
+REGIONS = {
+    "Telugu", "Tamil", "Kannada", "Marathi", "Bengali",
+    "Bhojpuri", "Gujarati", "Malayalam", "Punjabi",
+}
 
 
 def _catalog():
@@ -43,10 +48,12 @@ def test_gallery_uses_verified_audio_and_metadata():
             trial_files[paced["file"]] = {**row, **paced, "source": row["file"]}
     talks = json.loads(TALKS.read_text(encoding="utf-8"))
     recordings = {row["file"]: row for row in talks["rows"]}
+    show = json.loads(SHOW.read_text(encoding="utf-8"))
+    episodes = {item["file"]: item for item in show["rows"]}
     files = set()
     seen = set()
     for group in _catalog():
-        assert group["language"] in {"Hindi", "English", "Hinglish", "Bhojpuri"}
+        assert group["language"] in REGIONS | {"Hindi", "English", "Hinglish"}
         assert 1 <= len(group["clips"]) <= 2
         for clip in group["clips"]:
             name = clip["file"]
@@ -58,7 +65,36 @@ def test_gallery_uses_verified_audio_and_metadata():
             files.add(name)
             path = AUDIO / name
             assert hashlib.sha256(path.read_bytes()).hexdigest() == clip["sha256"]
-            if "turns" in clip:
+            if "room" in group:
+                item = episodes[name]
+                device, record = "t4", {
+                    **item,
+                    "text": " ".join(t["text"] for t in item["turns"]),
+                    "rate": item["hz"],
+                }
+                assert item["engine"] == group["engine"]
+                assert clip["revision"] == show["revisions"][item["engine"]][:12]
+                for field in ("sha256", "runtime", "peaks", "gaps"):
+                    assert clip[field] == item[field]
+                if item["engine"] == "Svara":
+                    t = item["turns"][0]
+                    assert t["ended"] and clip["seed"] == t["seed"]
+                    assert clip["label"] == t["voice"]
+                    assert clip.get("trim", 0) == item["leading_trim_ms"]
+                    if item["leading_trim_ms"]:
+                        assert item["raw_sha256"] != item["sha256"]
+                    else:
+                        assert item["raw_sha256"] == item["sha256"]
+                    assert list(clip["asr"].values()) == [t["transcript"]]
+                else:
+                    assert clip.get("errorRate") == item.get("error_rate")
+                    for cue, t in zip(clip["turns"], item["turns"], strict=True):
+                        for k, v in cue.items():
+                            if k not in {"role", "speaker", "translation"}:
+                                assert t[k] == v
+                        if group["room"] == "showcase":
+                            assert cue["translation"]
+            elif "turns" in clip:
                 source = recordings[name]
                 device, record = "t4", {
                     **source,
@@ -112,8 +148,9 @@ def test_gallery_uses_verified_audio_and_metadata():
                 assert audio.getframerate() == clip["hz"]
                 assert abs(audio.getnframes() / clip["hz"] - clip["seconds"]) < 0.001
     assert set(recordings) == {
-        c["file"] for g in _catalog() for c in g["clips"] if "turns" in c
+        c["file"] for g in _catalog() if "series" in g for c in g["clips"]
     }
+    assert set(episodes) == {c["file"] for g in _catalog() if "room" in g for c in g["clips"]}
     assert {name for name, trial in seen if trial} == set(trial_files)
     assert files and files == {p.name for p in AUDIO.glob("*.wav")}
 
@@ -150,6 +187,7 @@ def test_readme_model_links_match_the_player_and_recordings():
     )
     assert "compare-voices" in linked and 'href="#compare-voices"' in html
     modes = {"compare-voices", "weights", "pauses", "expression", "conversations", "voice-notes"}
+    modes.update({"showcase", "match-day", "direction"})
     assert all(f'href="#{mode}"' in html for mode in modes)
     assert linked == {slug for slug, _, _ in routes} | modes
     groups = _catalog()
@@ -221,6 +259,7 @@ def test_conversation_cues_and_comparisons():
     }
     assert len(routes) == len(pairs) == 16
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    routes.update(g["room"] + "/" + g["slug"] for g in _catalog() if "room" in g)
     linked = re.findall(r"voiceforge/#([a-z-]+/[a-z-]+)\)", readme)
     assert linked and set(linked) <= routes
     for name, item in takes.items():
@@ -259,3 +298,46 @@ def test_conversation_cues_and_comparisons():
         if a["region"]:
             assert a["region"] != b["region"]
             assert [t["voice"] for t in a["turns"]] == [t["voice"] for t in b["turns"]]
+
+
+def test_showcase_cues_and_delivery_controls():
+    episodes = [g for g in _catalog() if "room" in g]
+    results = json.loads(SHOW.read_text(encoding="utf-8"))
+    records = {item["file"]: item for item in results["rows"]}
+    assert len(records) == len(results["rows"]) == 25
+    assert sum(len(r["turns"]) for r in records.values()) == 37
+    assert len({(g["room"], g["slug"]) for g in episodes}) == len(episodes) == 14
+    studio = (ROOT / "app/static/index.html").read_text(encoding="utf-8")
+    for item in records.values():
+        turns = item["turns"]
+        assert turns[0]["start"] == 0
+        assert turns[-1]["end"] == item["seconds"]
+        for i, t in enumerate(turns):
+            assert 0 <= t["start"] < t["end"] <= item["seconds"]
+            if i:
+                assert turns[i - 1]["end"] < t["start"]
+            if "reference_sha256" in t:
+                ref = AUDIO / (t["voice"] + ".wav")
+                assert hashlib.sha256(ref.read_bytes()).hexdigest() == t["reference_sha256"]
+    for g in episodes:
+        if g["room"] == "showcase":
+            assert len(g["clips"]) == 1
+            lines = g["clips"][0]["turns"]
+            assert len(lines) == {"last-ball": 5, "rasode": 4, "goa": 6}[g["slug"]]
+            if g["slug"] == "goa":
+                assert len({t["speaker"] for t in lines}) == 1
+                assert all(t["role"] == "Male" for t in lines)
+            continue
+        a, b = [records[c["file"]]["turns"][0] for c in g["clips"]]
+        assert a["text"] == b["text"]
+        if g["room"] == "direction":
+            for field in ("reference_sha256", "seed", "voice"):
+                assert a[field] == b[field]
+            assert a["style"] != b["style"]
+            for t in [a, b]:
+                assert t["style"] in studio
+        else:
+            assert g["native"] and g["translation"]
+            assert [a["voice"], b["voice"]] == ["Female", "Male"]
+            assert all(records[c["file"]]["language"] == g["lang"] for c in g["clips"])
+    assert {g["language"] for g in episodes if g["room"] == "match-day"} == REGIONS

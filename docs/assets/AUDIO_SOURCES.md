@@ -22,10 +22,11 @@ checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experimen
 
 ## Public listening samples
 
-The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 177 mono PCM16 WAVs
+The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 202 mono PCM16 WAVs
 from the saved Colab sessions. Each file matches a SHA-256 in the
-[first benchmark](../benchmarks/colab-speech.json), [bilingual follow-up](../benchmarks/colab-bilingual.json)
-[checkpoint comparison](../benchmarks/voxcpm2-revisions.json) or [conversation study](../benchmarks/colab-conversations.json). The sample table in the
+[first benchmark](../benchmarks/colab-speech.json), [bilingual follow-up](../benchmarks/colab-bilingual.json),
+[checkpoint comparison](../benchmarks/voxcpm2-revisions.json), [conversation study](../benchmarks/colab-conversations.json)
+or [Gully Radio measurements](../benchmarks/colab-showcase.json). The sample table in the
 player contains the original input, device, voice or synthetic reference,
 duration, sample rate and available transcripts. Waveforms show peak levels
 relative to each file. The earlier studies include the original WAVs with pronunciation
@@ -39,6 +40,14 @@ It adds 15 six-turn conversations, three shorter edits of the same speech and
 eight single-pass voice notes, including a second seed for Hindi. The notebook assembles and downsamples the WAVs
 from 48 to 24 kHz. Turn metadata includes hashes of each reference and raw
 generation. Regional instructions describe the requested delivery.
+
+[Gully Radio](../SHOWCASE.md) adds three original Hindi sketches, four delivery
+checks and 18 regional cricket calls. VoxCPM2 uses synthetic gallery references.
+[Kenpath Svara v1](https://huggingface.co/kenpath/svara-tts-v1/tree/db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e)
+uses male and female presets with the [SNAC decoder](https://huggingface.co/hubertsiuzdak/snac_24khz/tree/d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec).
+The kitchen sketch quotes the short [meme question](https://indianexpress.com/article/trending/trending-in-india/kokilaben-rap-memes-spoof-video-6571117/).
+The remaining dialogue is original. The film link goes to Panorama Studios.
+No actor recording, film soundtrack or celebrity voice clone is included.
 
 | Source | Configuration |
 |---|---|

@@ -63,6 +63,7 @@ async def synthesize(
         language=body.language or voice.language,
         style=body.style,
         pause_limit_ms=body.pause_limit_ms,
+        seed=body.seed,
     )
 
     async with get_job_limiter():

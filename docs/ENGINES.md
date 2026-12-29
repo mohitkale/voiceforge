@@ -145,6 +145,7 @@ python -m pip install --no-deps --force-reinstall -r requirements-chatterbox-v3.
 | Method | Experimental isolated local worker; disabled by default |
 | Languages | 30 upstream languages including Hindi and English |
 | Features | Reference cloning and style text; sample-free voice-design API remains roadmap |
+| Retakes | Set `seed` on `POST /v1/synthesize` or use **Use next seed** in Studio. The default is 42. [Hear two delivery checks](https://mohitkale.github.io/voiceforge/#direction). |
 | Config | `VOICEFORGE_VOXCPM2_PYTHON`, `VOICEFORGE_VOXCPM2_MODEL_DIR`, explicit engine allowlist |
 | Colab | [English and Hindi samples](https://mohitkale.github.io/voiceforge/#voxcpm2) · pinned to `9454c2d` · [checkpoint selection and delivery controls](VOXCPM2.md) |
 | Safety | Worker accepts a local directory only; no startup download |

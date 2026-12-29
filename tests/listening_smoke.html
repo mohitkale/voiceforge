@@ -27,6 +27,47 @@ function testPage(width, route) {
         const inset = el('note').getBoundingClientRect().left - details.getBoundingClientRect().left;
         check(inset >= 16, 'Missing recording details padding at ' + width + 'px / ' + route);
         check(el('audio').paused, 'Unexpected autoplay');
+        if (route === 'showcase') {
+          check(el('save').download === 'stage-final.wav', 'Missing last-ball opener');
+          check(!el('translation').hidden && el('translation').textContent, 'Missing caption');
+          check(el('turns').children.length === 5, 'Wrong scene cue count');
+          check(el('pair').hidden && el('takes').hidden, 'Unexpected comparison');
+          check(!el('runList').hidden && !el('copyLink').hidden, 'Playlist or share missing');
+          el('audio').muted = true;
+          el('runList').click();
+          for (const name of ['kitchen','goa']) {
+            el('audio').dispatchEvent(new Event('ended'));
+            check(el('save').download === 'stage-' + name + '.wav', 'Wrong sequence');
+            check(el('permalink').hash.startsWith('#showcase/'), 'Wrong scene link');
+            fits();
+          }
+          check(!el('film').hidden, 'Missing studio film link');
+          el('audio').dispatchEvent(new Event('ended'));
+          check(el('runList').getAttribute('aria-pressed') === 'false', 'Playlist did not end');
+          el('turns').children[5].click();
+          check(el('turnInfo').textContent.includes('6 of 6  /  Male'), 'Solo role changed');
+          check(el('translation').textContent.includes('already here'), 'Last caption failed');
+          el('runList').click();
+          el('next').click();
+          check(el('runList').getAttribute('aria-pressed') === 'false', 'Navigation kept queue');
+          el('more').click();
+          check(!el('labTabs').hidden, 'Missing voice tests menu');
+          fits();
+          frame.remove();
+          resolve();
+          return;
+        }
+        if (route === 'match-day') {
+          const langs = el('list').querySelectorAll('button');
+          check(langs.length === 9, 'Missing regional languages');
+          for (const button of langs) {
+            button.click();
+            check(el('prompt').lang && !el('translation').hidden, 'Missing language or gloss');
+            check(el('permalink').hash.startsWith('#match-day/'), 'Wrong commentary link');
+            fits();
+          }
+          langs[0].click();
+        }
         check(el('takes').children.length === 2, 'Expected a pair for ' + route);
         check(el('list').querySelectorAll('button').length > 1, 'Missing prompts');
         const first = el('save').download;
@@ -43,7 +84,7 @@ function testPage(width, route) {
         el('prev').click();
         check(el('save').download === first, 'Previous failed');
         for (const button of el('tabs').children) {
-          if (button.hidden) continue;
+          if (button.hidden || el('tabs').hidden) continue;
           button.click();
           if (button.textContent !== 'All') {
             check(el('kind').textContent.includes(button.textContent), 'Wrong language');
@@ -89,11 +130,11 @@ function testPage(width, route) {
 }
 (async () => {
   for (const width of [320,390,768,1024,1440]) {
-    for (const route of ['conversations','voice-notes','expression','pauses','weights','compare-voices']) {
+    for (const route of ['showcase','match-day','direction','conversations','voice-notes','expression','pauses','weights','compare-voices']) {
       await testPage(width,route);
     }
   }
-  result.textContent = 'Passed 30 responsive comparisons';
+  result.textContent = 'Passed 45 responsive comparisons';
 })().catch(error => { result.textContent = String(error); });
 </script>
 </body>

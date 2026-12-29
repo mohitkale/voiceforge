@@ -1,5 +1,8 @@
 # Reproducible benchmark harness
 
+For the Hindi sketches, regional cricket calls and paired delivery checks,
+see the [Gully Radio report](SHOWCASE.md) and [replay notebook](../notebooks/showcase.ipynb).
+
 To compare a GPU on conversational speech, use the [T4 conversation study](CONVERSATIONS.md)
 and [replay notebook](../notebooks/conversations.ipynb). The notebook contains
 the English, Hindi and Hinglish scripts, synthetic references, per-turn seeds

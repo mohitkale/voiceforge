@@ -74,7 +74,7 @@ Speaker cosine measures similarity to the synthetic reference with Resemblyzer. 
 
 ## Using the controls
 
-With a ready VoxCPM2 voice in Studio, choose **Warm conversation**, **Cheerful**, **Excited** or **Surprised**. Choose **Use the style field below** for your own instruction, or leave the field blank for a neutral take. Listen again with the text and delivery held constant when changing timing.
+With a ready VoxCPM2 voice in Studio, try **Quiet delight** or **Clear question** alongside **Warm conversation**, **Cheerful**, **Excited** and **Surprised**. [Compare the new deliveries](https://mohitkale.github.io/voiceforge/#direction). Choose **Use the style field below** for your own instruction, or leave the field blank for a neutral take. Listen again with the text and delivery held constant when changing timing.
 
 ```json
 {
@@ -83,10 +83,13 @@ With a ready VoxCPM2 voice in Studio, choose **Warm conversation**, **Cheerful**
   "language": "hi",
   "style": "slightly faster, cheerful tone",
   "pauseLimitMs": 320,
+  "seed": 42,
   "sampleRate": 48000
 }
 ```
 
-Send this body to `POST /v1/synthesize`. A pause target can be an integer between 200 and 1500 ms, or `null` to preserve original timing. Studio also offers 500 ms for a more relaxed delivery. Other engines keep their own timing.
+Send this body to `POST /v1/synthesize`. A pause target can be an integer between 200 and 1500 ms, or `null` to preserve original timing. Studio also offers 280 ms for brisk dialogue and 500 ms for relaxed delivery. Other engines keep their own timing.
+
+The optional VoxCPM2 `seed` is an integer from 0 through 4294967295, defaulting to 42. Keep it fixed while changing style. To try another performance, click **Use next seed**, then **Synthesize**. This changes only the seed. Check the final sentence and listen past it for extra speech, as in the [Hindi retake](CONVERSATIONS.md#one-uninterrupted-generation-per-speaker). A different seed can also change pronunciation. Keep the take you prefer.
 
 The [pause editor](../app/engines/pauses.py) measures RMS in 10 ms frames. The quiet threshold is the smaller of 0.003 and 1.5% of peak frame RMS. Only gaps bounded by speech and at least 90 ms longer than the target qualify. It keeps both edges and blends the centre over 8 ms. Leading and trailing padding, short breaths and the samples outside the edited gaps stay in place. Quiet consonants can still be hard to distinguish from silence. Use original timing for dramatic pauses. Processing precedes sample-rate conversion and any configured watermark.
