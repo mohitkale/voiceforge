@@ -5,13 +5,40 @@
 
 **Clone a voice locally. Generate speech privately.**
 
-**[▶ Listen to 202 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/SHOWCASE.md)
+**[▶ Listen to 231 voice samples](https://mohitkale.github.io/voiceforge/)** · [Supported engines](#supported-engines) · [First clone](docs/FIRST_CLONE.md) · [Latest benchmark](docs/STADIUM.md)
 
 VoiceForge is a self-hosted voice cloning studio and API. Record or upload a
 short sample, create a reusable voice and generate speech on your own hardware.
 You can switch engines without changing how you call the API.
 
 ## Gully Radio
+
+**[▶ Six to win](https://mohitkale.github.io/voiceforge/#stadium/hindi)** · **[Play nine regional comedies](https://mohitkale.github.io/voiceforge/#comedy)** · [How we made them](docs/STADIUM.md) · [Replay on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/stadium.ipynb)
+
+India need six from the last ball. Two synthetic Hindi commentators are on the mic.
+Choose **Stadium** for the bat strike and cheering, or **Booth** for the same voices
+in isolation. This is a fictional match.
+
+For a change of pace, try the [Marathi vada pav order](https://mohitkale.github.io/voiceforge/#comedy/marathi)
+or the [Malayalam Wi-Fi password](https://mohitkale.github.io/voiceforge/#comedy/malayalam).
+Follow the English captions and tap a line to replay it.
+
+| Language | With the crowd | Original voices | Comedy |
+|---|---|---|---|
+| తెలుగు · Telugu | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/telugu) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/telugu) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/telugu) |
+| தமிழ் · Tamil | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/tamil) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/tamil) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/tamil) |
+| ಕನ್ನಡ · Kannada | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/kannada) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/kannada) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/kannada) |
+| मराठी · Marathi | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/marathi) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/marathi) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/marathi) |
+| বাংলা · Bengali | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/bengali) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/bengali) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/bengali) |
+| भोजपुरी · Bhojpuri | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/bhojpuri) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/bhojpuri) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/bhojpuri) |
+| ગુજરાતી · Gujarati | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/gujarati) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/gujarati) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/gujarati) |
+| മലയാളം · Malayalam | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/malayalam) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/malayalam) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/malayalam) |
+| ਪੰਜਾਬੀ · Punjabi | [Stadium](https://mohitkale.github.io/voiceforge/#stadium/punjabi) | [Clean call](https://mohitkale.github.io/voiceforge/#match-day/punjabi) | [Sketch](https://mohitkale.github.io/voiceforge/#comedy/punjabi) |
+
+The [stadium mixes](https://mohitkale.github.io/voiceforge/#stadium) use the original Svara calls with a quicker delivery and
+timed effects. The comedy dialogue is new. Native-speaker feedback is welcome.
+
+### Hindi sketches
 
 **[▶ Play the sketches](https://mohitkale.github.io/voiceforge/#showcase)** · **[Cricket in nine languages](https://mohitkale.github.io/voiceforge/#match-day)** · [Studio notes](docs/SHOWCASE.md) · [Replay on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/showcase.ipynb)
 
@@ -55,7 +82,7 @@ capabilities and its `configured` and `ready` flags.
 | F5-TTS v1 | `f5-tts` | Reference transcript required, CPU verified | [Transcript alignment](https://mohitkale.github.io/voiceforge/#f5-tts) |
 | [Chatterbox Multilingual V3](docs/ENGINES.md#chatterbox) | `chatterbox` | Separate worker, English and Hindi | [24 takes](https://mohitkale.github.io/voiceforge/#chatterbox) |
 | XTTS-v2 | `xtts-v2` | CPU verified, non-commercial model | No sample yet |
-| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [102 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
+| [VoxCPM2](docs/VOXCPM2.md) | `voxcpm2` | Opt-in worker, delivery and pause controls | [104 takes](https://mohitkale.github.io/voiceforge/#voxcpm2) |
 | Fish Speech | `fish-speech` | Self-hosted HTTP sidecar | No sample yet |
 | CosyVoice 3 | `cosyvoice-3` | Separate worker, GPU required | No sample yet |
 | IndexTTS 2 | `indextts-2` | Separate worker, GPU required | No sample yet |
@@ -128,11 +155,11 @@ The [cloning notebook](notebooks/bilingual_cloning.ipynb) and [voice lab](notebo
 |---|---|
 | [Chatterbox Turbo](https://mohitkale.github.io/voiceforge/#chatterbox-turbo) | English cloning. Two takes repeated the reference. Check the price and birch-canoe examples. |
 | [OmniVoice](https://mohitkale.github.io/voiceforge/#omnivoice) | English and Hindi cloning with a reference transcript. **Noncommercial weights** |
-| [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Nine regional cricket calls plus surprise and joy in Hindi, Indian English and Hinglish |
+| [Svara v1](https://mohitkale.github.io/voiceforge/#svara) | Regional comedy, stadium calls, surprise and joy in Hindi, Indian English and Hinglish |
 | [Kokoro](https://mohitkale.github.io/voiceforge/#kokoro) | American and British English, four Hindi voices and a past-tense hint |
 | [Piper](https://mohitkale.github.io/voiceforge/#piper) | LJSpeech reading “Dr. Lee” and a price |
 
-All 202 recordings are synthetic. Cloning tests used an [English fixture](scripts/fixtures/f5_reference_en.wav)
+All 231 recordings use synthetic voices. Stadium mixes also use public-domain crowd recordings. Cloning tests used an [English fixture](scripts/fixtures/f5_reference_en.wav)
 or [synthetic voices from the gallery](docs/CONVERSATIONS.md#how-the-scenes-were-made).
 Regional pronunciation and emotion still need listener review.
 [Earlier Colab comparisons](docs/SPEECH_COMPARISON.md) · [Audio sources and terms](docs/assets/AUDIO_SOURCES.md)
@@ -142,7 +169,7 @@ Regional pronunciation and emotion still need listener review.
 
 [Download the v0.4.0 offline player with the previous 151 clips](https://github.com/mohitkale/voiceforge/releases/download/v0.4.0/VoiceForge-Listen.html) and open it in a browser.
 
-For all 202 recordings offline, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
+For all 231 recordings offline, keep [index.html](docs/listen/index.html) beside its [audio folder](docs/listen/audio).
 If you [download only the player](https://github.com/mohitkale/voiceforge/raw/refs/heads/main/docs/listen/index.html),
 select **Use GitHub audio** to stream individual files. The links below open or download WAVs.
 

@@ -22,11 +22,11 @@ checks for OpenVoice and XTTS. Only OpenVoice generated speech in this experimen
 
 ## Public listening samples
 
-The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 202 mono PCM16 WAVs
+The [listening gallery](https://mohitkale.github.io/voiceforge/) contains 231 mono PCM16 WAVs
 from the saved Colab sessions. Each file matches a SHA-256 in the
 [first benchmark](../benchmarks/colab-speech.json), [bilingual follow-up](../benchmarks/colab-bilingual.json),
 [checkpoint comparison](../benchmarks/voxcpm2-revisions.json), [conversation study](../benchmarks/colab-conversations.json)
-or [Gully Radio measurements](../benchmarks/colab-showcase.json). The sample table in the
+[Gully Radio measurements](../benchmarks/colab-showcase.json) or [stadium study](../benchmarks/colab-stadium.json). The sample table in the
 player contains the original input, device, voice or synthetic reference,
 duration, sample rate and available transcripts. Waveforms show peak levels
 relative to each file. The earlier studies include the original WAVs with pronunciation
@@ -40,6 +40,17 @@ It adds 15 six-turn conversations, three shorter edits of the same speech and
 eight single-pass voice notes, including a second seed for Hindi. The notebook assembles and downsamples the WAVs
 from 48 to 24 kHz. Turn metadata includes hashes of each reference and raw
 generation. Regional instructions describe the requested delivery.
+
+[Stadium and comedy](../STADIUM.md) adds 29 WAVs. VoxCPM2 uses the Svara Hindi
+references from the earlier gallery. Svara v1 generated the nine dialogues and
+the original commentary used in 18 regional edits. All voices are synthetic.
+
+The stadium bed uses three public-domain PDSounds recordings from Wikimedia
+Commons, [Clapping hurray](https://commons.wikimedia.org/wiki/File:Clapping_hurray.ogg)
+and [Hurray](https://commons.wikimedia.org/wiki/File:Hurray.ogg) by starlite, and
+[Slow starting applause](https://commons.wikimedia.org/wiki/File:Slow_starting_applause.ogg)
+by stephan. The notebook layers filtered, time-shifted portions of those recordings
+and synthesizes the bat impact. No match broadcast or music is included.
 
 [Gully Radio](../SHOWCASE.md) adds three original Hindi sketches, four delivery
 checks and 18 regional cricket calls. VoxCPM2 uses synthetic gallery references.

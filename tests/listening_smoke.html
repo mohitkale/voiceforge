@@ -27,6 +27,41 @@ function testPage(width, route) {
         const inset = el('note').getBoundingClientRect().left - details.getBoundingClientRect().left;
         check(inset >= 16, 'Missing recording details padding at ' + width + 'px / ' + route);
         check(el('audio').paused, 'Unexpected autoplay');
+        if (route === 'comedy' || route === 'stadium') {
+          const funny = route === 'comedy';
+          const buttons = el('list').querySelectorAll('button');
+          check(buttons.length === (funny ? 9 : 10), 'Missing broadcasts');
+          el('audio').muted = true;
+          for (const [i, button] of [...buttons].entries()) {
+            button.click();
+            check(!el('translation').hidden && el('translation').textContent, 'No caption');
+            check(el('permalink').hash.startsWith('#' + route + '/'), 'Broken show link');
+            check(el('runList').hidden !== funny, 'Wrong playlist state');
+            check(el('takes').hidden === funny, 'Wrong take chooser');
+            if (funny || i === 0) {
+              const lines = el('turns').children;
+              check(lines.length >= 3, 'Missing cues');
+              lines[lines.length-1].click();
+              check(el('turnInfo').textContent.includes('of ' + lines.length), 'Wrong cue');
+            } else {
+              check(el('switchMix').hash.startsWith('#match-day/'), 'No clean mix');
+            }
+            fits();
+          }
+          if (funny) {
+            el('runList').click();
+            for (let i=0; i<9; i++) el('audio').dispatchEvent(new Event('ended'));
+            check(el('runList').getAttribute('aria-pressed') === 'false', 'Playlist failed');
+          } else {
+            buttons[0].click();
+            el('pair').click();
+            el('audio').dispatchEvent(new Event('ended'));
+            check(el('save').download === 'booth-hi.wav', 'Missing clean commentary');
+          }
+          frame.remove();
+          resolve();
+          return;
+        }
         if (route === 'showcase') {
           check(el('save').download === 'stage-final.wav', 'Missing last-ball opener');
           check(!el('translation').hidden && el('translation').textContent, 'Missing caption');
@@ -129,12 +164,14 @@ function testPage(width, route) {
   });
 }
 (async () => {
+  let passed = 0;
   for (const width of [320,390,768,1024,1440]) {
-    for (const route of ['showcase','match-day','direction','conversations','voice-notes','expression','pauses','weights','compare-voices']) {
+    for (const route of ['stadium','comedy','showcase','match-day','direction','conversations','voice-notes','expression','pauses','weights','compare-voices']) {
       await testPage(width,route);
+      passed++;
     }
   }
-  result.textContent = 'Passed 45 responsive comparisons';
+  result.textContent = `Passed ${passed} responsive comparisons`;
 })().catch(error => { result.textContent = String(error); });
 </script>
 </body>
