@@ -63,7 +63,7 @@ def test_chatterbox_setup_selects_multilingual_v3(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize(
-    ("name", "count"), [("bilingual_cloning", 3), ("voxcpm2_revisions", 4)]
+    ("name", "count"), [("bilingual_cloning", 3), ("voxcpm2_revisions", 4), ("conversations", 3)]
 )
 def test_bilingual_notebook_is_clean_and_parses(name, count):
     root = Path(__file__).resolve().parents[1]

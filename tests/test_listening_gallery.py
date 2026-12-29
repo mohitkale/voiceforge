@@ -14,6 +14,7 @@ AUDIO = PLAYER / "audio"
 BENCHMARK = ROOT / "docs" / "benchmarks" / "colab-speech.json"
 BILINGUAL = BENCHMARK.with_name("colab-bilingual.json")
 REVISIONS = BENCHMARK.with_name("voxcpm2-revisions.json")
+TALKS = BENCHMARK.with_name("colab-conversations.json")
 
 
 def _catalog():
@@ -40,10 +41,12 @@ def test_gallery_uses_verified_audio_and_metadata():
         if "paced" in row:
             paced = row["paced"]
             trial_files[paced["file"]] = {**row, **paced, "source": row["file"]}
+    talks = json.loads(TALKS.read_text(encoding="utf-8"))
+    recordings = {row["file"]: row for row in talks["rows"]}
     files = set()
     seen = set()
     for group in _catalog():
-        assert group["language"] in {"Hindi", "English", "Bhojpuri"}
+        assert group["language"] in {"Hindi", "English", "Hinglish", "Bhojpuri"}
         assert 1 <= len(group["clips"]) <= 2
         for clip in group["clips"]:
             name = clip["file"]
@@ -55,7 +58,24 @@ def test_gallery_uses_verified_audio_and_metadata():
             files.add(name)
             path = AUDIO / name
             assert hashlib.sha256(path.read_bytes()).hexdigest() == clip["sha256"]
-            if "trial" in clip:
+            if "turns" in clip:
+                source = recordings[name]
+                device, record = "t4", {
+                    **source,
+                    "text": " ".join(t["text"] for t in source["turns"]),
+                    "rate": source["hz"],
+                }
+                assert record["sha256"] == clip["sha256"]
+                assert clip["revision"] == talks["revision"][:12]
+                assert clip["runtime"] == record["runtime"]
+                assert clip["peaks"] == record["peaks"]
+                assert clip["gaps"] == record["gaps"]
+                assert clip.get("errorRate") == record.get("error_rate")
+                assert len(clip["turns"]) == (6 if group["series"] == "dialogue" else 1)
+                for cue, turn in zip(clip["turns"], record["turns"], strict=True):
+                    assert cue["speaker"]
+                    assert all(v == turn[k] for k, v in cue.items() if k != "speaker")
+            elif "trial" in clip:
                 device, record = "t4", trial_files[name]
                 assert clip["sha256"] == record["sha256"]
                 assert clip["revision"] == revisions["revisions"][record["model"]][:12]
@@ -91,6 +111,9 @@ def test_gallery_uses_verified_audio_and_metadata():
                 assert audio.getnchannels() == 1 and audio.getsampwidth() == 2
                 assert audio.getframerate() == clip["hz"]
                 assert abs(audio.getnframes() / clip["hz"] - clip["seconds"]) < 0.001
+    assert set(recordings) == {
+        c["file"] for g in _catalog() for c in g["clips"] if "turns" in c
+    }
     assert {name for name, trial in seen if trial} == set(trial_files)
     assert files and files == {p.name for p in AUDIO.glob("*.wav")}
 
@@ -126,7 +149,7 @@ def test_readme_model_links_match_the_player_and_recordings():
         r'<a href="#([a-z0-9-]+)" data-engine="([^"]+)"(?: data-model="([^"]+)")?>', html
     )
     assert "compare-voices" in linked and 'href="#compare-voices"' in html
-    modes = {"compare-voices", "weights", "pauses", "expression"}
+    modes = {"compare-voices", "weights", "pauses", "expression", "conversations", "voice-notes"}
     assert all(f'href="#{mode}"' in html for mode in modes)
     assert linked == {slug for slug, _, _ in routes} | modes
     groups = _catalog()
@@ -184,3 +207,55 @@ def test_matched_checkpoints_and_styles():
             neutral = weights[name.removesuffix("-guided")]
             assert a["prompt"] == neutral["clips"][0]["prompt"]
             assert a["style"] == b["style"] and a["style"] in studio
+
+
+def test_conversation_cues_and_comparisons():
+    report = json.loads(TALKS.read_text(encoding="utf-8"))
+    takes = {item["file"]: item for item in report["rows"]}
+    assert len(takes) == len(report["rows"]) == 26
+    assert {t["language"] for t in takes.values()} == {"en", "hi", "mix", "spell"}
+    pairs = [g for g in _catalog() if "series" in g]
+    routes = {
+        ("voice-notes" if g["series"] == "note" else "conversations") + "/" + g["slug"]
+        for g in pairs
+    }
+    assert len(routes) == len(pairs) == 16
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    linked = re.findall(r"voiceforge/#([a-z-]+/[a-z-]+)\)", readme)
+    assert linked and set(linked) <= routes
+    for name, item in takes.items():
+        turns = item["turns"]
+        assert turns[0]["start"] == 0
+        assert turns[-1]["end"] == item["seconds"]
+        assert len(turns) == (1 if name.startswith("note-") else 6)
+        assert len({turn["voice"] for turn in turns}) == min(2, len(turns))
+        for i, turn in enumerate(turns):
+            assert turn["turn"] == i
+            assert turn["voice"] == turns[i % 2]["voice"]
+            assert turn["start"] < turn["end"]
+            if i:
+                assert turns[i - 1]["end"] < turn["start"]
+            ref = AUDIO / (turn["voice"] + ".wav")
+            assert hashlib.sha256(ref.read_bytes()).hexdigest() == turn["reference_sha256"]
+        if name.endswith("-retry.wav"):
+            original = takes[name.replace("-retry.wav", ".wav")]["turns"][0]
+            assert original["seed"] == 42 and turns[0]["seed"] == 43
+            for field in ("voice", "reference_sha256", "text", "style"):
+                assert turns[0][field] == original[field]
+        if name.startswith("quick-"):
+            raw = takes[name.replace("quick-", "talk-")]["turns"]
+            assert [t["raw_sha256"] for t in turns] == [t["raw_sha256"] for t in raw]
+    for group in pairs:
+        files = [c["file"] for c in group["clips"]]
+        if "referenceTake" in group:
+            files.insert(0, group["referenceTake"])
+        a, b = (takes[name] for name in files)
+        if b["language"] == "spell":
+            assert a["language"] == "mix"
+        else:
+            assert a["language"] == b["language"]
+            assert [t["text"] for t in a["turns"]] == [t["text"] for t in b["turns"]]
+        assert [t["seed"] for t in a["turns"]] == [t["seed"] for t in b["turns"]]
+        if a["region"]:
+            assert a["region"] != b["region"]
+            assert [t["voice"] for t in a["turns"]] == [t["voice"] for t in b["turns"]]
