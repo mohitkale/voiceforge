@@ -122,6 +122,15 @@ review. The comparison leaves Studio defaults unchanged.
 
 ## Listen to the voices
 
+**[Colab T4 vs Hostinger RTX 5090 · 40 audio pairs](https://mohitkale.github.io/voiceforge/gpu/)**
+
+On the default VoxCPM2 checkpoint, the 5090 generated speech **3.35× faster**
+by median real-time factor (2.31 → 0.69) across 13 neutral lines. The
+[Hindi celebration](https://mohitkale.github.io/voiceforge/gpu/#original/joy)
+still has a 1.08-second pause before चलो on both GPUs. English word error fell
+from 1.79% to 0.00% on seven lines. Hindi character error rose from 2.59% to
+3.60% on six lines. [See the measurements and limits](docs/VOXCPM2.md#gpu-comparison).
+
 **[Expression](https://mohitkale.github.io/voiceforge/#expression)** · **[Before and after pause trimming](https://mohitkale.github.io/voiceforge/#pauses)** · **[VoxCPM2 checkpoints](https://mohitkale.github.io/voiceforge/#weights)** · [T4 results](docs/VOXCPM2.md) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voxcpm2_revisions.ipynb)
 
 Start with “हम जीत गए। चलो, आज जश्न मनाते हैं।” Select **Play A then B**.

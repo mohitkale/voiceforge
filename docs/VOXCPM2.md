@@ -1,4 +1,4 @@
-# VoxCPM2 on Colab · English and Hindi
+# VoxCPM2 on Colab and Hostinger · English and Hindi
 
 [Listen to the two checkpoints](https://mohitkale.github.io/voiceforge/#weights) · [Hear the pauses](https://mohitkale.github.io/voiceforge/#pauses) · [Try the deliveries](https://mohitkale.github.io/voiceforge/#expression) · [Run on Colab](https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voxcpm2_revisions.ipynb)
 
@@ -20,6 +20,54 @@
 Both English runs transcribed “canoe” as “canoes”. The price and quantity survived both the raw and the spelled-out prompt. On “अच्छा, तो आप कल सुबह आ रहे हैं?”, the larger Hindi recognizer returned “रहे हैं” on the earlier checkpoint and “रही हैं” on the newer one. The gap after “अच्छा” was 460 ms versus 600 ms. Listen to both before drawing conclusions about the ending.
 
 Both model files and tokenizer configurations differ. The audio VAE, tokenizer vocabulary and model configuration matched. Fourteen neutral rerenders on the newer revision were byte-identical to existing gallery clips. The player reuses their files and keeps timing and scoring metadata for each experiment.
+
+## GPU comparison
+
+[Play all 40 matched pairs](https://mohitkale.github.io/voiceforge/gpu/) · [RTX 5090 results with T4 pairs](listen/gpu/results.json) · [Colab source data](benchmarks/voxcpm2-revisions.json)
+
+The Hostinger RTX 5090 generated speech **3.35× faster** on the default
+checkpoint by the ratio of median real-time factors (RTF). The two devices
+sounded close on the four pairs I checked. I would use the 5090 for faster
+iteration and keep evaluating pronunciation by ear.
+
+| Unedited audio | T4 · 9454c2d | 5090 · 9454c2d | T4 · 7936080 | 5090 · 7936080 |
+|---|---:|---:|---:|---:|
+| Median RTF · 13 neutral lines | 2.309 | 0.689 | 2.336 | 0.698 |
+| Median RTF · excluding the first call | 2.307 | 0.687 | 2.332 | 0.697 |
+| English WER · base.en | 1.79% | 0.00% | 1.79% | 3.57% |
+| Hindi CER · large-v3-turbo | 2.59% | 3.60% | 5.12% | 3.60% |
+| Hindi CER · small | 18.32% | 14.15% | 15.57% | 13.90% |
+| English median speaker cosine | 0.884 | 0.883 | 0.879 | 0.875 |
+| Hindi median speaker cosine | 0.858 | 0.863 | 0.871 | 0.876 |
+| Longest internal gap | 1.08 s | 1.08 s | 1.24 s | 1.08 s |
+| Render time · all 20 calls, summed | 199.06 s | 72.76 s | 171.31 s | 57.06 s |
+| Generated audio · all 20 calls | 70.72 s | 70.40 s | 70.40 s | 70.24 s |
+
+**Listening notes on the default checkpoint**
+
+* [Celebration](https://mohitkale.github.io/voiceforge/gpu/#original/joy) has the same conspicuous 1.08 s break before चलो on both cards. The [morning question](https://mohitkale.github.io/voiceforge/gpu/#original/hi) keeps a 460 ms pause after अच्छा.
+* [Birch canoe](https://mohitkale.github.io/voiceforge/gpu/#original/birch) sounded similar on both. Whisper transcribed “canoes” on the T4 and “canoe” on the 5090. This one word explains the entire English score change.
+* [Tea or coffee](https://mohitkale.github.io/voiceforge/gpu/#original/formal) accounts for the primary Hindi score change. The recognizer returned रखिए versus रखिये. Both clips still sound like the same invitation. Differences in spelling and recognition can move the scores even when the voice sounds similar.
+
+**Protocol.** The 5090 repeated the [notebook](../notebooks/voxcpm2_revisions.ipynb)
+render and scoring code for 20 prompts per checkpoint. We verified the reference
+and checkpoint file hashes, prompt text, order, style cues, seed, generation
+settings and software versions. The headline includes seven English and six
+Hindi lines. Six guided clips and the pronunciation hint appear only in the
+listening pairs and all-call totals. All WAVs are unedited and none clipped.
+
+The first render on the default model took 40.43 s on the T4 and 23.68 s on
+the 5090. Its timer includes any first-use work inside generation. The sum of
+all 20 calls gives a **2.74×** wall-time speedup on that model. Both summaries
+exclude provisioning, downloads, model loading, recognition and exporting.
+
+The Hostinger machine had 4 CPU cores, 8 GB of system RAM, 32 GB of GPU memory
+and driver 580.178.04. PyTorch 2.8.0 used CUDA 12.8 on the 5090 and 12.6 on
+the T4. To fit the host memory limit, the 5090 loader constructed the model
+inside `with torch.device("cuda"):` in `VoxCPM2Model.from_local`. Inference
+used the original checkpoint files and settings. No output file was identical
+across devices. This one run per environment cannot separate GPU, software and
+host effects or establish a general difference in naturalness.
 
 ## Shorter pauses
 

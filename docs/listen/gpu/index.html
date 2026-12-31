@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Listen to 40 matched pairs of English and Hindi speech from VoxCPM2 on a Colab T4 and a Hostinger RTX 5090. Compare render time, voice similarity and pronunciation.">
+<title>T4 vs RTX 5090 · VoiceForge</title>
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../">
+<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+VoiceForge</a><a href="../">← Listening room</a></div></header>
+<main class="wrap">
+<div class="intro">
+  <div><p class="kicker">VoxCPM2 &nbsp;/&nbsp; GPU comparison</p>
+    <h1>T4 <em>vs</em> RTX 5090</h1>
+    <p>One synthetic voice, two GPUs. Listen for the pause before <span lang="hi">चलो</span>, the last word of a question, or a change in pace.</p>
+  </div>
+  <aside><div><strong id="ratio">…</strong><span>faster generation</span></div>
+    <p id="summary">Comparing the 13 neutral lines on the selected checkpoint.</p></aside>
+</div>
+<section class="studio" aria-label="Matched listening test">
+  <div class="controls">
+    <label>Checkpoint<select id="model"><option value="original">9454c2d · VoiceForge default</option><option value="recent">7936080 · Newer weights</option></select></label>
+    <label>Sample<select id="sample"></select></label>
+    <button id="pair" disabled>Play A then B</button>
+  </div>
+  <div class="copy"><blockquote id="sentence">Loading samples…</blockquote><p id="style"></p></div>
+  <div class="speakers">
+    <article id="t4"></article><article id="rtx"></article>
+  </div>
+  <div class="under"><div id="status" role="status"></div><a id="permalink" href="#">Link to this pair</a></div>
+</section>
+<noscript>Enable JavaScript for the player. The raw audio files are linked by filename in the results file.</noscript>
+<section class="scores">
+<h2>Does faster speech synthesis change the sound?</h2>
+<p id="takeaway"></p>
+<div class="tables" id="tables"></div>
+<p class="foot">Lower real-time factor (RTF) means faster rendering. An RTF of 0.70 means 7 seconds of generation for 10 seconds of audio. Lower transcription error is better. Higher speaker cosine means a closer embedding match to the reference.</p>
+</section>
+<details>
+<summary>How the comparison works</summary>
+<p>Each GPU rendered 20 prompts on each checkpoint at 48 kHz, with the same 15.264-second synthetic reference, seed 42, 10 steps and CFG 2.0. Use the player to compare unedited outputs. Each time measures synchronized generation only. Loading, scoring and editing are excluded.</p>
+<p>The headline compares the median RTF for 13 neutral lines. Six directed performances and the “red” pronunciation hint are for listening only. The price in digits is the first render on each checkpoint, so its time may include first-use work.</p>
+<p>English uses mean line-level word error from Whisper base.en. Hindi uses mean character error from large-v3-turbo, with Whisper small as a second check. Cosine is the median Resemblyzer score. These checks cannot rate naturalness or emotion.</p>
+<p>The RTX 5090 used a CUDA 12.8 build and loaded the model directly on the GPU to fit an 8 GB host. Colab used CUDA 12.6. These are observations from two environments, one voice and one seed.</p>
+</details>
+<footer><a href="https://github.com/mohitkale/voiceforge/blob/main/docs/VOXCPM2.md">Read the benchmark</a><a href="results.json">Raw results (JSON)</a><a href="../#weights">Compare weights</a></footer>
+</main>
+</body></html>

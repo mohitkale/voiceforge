@@ -162,7 +162,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
 @media(max-width:550px){
   .brand{font-size:19px;gap:7px}
   header nav{font-size:13px;gap:12px}
-  header nav a:first-child{display:none}
+  header nav a:first-child,header nav .guideLink{display:none}
   .hero p{font-size:14px}
   .art{width:29%;height:52%;top:11%}
   .deck,.guide,.library,.results{border-radius:18px}
@@ -333,7 +333,8 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   </div>
   <nav aria-label="Documentation">
     <a href="https://github.com/mohitkale/voiceforge#supported-engines" target="_blank" rel="noopener">All engines ↗</a>
-    <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/BENCHMARKING.md" target="_blank" rel="noopener">Benchmarks ↗</a>
+    <a href="gpu/">T4 vs 5090</a>
+    <a class="guideLink" href="https://github.com/mohitkale/voiceforge/blob/main/docs/BENCHMARKING.md" target="_blank" rel="noopener">Benchmarks ↗</a>
     <a href="https://github.com/mohitkale/voiceforge">GitHub ↗</a>
   </nav>
 </div></header>
@@ -575,6 +576,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:14px;flex-wrap:wrap}
   </div>
   <p>Lower is better. Seven English lines and six Hindi lines used one synthetic reference. These scores measure transcription. Use the clips to judge pronunciation and expression.</p>
   <p>In the Hindi celebration, the gap before “चलो” fell from <strong>1.08 s to 0.32 s</strong>. The editor leaves shorter gaps alone. The Hindi error on the retained version rose to 3.60% after trimming, driven by a spelling change in one transcript.</p>
+  <p><a href="gpu/">Compare the Colab T4 and Hostinger RTX 5090</a> on the same 40 prompts and checkpoint combinations. The default checkpoint ran 3.35× faster by median real-time factor.</p>
   <a href="https://github.com/mohitkale/voiceforge/blob/main/docs/VOXCPM2.md">Full results ↗</a>
   <a href="https://colab.research.google.com/github/mohitkale/voiceforge/blob/main/notebooks/voxcpm2_revisions.ipynb">Run on Colab ↗</a>
   <a href="https://github.com/mohitkale/voiceforge#supported-engines">All integrations ↗</a>

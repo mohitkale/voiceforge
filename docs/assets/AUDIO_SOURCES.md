@@ -85,3 +85,13 @@ For a single HTML download, select **Use GitHub audio** to load WAVs from this
 repository's main branch as you play them. An internet connection is needed in that mode.
 
 [Reproduce the speech comparisons](../SPEECH_COMPARISON.md) · [Capture Studio](../DEMO_CAPTURE.md)
+
+
+## GPU comparison
+
+The 40 unedited WAVs in [the GPU comparison](../listen/gpu/) use the same
+synthetic English fixture as the Colab checkpoint test. Both sets use
+openbmb/VoxCPM2, with weights pinned to `9454c2d` and `7936080`. The
+[manifest](../listen/gpu/results.json) pairs each new 48 kHz WAV with a
+[Colab gallery file](../listen/audio/) and records the SHA-256 hashes of
+the audio, reference and model files. See [the test protocol](../VOXCPM2.md#gpu-comparison).
