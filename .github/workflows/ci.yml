@@ -37,6 +37,10 @@ jobs:
           trap 'kill "$server"' EXIT
           url=http://127.0.0.1:8231/docs/listen/
           curl --silent --fail --retry 5 --retry-connrefused "$url" -o /dev/null
+          google-chrome --headless --mute-audio --virtual-time-budget=4000 --dump-dom \
+            "${url}gpu/#recent/birch" > "$RUNNER_TEMP/gpu.html"
+          grep -Fq 'src="recent-birch.wav"' "$RUNNER_TEMP/gpu.html"
+          grep -Fq 'The birch canoe slid on the smooth planks.' "$RUNNER_TEMP/gpu.html"
           google-chrome --headless --mute-audio --dump-dom "${url}#qwen3-tts-0-6b" > "$RUNNER_TEMP/gallery.html"
           grep -Fq 'id="speaker">Qwen3-TTS 0.6B Base' "$RUNNER_TEMP/gallery.html"
           grep -Fq 'id="total">4 clips<' "$RUNNER_TEMP/gallery.html"
